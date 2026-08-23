@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meme Coin Ops Dashboard</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.4rem; }
+  section { border: 1px solid #8884; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; }
+  label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; }
+  input[type=text] { width: 100%; padding: 0.4rem; box-sizing: border-box; }
+  .row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .stat { flex: 1; min-width: 140px; }
+  .stat .value { font-size: 1.3rem; font-weight: 600; }
+  .stat .label { font-size: 0.8rem; opacity: 0.7; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid #8883; }
+  .draft { border: 1px solid #8884; border-radius: 6px; padding: 0.6rem; margin-bottom: 0.6rem; }
+  .draft .text { margin: 0.4rem 0; }
+  button { cursor: pointer; padding: 0.3rem 0.8rem; margin-right: 0.4rem; }
+  .warn { color: #b45309; }
+  .halted { color: #b91c1c; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>Meme Coin Ops Dashboard</h1>
+
+  <section>
+    <label>Wallet public key (read-only - never enter a private key here)</label>
+    <input type="text" id="walletInput" placeholder="Paste the trading wallet's public key">
+    <div id="statusBox" style="margin-top:1rem"></div>
+  </section>
+
+  <section>
+    <h2 style="margin-top:0">Content review queue</h2>
+    <label>New draft topic</label>
+    <div class="row">
+      <input type="text" id="topicInput" placeholder="e.g. weekly community update">
+      <button onclick="createDraft()">Generate draft</button>
+    </div>
+    <div id="queueBox" style="margin-top:1rem"></div>
+  </section>
+
+<script>
+async function refreshStatus() {
+  const wallet = document.getElementById('walletInput').value.trim();
+  if (!wallet) return;
+  const box = document.getElementById('statusBox');
+  try {
+    const res = await fetch(`/api/status?wallet_address=${encodeURIComponent(wallet)}`);
+    if (!res.ok) throw new Error((await res.json()).detail || res.statusText);
+    const s = await res.json();
+    const killLine = s.kill_switch_active
+      ? `<span class="halted">HALTED</span> <button onclick="killswitch(false)">Resume trading</button>`
+      : `<span>Active</span> <button onclick="killswitch(true)">Halt trading now</button>`;
+    box.innerHTML = `
+      <div class="row">
+        <div class="stat"><div class="value">${s.sol_balance.toFixed(4)}</div><div class="label">SOL</div></div>
+        <div class="stat"><div class="value">${s.token_balance.toFixed(2)}</div><div class="label">Token</div></div>
+        <div class="stat"><div class="value">${s.token_price_sol.toExponential(4)}</div><div class="label">Price (SOL)</div></div>
+        <div class="stat"><div class="value">${s.daily_spend_sol.toFixed(4)} / ${s.max_daily_spend_sol}</div><div class="label">Daily spend (SOL)</div></div>
+      </div>
+      <p>Kill switch: ${killLine}</p>
+      <h3>Recent trades</h3>
+      <table>
+        <tr><th>Time</th><th>Side</th><th>SOL</th><th>Tx</th></tr>
+        ${s.recent_trades.slice().reverse().map(t => `
+          <tr>
+            <td>${t.timestamp.slice(0,19)}</td>
+            <td>${t.side}${t.dry_run ? ' (dry run)' : ''}</td>
+            <td>${Number(t.amount_sol).toFixed(4)}</td>
+            <td>${t.tx_signature ? t.tx_signature.slice(0,10)+'…' : '-'}</td>
+          </tr>`).join('')}
+      </table>`;
+  } catch (e) {
+    box.innerHTML = `<p class="warn">${e.message}</p>`;
+  }
+}
+
+async function killswitch(on) {
+  await fetch(`/api/killswitch/${on ? 'on' : 'off'}`, { method: 'POST' });
+  refreshStatus();
+}
+
+function createDraft() {
+  // Draft generation runs via the CLI (`content-bot draft "<topic>"`), not from
+  // the browser, so the Claude API key never needs to live in a browser-exposed
+  // process. This just tells you the command to run; the queue below picks up
+  // the result once it's written.
+  const topic = document.getElementById('topicInput').value.trim();
+  if (!topic) return;
+  alert('Run: python -m bot.content.cli draft "' + topic + '"\nthen it will appear below.');
+}
+
+async function refreshQueue() {
+  const res = await fetch('/api/content/queue?status=pending');
+  const drafts = await res.json();
+  const box = document.getElementById('queueBox');
+  if (drafts.length === 0) {
+    box.innerHTML = '<p>No drafts pending review.</p>';
+    return;
+  }
+  box.innerHTML = drafts.map(d => `
+    <div class="draft">
+      <div class="text">${d.text}</div>
+      <button onclick="approve('${d.id}')">Approve &amp; post</button>
+      <button onclick="reject('${d.id}')">Reject</button>
+    </div>`).join('');
+}
+
+async function approve(id) {
+  const res = await fetch(`/api/content/${id}/approve`, { method: 'POST' });
+  if (!res.ok) alert((await res.json()).detail || 'Failed to post');
+  refreshQueue();
+}
+
+async function reject(id) {
+  await fetch(`/api/content/${id}/reject`, { method: 'POST' });
+  refreshQueue();
+}
+
+document.getElementById('walletInput').addEventListener('change', refreshStatus);
+refreshQueue();
+setInterval(() => { refreshStatus(); refreshQueue(); }, 15000);
+</script>
+</body>
+</html>
