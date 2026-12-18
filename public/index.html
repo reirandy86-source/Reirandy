@@ -1,23 +1,48 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f172a"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes"><title>Deal Desk</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mut:#94a3b8;--ok:#22c55e;--bad:#ef4444;--acc:#38bdf8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui;padding-bottom:84px}
-header{position:sticky;top:0;background:#0b1220;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-h1{font-size:18px;margin:0}.kill{background:var(--bad);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700}
-.kill.on{background:#7f1d1d;outline:2px solid #fca5a5}main{padding:12px}
-.card{background:var(--card);border-radius:14px;padding:14px;margin:10px 0}.mut{color:var(--mut);font-size:14px}
-button,select,input,textarea{font:inherit}button.b{background:var(--acc);color:#04202e;border:0;border-radius:12px;padding:14px 16px;font-weight:700;min-height:48px}
-button.ok{background:var(--ok)}button.no{background:var(--bad);color:#fff}button.ghost{background:#334155;color:var(--tx)}
-input,select,textarea{width:100%;background:#0b1220;color:var(--tx);border:1px solid #334155;border-radius:10px;padding:12px;margin:4px 0}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0b1220;display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;color:var(--mut);padding:14px 2px;font-size:12px}nav button.on{color:var(--acc);font-weight:700}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.pill{display:inline-block;background:#334155;border-radius:99px;padding:2px 10px;font-size:12px;margin-right:4px}
-.warn{color:#fbbf24}.good{color:var(--ok)}.bad{color:var(--bad)}.msg{border-left:3px solid #334155;padding-left:8px;margin:8px 0}
-.stage{overflow-x:auto;white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root{--bg:#0b1220;--card:#162033;--card2:#1d2a42;--line:#2a3b5c;--tx:#f1f5f9;--mut:#94a3b8;--ok:#22c55e;--bad:#ef4444;--warn:#fbbf24;--acc:#38bdf8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;background:rgba(11,18,32,.96);backdrop-filter:blur(8px);padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0}h2{margin:18px 4px 8px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-weight:600}h3{margin:0 0 4px;font-size:18px}h4{margin:0 0 8px;font-size:16px}
+.kill{background:var(--bad);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;min-height:44px}
+.kill.on{background:#7f1d1d;outline:2px solid #fca5a5}
+main{padding:10px 12px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.mut{color:var(--mut);font-size:14px}.warn{color:var(--warn)}.good{color:var(--ok)}.bad{color:var(--bad)}
+button,select,input,textarea{font:inherit}
+.b{background:var(--acc);color:#04202e;border:0;border-radius:14px;padding:14px 18px;font-weight:800;min-height:52px;font-size:16px;width:100%}
+.b.ok{background:var(--ok)}.b.no{background:var(--bad);color:#fff}.b.ghost{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.b.sm{min-height:44px;padding:10px 14px;font-size:15px;width:auto}
+input,select,textarea{width:100%;background:#0b1220;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:13px;margin:4px 0;min-height:48px}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(11,18,32,.97);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 0 10px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:60px}
+nav button .ic{font-size:21px;line-height:1}nav button.on{color:var(--acc);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.chip{display:inline-block;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;background:var(--card2);border:1px solid var(--line);color:var(--tx);margin:0 4px 4px 0}
+.chip.btn{padding:10px 14px;font-size:14px;min-height:44px;margin:0;white-space:nowrap}.chip.sel{background:var(--acc);color:#04202e;border-color:var(--acc)}
+.scroller{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}.tile b{display:block;font-size:26px;line-height:1.1}.tile span{color:var(--mut);font-size:13px}
+.deal{display:block;position:relative;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lc,#64748b);border-radius:16px;padding:12px 12px 12px 14px;margin:10px 0}
+.deal .t{font-weight:700;font-size:16px;margin-right:104px}.deal .s{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.deal .p{font-size:18px;font-weight:800}
+.badge{position:absolute;top:10px;right:10px;border-radius:99px;padding:2px 10px;font-size:11px;font-weight:800}
+.badge.g{background:#14532d;color:#86efac}.badge.n{background:#334155;color:#cbd5e1}.badge.y{background:#713f12;color:#fde68a}
+.board{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;margin:0 -12px;padding-left:12px;padding-right:12px;-webkit-overflow-scrolling:touch}
+.col{flex:0 0 84%;max-width:320px;scroll-snap-align:start;background:#0f192b;border:1px solid var(--line);border-radius:18px;padding:10px}
+.col h4{display:flex;justify-content:space-between;margin:2px 4px 6px;font-size:14px}.col h4 span{color:var(--mut)}
+.col .deal{margin:8px 0}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat div{background:var(--card2);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:var(--mut)}
+.msg{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:10px 0}
+.bubble{background:var(--card2);border-radius:14px;padding:10px 12px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}
 </style></head><body>
 <header><h1>Deal Desk</h1><span id="offline" class="mut"></span><button id="kill" class="kill">KILL SWITCH</button></header>
 <main id="main"></main>

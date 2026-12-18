@@ -27,3 +27,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Original phone design saved two ways: git tag `design-v1-2026-12-18`, and a copy in `design-backups/v1-2026-12-18/`.
 - To go back: `git checkout design-v1-2026-12-18 -- public`, then redeploy.
 - Redesign (cards, tappable pipeline, bigger buttons) is next. The live site does not change until Randy approves the new look.
+
+## 2026-12-18 - Redesign v2 (not live yet)
+- Cards with lane colors, big price, verdict badge; Pipeline is now a swipeable stage board (List toggle); deal screen has stat tiles and tap-to-move stage and status chips; bigger buttons and icon tab bar.
+- Same data and logic. Old design is in design-backups/v1-2026-12-18/. Tested in a phone-size browser against sample data, no errors.
+- Not deployed. Live site changes only when Randy approves and Grok/Randy redeploys.
