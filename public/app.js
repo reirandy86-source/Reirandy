@@ -16,7 +16,10 @@ function login(){$('#main').innerHTML=`<div class="card"><h2>Sign in</h2><input 
 async function init(){me=await api('/api/me');setKill();nav();render();stream()}
 function setKill(){const k=$('#kill');k.textContent=me.kill?'SENDING OFF (tap to resume)':'KILL SWITCH';k.className='kill'+(me.kill?' on':'')}
 $('#kill').onclick=async()=>{if(!tok)return;const on=!me.kill;if(on||confirm('Re-enable approvals?')){const r=await api('/api/kill','POST',{on});me.kill=r.kill;setKill();render()}};
-function stream(){try{const es=new EventSource('/api/stream?token='+encodeURIComponent(tok));es.onmessage=()=>{if(['home','board','pipe'].includes(tab)&&!cur&&!document.activeElement?.matches('input,textarea,select'))render()};es.onerror=()=>{$('#offline').textContent='offline'};es.onopen=()=>$('#offline').textContent=''}catch{}}
+let lastPulse='';
+function stream(){setInterval(async()=>{try{const p=await api('/api/pulse');const k=JSON.stringify(p);$('#offline').textContent='';
+  if(p.kill!==me.kill){me.kill=p.kill;setKill()}
+  if(lastPulse&&k!==lastPulse&&['home','board','pipe'].includes(tab)&&!cur&&!document.activeElement?.matches('input,textarea,select'))render();lastPulse=k}catch{$('#offline').textContent='offline'}},5000)}
 async function render(){nav();const m=$('#main');try{
   if(cur&&cur.deal)return dealView(cur.deal);
   ({home,pipe,contacts,buyers,board,uw,more})[tab](m)}catch(e){if(e.message!=='auth')m.innerHTML=`<div class="card bad">${esc(e.message)}</div>`}}

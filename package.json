@@ -1,0 +1,3 @@
+{ "name": "deal-desk", "private": true, "version": "0.2.0",
+  "scripts": { "start": "node server.js", "test": "node --test test/all.test.js", "dev:worker": "wrangler dev", "deploy": "wrangler d1 migrations apply deal-desk --remote && wrangler deploy" },
+  "devDependencies": { "wrangler": "^4" } }

@@ -12,3 +12,9 @@ TODO: Randy drops the .xlsx -> compare every output cell -> only then mark "iden
 ### Not built yet
 Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in the 126K "04 MUSE BRIEF" doc; needs a parsing pass that keeps phones/emails masked), buyer-pitch auto-drafting beyond a template, push notifications, passkey login (PIN for now), GoHighLevel / Grok CRM inventory, knowledge ingestion, actual sending (nothing sends: approving only marks a draft approved).
 - [ ] Grok comping rules: request queued on board (channel grok-claude, @grok_bot) at first server start. Adopt rules into lib/underwrite.js comps step once received; show comp count/confidence per deal; hold offers when thin.
+
+## 2026-12-18 (later) - Free Cloudflare version
+- Same app now runs on Cloudflare Workers + D1 (free) as well as plain Node. One shared code path (`lib/router.js`), two storage adapters. Chosen because no server budget right now.
+- Server-sent events removed; replaced by long-poll (bots) and a 5 s pulse check (phone app). Slightly slower than push; still seconds.
+- DigitalOcean check: the old droplet was destroyed (Dec 8 suspension); second account has none. Nothing is running there.
+- Decision pending: fold Grok Bot's CRM into this app (preferred: one app, import its data) once its location is known. Dropbox is file sync, not a data merge.
