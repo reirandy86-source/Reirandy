@@ -121,3 +121,16 @@ test('bot bearer auth: works with x-bot + secret, wrong secret rejected, still c
   assert.equal((await B('muse', 'm1', 'POST', '/api/kill', { on: true })).status, 403);
   srv.closeAllConnections(); srv.close();
 });
+
+test('connect-a-bot key: only Randy can make one, stored hashed, works as bearer, wrong key rejected', async () => {
+  const { srv, base, app } = await setup(); const tok = await human(base);
+  assert.equal((await fetch(base + '/api/botkey', { method: 'POST', headers: { 'x-bot': 'muse', authorization: 'Bearer m1', 'content-type': 'application/json' }, body: JSON.stringify({ bot: 'muse' }) })).status, 403);
+  const r = await (await fetch(base + '/api/botkey', { method: 'POST', headers: { authorization: 'Bearer ' + tok }, body: JSON.stringify({ bot: 'grok_bot' }) })).json();
+  assert.ok(r.key && r.key.startsWith('dd_'));
+  const stored = await app.setting('botkey:grok_bot', '');
+  assert.ok(!stored.includes(r.key)); // only a hash is stored
+  const B = (sec) => fetch(base + '/api/messages', { method: 'POST', headers: { 'x-bot': 'grok_bot', authorization: 'Bearer ' + sec, 'content-type': 'application/json' }, body: JSON.stringify({ channel: 'grok-claude', body: 'hi' }) });
+  assert.equal((await B(r.key)).status, 200);
+  assert.equal((await B('dd_wrong')).status, 401);
+  srv.closeAllConnections(); srv.close();
+});

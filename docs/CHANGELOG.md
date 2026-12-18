@@ -35,3 +35,6 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 
 ## 2026-12-18 - Bot bearer auth
 - Added x-bot + Authorization: Bearer <secret> as a simpler bot login for credential vaults. Signed (HMAC) requests still work. Bots still cannot approve or toggle the kill switch. 10/10 tests pass.
+
+## 2026-12-18 - Connect a bot button
+- More tab now has "Connect Muse" / "Connect Grok". Randy taps, copies a one-time key, gives it to the bot. Only a hash is stored. No Cloudflare secret editing, no files. 11/11 tests pass.
