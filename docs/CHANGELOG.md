@@ -38,3 +38,6 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 
 ## 2026-12-18 - Connect a bot button
 - More tab now has "Connect Muse" / "Connect Grok". Randy taps, copies a one-time key, gives it to the bot. Only a hash is stored. No Cloudflare secret editing, no files. 11/11 tests pass.
+
+## 2026-12-18 - Deal analyzer inside each deal
+- Every deal screen now has "Run the numbers": enter price, rent, expenses, seller-finance and sub-to terms, see cash / seller-finance / sub-to results live, and Save them to the deal. The separate Numbers tab stays.

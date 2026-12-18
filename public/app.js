@@ -49,6 +49,10 @@ async function pipe(m){const lane=localStorage.getItem('dd_lane')||'';const q=lo
   m.innerHTML=top+body;
   m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{localStorage.setItem('dd_lane',b.dataset.l);render()});
   $('#q').onchange=e=>{localStorage.setItem('dd_q',e.target.value);render()};$('#vw').onclick=()=>{localStorage.setItem('dd_view',view==='board'?'list':'board');render()};bindDeals(m)}
+const DF=[['price','Price'],['units','Units/pads/doors'],['monthly_rent_per_unit','Rent per unit /mo'],['vacancy_pct','Vacancy %'],['opex_pct','Opex % of income'],['taxes_annual','Taxes /yr'],['insurance_annual','Insurance /yr'],['arv','Value / ARV'],['rehab','Rehab'],
+ ['sf.down_pct','Seller-fin down %'],['sf.rate_pct','Seller-fin rate %'],['sf.amort_years','Amort years'],['sf.balloon_years','Balloon years'],['subto.existing_balance','Sub-to loan balance'],['subto.rate_pct','Sub-to rate %'],['subto.years_left','Sub-to years left'],['subto.cash_to_seller','Cash to seller']];
+const dget=(o,k)=>{const p=k.split('.');let v=o;for(const x of p){v=v==null?undefined:v[x]}return v??''};
+function nvals(m){const o={};m.querySelectorAll('[data-n]').forEach(i=>{if(i.value==='')return;const p=i.dataset.n.split('.');let t=o;p.slice(0,-1).forEach(x=>t=t[x]=t[x]||{});t[p[p.length-1]]=+i.value});return o}
 async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underwriting,m=$('#main');const s=u.structures||{};
   m.innerHTML=`<button class="b ghost sm" id="bk">← Back</button><div class="card" style="border-left:6px solid ${LANEC[d.lane]||'#64748b'}"><h3>${esc(d.address)}</h3>
   <span class="chip">${esc(LANEN[d.lane]||d.lane)}</span>${d.state?`<span class="chip">${esc(d.state)}</span>`:''}${d.inputs.unverified?'<span class="chip">Unverified figures</span>':''}
@@ -65,9 +69,16 @@ async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underw
   ${x.stress_25?`<div class="mut">25% income stress: ${money(x.stress_25.cash_flow_monthly)}/mo ${x.stress_25.survives?'<span class="good">ok</span>':'<span class="bad">fails</span>'}</div>`:''}
   ${x.balloon?`<div class="mut">Balloon yr ${x.balloon.year}: owe ${money(x.balloon.balance_due)} vs refi ${money(x.balloon.refi_capacity_at_0pct_appreciation)} ${x.balloon.passes?'<span class="good">passes</span>':'<span class="bad">fails</span>'}</div>`:''}
   ${(x.risk_flags||[]).map(f=>`<div class="warn">⚠ ${esc(f)}</div>`).join('')}</div>`).join('')}</div>
+  <div class="card"><h4>Run the numbers</h4><div class="mut">Fill in what you know. Results update as you type. Tap Save to keep them on this deal.</div>
+  <div class="grid">${DF.map(([k,l])=>`<label>${l}<input data-n="${k}" inputmode="decimal" value="${esc(dget(d.inputs,k))}"></label>`).join('')}</div>
+  <div id="nout"></div><button class="b" id="nsv" style="margin-top:10px">Save numbers to this deal</button></div>
   <div class="card"><h4>Buyer matches</h4>${d.buyers.map(b=>`<div>${esc(b.name)} <span class="mut">${b.match_score} · ${esc(b.why.join(', '))}</span></div>`).join('')||'<span class="mut">None yet.</span>'}
   <button class="b ghost" id="dp" style="width:100%;margin-top:8px">Draft buyer pitch (goes to approval queue)</button></div>
   <div class="card"><h4>History</h4>${d.history.map(h=>`<div class="mut">${esc(h.at.slice(0,16))} ${esc(h.actor)} ${esc(h.action)}</div>`).join('')}</div>`;
+  const calcN=async()=>{const v=nvals(m);const r=await api('/api/underwrite','POST',{...d.inputs,lane:d.lane,...v,sf:{...(d.inputs.sf||{}),...(v.sf||{})},subto:{...(d.inputs.subto||{}),...(v.subto||{})}});
+    $('#nout').innerHTML=`<div class="bubble"><b>NOI ${money(r.noi)}</b> · cap ${r.cap_rate_pct??'—'}% · ${r.can_cash_flow?'<span class="good">CASH FLOWS</span>':'<span class="warn">does not cash flow</span>'}${(r.flags||[]).map(f=>`<div class="warn">⚠ ${esc(f)}</div>`).join('')}</div>`+Object.values(r.structures||{}).map(x=>`<div class="bubble"><b>${esc(x.name)}</b><div>${money(x.cash_flow_monthly)}/mo · DSCR ${x.dscr??'—'} · CoC ${x.coc_pct??'—'}% · cash in ${money(x.cash_in)}</div>${x.stress_25?`<div class="mut">−25% income: ${money(x.stress_25.cash_flow_monthly)}/mo ${x.stress_25.survives?'ok':'FAILS'}</div>`:''}${x.balloon?`<div class="mut">Balloon: ${x.balloon.passes?'passes':'FAILS by '+money(x.balloon.shortfall)}</div>`:''}${(x.risk_flags||[]).map(f=>`<div class="warn">⚠ ${esc(f)}</div>`).join('')}</div>`).join('')};
+  m.querySelectorAll('[data-n]').forEach(i=>i.oninput=()=>{clearTimeout(calcN.t);calcN.t=setTimeout(calcN,350)});
+  $('#nsv').onclick=async()=>{await api('/api/deals/'+id,'PATCH',{inputs:nvals(m)});dealView(id)};
   $('#bk').onclick=()=>{cur=null;render()};
   let stg=d.stage,sts=d.status;m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stg=+b.dataset.s;m.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('sel',x===b))});
   m.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{sts=b.dataset.st;m.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('sel',x===b))});
