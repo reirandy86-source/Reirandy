@@ -32,3 +32,6 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Cards with lane colors, big price, verdict badge; Pipeline is now a swipeable stage board (List toggle); deal screen has stat tiles and tap-to-move stage and status chips; bigger buttons and icon tab bar.
 - Same data and logic. Old design is in design-backups/v1-2026-12-18/. Tested in a phone-size browser against sample data, no errors.
 - Not deployed. Live site changes only when Randy approves and Grok/Randy redeploys.
+
+## 2026-12-18 - Bot bearer auth
+- Added x-bot + Authorization: Bearer <secret> as a simpler bot login for credential vaults. Signed (HMAC) requests still work. Bots still cannot approve or toggle the kill switch. 10/10 tests pass.

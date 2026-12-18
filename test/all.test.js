@@ -109,3 +109,15 @@ test('knowledge body is immutable via API; notes allowed', async () => {
   const row = await app.q1('SELECT * FROM knowledge WHERE id=?', k.id); assert.equal(row.body, 'original'); assert.equal(row.note, 'fix: ...');
   srv.closeAllConnections(); srv.close();
 });
+
+test('bot bearer auth: works with x-bot + secret, wrong secret rejected, still cannot approve or kill', async () => {
+  const { srv, base } = await setup();
+  const B = (bot, sec, method, path, body) => fetch(base + path, { method, headers: { 'x-bot': bot, authorization: 'Bearer ' + sec, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  assert.equal((await B('muse', 'WRONG', 'GET', '/api/me')).status, 401);
+  assert.equal((await B('nobody', 'm1', 'GET', '/api/me')).status, 401);
+  assert.equal((await B('muse', 'm1', 'GET', '/api/me')).status, 200);
+  assert.equal((await B('claude', 'c1', 'POST', '/api/messages', { body: 'hi' })).status, 403); // read-only scope kept
+  assert.equal((await B('muse', 'm1', 'POST', '/api/messages', { channel: 'muse-claude', body: 'muse connected' })).status, 200);
+  assert.equal((await B('muse', 'm1', 'POST', '/api/kill', { on: true })).status, 403);
+  srv.closeAllConnections(); srv.close();
+});
