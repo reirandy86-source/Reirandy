@@ -1,0 +1,4 @@
+# Inventory of existing tools (read-only; originals untouched)
+Found in Drive (reirandy86@gmail.com): Deal Pipeline - Stage Tracker (sheet, 8 deals, 14 stages) | LAUNCH KIT - Creative Finance Deal Checker | LISTING - Wholesaler Starter Kit | Randy Underwriting Calculator (sheet) | DCFC_Underwriting_Model (sheet) | Morby_Method_Calculator-1.xlsx | RV Park Underwriting - Step by Step | 04 MUSE BRIEF + INBOX (+3 continuations) | 06 MUSE <-> CLAUDE THREAD (several versions) | 07 MUSE ROLE | 09 MUSE DO-NOT-REPLY LIST | Bird Dog Flip Calculator (randallfloyd86 Drive).
+Not found yet: Creative Finance Deal Checker .xlsx, Luke cheat sheets, Discord exports, Grok Bot's CRM, lead packet as a file.
+Next: copy each into backups/ (needs Randy's OK for the Drive copies), wrap each calculator as a module with its own sample test. The Stage Tracker's 14 stages are already the app's stage list.

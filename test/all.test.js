@@ -1,0 +1,110 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert');
+const crypto = require('crypto');
+const uw = require('../lib/underwrite');
+const { App } = require('../lib/app');
+const { createServer } = require('../server');
+
+// Sample numbers taken from Randy's "Deal Pipeline - Stage Tracker" sheet (0% seller-finance notes, 30yr amortization)
+test('payment matches Stage Tracker sample numbers', () => {
+  assert.equal(Math.round(uw.payment(183999, 0, 30)), 511);   // 5860 La Costa Dr  (~$511/mo)
+  assert.equal(Math.round(uw.payment(309900, 0, 30)), 861);   // 1406 Conway Rd    (~$861/mo)
+  assert.equal(Math.round(uw.payment(606200, 0, 30)), 1684);  // 9006 E Clearview  (~$1,684/mo)
+  assert.equal(Math.round(uw.payment(247000, 0, 30)), 686);   // 928 E Main St     (~$686/mo)
+  assert.equal(Math.round(uw.payment(221000, 1.5, 0, true)), 276); // 6235 Goethe: 1.5% interest-only (~$276/mo)
+});
+test('amortizing payment and balance sanity', () => {
+  assert.equal(Math.round(uw.payment(100000, 6, 30)), 600);
+  assert.ok(Math.abs(uw.balance(100000, 6, 30, 360)) < 1);
+});
+test('underwrite: multifamily seller finance + subto + stress + balloon', () => {
+  const r = uw.underwrite({ lane: 'multifamily', price: 800000, units: 4, monthly_rent_per_unit: 1800, vacancy_pct: 5, opex_pct: 40, arv: 800000, expected_fee: 20000,
+    sf: { down_pct: 5, rate_pct: 3, amort_years: 30, balloon_years: 7 },
+    subto: { existing_balance: 500000, rate_pct: 2.25, years_left: 25, cash_to_seller: 40000 } });
+  assert.equal(r.price_per_door, 200000);
+  assert.ok(r.structures.seller_finance.balloon && typeof r.structures.seller_finance.balloon.passes === 'boolean');
+  assert.ok(r.structures.subject_to.risk_flags.includes('due_on_sale'));
+  assert.ok(r.structures.subject_to.stress_25.noi < r.structures.subject_to.noi);
+  assert.ok(r.flags.some(f => f.startsWith('SUBTO')));
+});
+test('commercial subto flags personal guarantee', () => {
+  const r = uw.underwrite({ lane: 'mhp', price: 900000, units: 30, monthly_rent_per_unit: 450, subto: { existing_balance: 750000, rate_pct: 4, years_left: 20 } });
+  assert.ok(r.structures.subject_to.risk_flags.includes('personal_guarantee_possible'));
+});
+
+function setup() {
+  const cfg = { pin: '123456', secret: 's'.repeat(32), bots: { muse: { secret: 'm1', scope: 'write' }, claude: { secret: 'c1', scope: 'read' } } };
+  const app = new App(':memory:', cfg); const srv = createServer(app);
+  return new Promise(res => srv.listen(0, () => res({ app, srv, base: 'http://127.0.0.1:' + srv.address().port, cfg })));
+}
+function botReq(base, id, secret, method, path, bodyObj) {
+  const body = bodyObj ? JSON.stringify(bodyObj) : '';
+  const ts = Date.now(), nonce = crypto.randomUUID();
+  const sig = crypto.createHmac('sha256', secret).update(`${ts}.${nonce}.${method}.${path}.${crypto.createHash('sha256').update(body).digest('hex')}`).digest('hex');
+  return fetch(base + path, { method, body: body || undefined, headers: { 'x-bot': id, 'x-ts': String(ts), 'x-nonce': nonce, 'x-sig': sig } });
+}
+const human = async (base) => { const r = await fetch(base + '/api/login', { method: 'POST', body: JSON.stringify({ pin: '123456' }) }); return (await r.json()).token; };
+
+test('auth, signing, replay, scopes', async () => {
+  const { srv, base } = await setup();
+  assert.equal((await fetch(base + '/api/me')).status, 401);
+  assert.equal((await fetch(base + '/api/login', { method: 'POST', body: JSON.stringify({ pin: 'x' }) })).status, 401);
+  assert.equal((await botReq(base, 'muse', 'WRONG', 'GET', '/api/me')).status, 401);
+  assert.equal((await botReq(base, 'nobody', 'x', 'GET', '/api/me')).status, 401);
+  assert.equal((await botReq(base, 'muse', 'm1', 'GET', '/api/me')).status, 200);
+  assert.equal((await botReq(base, 'claude', 'c1', 'POST', '/api/messages', { body: 'hi' })).status, 403); // read-only
+  assert.equal((await botReq(base, 'muse', 'm1', 'POST', '/api/messages', { body: 'hi', channel: 'shared' })).status, 200);
+  srv.closeAllConnections(); srv.close();
+});
+
+test('bots can draft but never approve; approval only by Randy; kill switch blocks approve', async () => {
+  const { srv, base, app } = await setup(); const tok = await human(base);
+  const d = await (await botReq(base, 'muse', 'm1', 'POST', '/api/drafts', { channel: 'email', body: 'hello broker' })).json();
+  assert.ok(d.id);
+  assert.equal((await botReq(base, 'muse', 'm1', 'POST', `/api/drafts/${d.id}/approve`, {})).status, 403);
+  assert.equal((await botReq(base, 'muse', 'm1', 'POST', '/api/kill', { on: false })).status, 403);
+  const H = { authorization: 'Bearer ' + tok };
+  await fetch(base + '/api/kill', { method: 'POST', headers: H, body: JSON.stringify({ on: true }) });
+  assert.equal((await fetch(base + `/api/drafts/${d.id}/approve`, { method: 'POST', headers: H, body: '{}' })).status, 409);
+  await fetch(base + '/api/kill', { method: 'POST', headers: H, body: JSON.stringify({ on: false }) });
+  const ok = await fetch(base + `/api/drafts/${d.id}/approve`, { method: 'POST', headers: H, body: '{}' });
+  assert.equal(ok.status, 200); assert.equal((await ok.json()).state, 'approved');
+  assert.ok(app.q("SELECT 1 FROM audit WHERE action='draft.decide.denied'").length === 1);
+  srv.closeAllConnections(); srv.close();
+});
+
+test('SFR outside Oregon blocked; other lanes open; dedupe merges', async () => {
+  const { srv, base, app } = await setup(); const tok = await human(base); const H = { authorization: 'Bearer ' + tok };
+  const post = b => fetch(base + '/api/deals', { method: 'POST', headers: H, body: JSON.stringify(b) }).then(r => r.json());
+  const a = await post({ address: '12 Main Street', state: 'OH', lane: 'sfr', price: 100000, source: 'email', contact: { name: 'Pat', phone: '(555) 123-4567', email: 'p@x.com' } });
+  const u = JSON.parse(app.q1('SELECT underwriting FROM deals WHERE id=?', a.id).underwriting);
+  assert.ok(u.flags.some(f => f.startsWith('LANE_BLOCKED')));
+  const dr = await botReq(base, 'muse', 'm1', 'POST', '/api/drafts', { deal_id: a.id, body: 'x' });
+  assert.equal(dr.status, 500); // blocked by rule
+  const b = await post({ address: '12 Main St.', state: 'OH', lane: 'sfr', source: 'facebook', source_links: ['fb://1'] });
+  assert.equal(b.merged, true); assert.equal(b.id, a.id);
+  const c = await post({ address: '5 Park Rd', state: 'WV', lane: 'mhp', price: 900000, units: 30, inputs: { units: 30, monthly_rent_per_unit: 450 }, expected_fee: 40000 });
+  assert.equal(c.merged, false);
+  const contact = app.q1('SELECT * FROM contacts WHERE id=1');
+  assert.equal(contact.phone_masked, '***-***-4567'); assert.ok(!JSON.stringify(contact).includes('555'));
+  srv.closeAllConnections(); srv.close();
+});
+
+test('ping debounce 15 min and long-poll delivery', async () => {
+  const { srv, base } = await setup(); const tok = await human(base); const H = { authorization: 'Bearer ' + tok };
+  const p = () => fetch(base + '/api/messages', { method: 'POST', headers: H, body: JSON.stringify({ channel: 'muse-claude', kind: 'ping', topic: '06', body: '@muse ping' }) }).then(r => r.json());
+  const first = await p(), second = await p();
+  assert.equal(first.debounced, false); assert.equal(second.debounced, true); assert.equal(first.id, second.id);
+  const lp = fetch(base + `/api/messages?since=${first.id}&wait=5`, { headers: H }).then(r => r.json());
+  setTimeout(() => fetch(base + '/api/messages', { method: 'POST', headers: H, body: JSON.stringify({ channel: 'shared', body: 'live' }) }), 100);
+  const out = await lp; assert.equal(out.messages[0].body, 'live');
+  srv.closeAllConnections(); srv.close();
+});
+
+test('knowledge body is immutable via API; notes allowed', async () => {
+  const { srv, base, app } = await setup(); const tok = await human(base); const H = { authorization: 'Bearer ' + tok };
+  const k = await (await fetch(base + '/api/knowledge', { method: 'POST', headers: H, body: JSON.stringify({ title: 'SubTo', source_tag: 'drive', body: 'original' }) })).json();
+  await fetch(base + `/api/knowledge/${k.id}/note`, { method: 'POST', headers: H, body: JSON.stringify({ note: 'fix: ...' }) });
+  const row = app.q1('SELECT * FROM knowledge WHERE id=?', k.id); assert.equal(row.body, 'original'); assert.equal(row.note, 'fix: ...');
+  srv.closeAllConnections(); srv.close();
+});
