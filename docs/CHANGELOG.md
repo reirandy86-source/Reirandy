@@ -18,3 +18,7 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Server-sent events removed; replaced by long-poll (bots) and a 5 s pulse check (phone app). Slightly slower than push; still seconds.
 - DigitalOcean check: the old droplet was destroyed (Dec 8 suspension); second account has none. Nothing is running there.
 - Decision pending: fold Grok Bot's CRM into this app (preferred: one app, import its data) once its location is known. Dropbox is file sync, not a data merge.
+
+## 2026-12-18 - Deployed
+- Deal Desk Worker is live at deal-desk.reirandy86.workers.dev (deployed by Grok via the Cloudflare API from this branch). D1 database id recorded in wrangler.toml (an id, not a secret) so GitHub builds work.
+- Nothing sends anywhere. Old CRM untouched.

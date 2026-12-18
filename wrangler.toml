@@ -11,5 +11,5 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "deal-desk"
-database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+database_id = "9d5577b1-a204-4a78-8126-e6e5f8d64c65"
 migrations_dir = "migrations"
