@@ -22,3 +22,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 ## 2026-12-18 - Deployed
 - Deal Desk Worker is live at deal-desk.reirandy86.workers.dev (deployed by Grok via the Cloudflare API from this branch). D1 database id recorded in wrangler.toml (an id, not a secret) so GitHub builds work.
 - Nothing sends anywhere. Old CRM untouched.
+
+## 2026-12-18 - Design saved
+- Original phone design saved two ways: git tag `design-v1-2026-12-18`, and a copy in `design-backups/v1-2026-12-18/`.
+- To go back: `git checkout design-v1-2026-12-18 -- public`, then redeploy.
+- Redesign (cards, tappable pipeline, bigger buttons) is next. The live site does not change until Randy approves the new look.
