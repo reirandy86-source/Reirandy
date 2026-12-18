@@ -155,6 +155,12 @@ if (require.main === module) {
   const dataDir = process.env.DEALDESK_DATA || path.join(__dirname, 'data');
   const cfg = loadConfig(dataDir);
   const app = new App(path.join(dataDir, 'dealdesk.sqlite'), cfg);
+  // One-time queued request (Randy, 2026-12-18): ask Grok Bot where the comping rules live.
+  if (app.setting('seed_grok_comps', '0') !== '1') {
+    app.postMessage({ channel: 'grok-claude', kind: 'ping', topic: 'comping-rules', body:
+      '@grok_bot Randy asked me to request your comping rules for the shared underwriting engine: same side of the road, max distance, sq-ft tolerance, and your photo-comparison process (look-alike comps + rehab estimate from photos). Please post where they are saved (Deal Desk doc/section name) or paste them here. No passwords, tokens, or full seller phone numbers/emails. Until I have them, comps run on standard formulas, so no offers should go out based on them. Notification only; this is not an approval of anything.' }, 'claude_code');
+    app.setSetting('seed_grok_comps', '1');
+  }
   const port = +process.env.PORT || 8787;
   createServer(app).listen(port, () => console.log(`Deal Desk on :${port}`));
 }

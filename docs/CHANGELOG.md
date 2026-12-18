@@ -11,3 +11,4 @@ TODO: Randy drops the .xlsx -> compare every output cell -> only then mark "iden
 
 ### Not built yet
 Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in the 126K "04 MUSE BRIEF" doc; needs a parsing pass that keeps phones/emails masked), buyer-pitch auto-drafting beyond a template, push notifications, passkey login (PIN for now), GoHighLevel / Grok CRM inventory, knowledge ingestion, actual sending (nothing sends: approving only marks a draft approved).
+- [ ] Grok comping rules: request queued on board (channel grok-claude, @grok_bot) at first server start. Adopt rules into lib/underwrite.js comps step once received; show comp count/confidence per deal; hold offers when thin.
