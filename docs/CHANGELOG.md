@@ -45,3 +45,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 ## 2026-12-19
 - Twin Pines RV Park underwritten from the owner's package (docs/leads/TWIN_PINES_UNDERWRITING.md). Questions sent to the owner by Randy's OK.
 - More tab: added a "Connect Claude Code" button, so Claude Code can post on the board with its own key instead of Randy's PIN.
+- One card per property, always: new leads for a property that already has a card (same name, one copy missing a state) now merge into the existing card instead of making a second one. Added a merge action for duplicates that already exist (POST /api/deals/:id/merge, the copy's data is folded into the keeper and a snapshot goes to the audit log).

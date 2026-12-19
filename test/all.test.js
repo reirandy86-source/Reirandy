@@ -134,3 +134,15 @@ test('connect-a-bot key: only Randy can make one, stored hashed, works as bearer
   assert.equal((await B('dd_wrong')).status, 401);
   srv.closeAllConnections(); srv.close();
 });
+
+test('same property named twice (one without a state) merges into one card, and mergeDeals folds a duplicate', async () => {
+  const { srv, app } = await setup();
+  const a = await app.upsertDeal({ lane: 'rv_park', address: 'Test Pines RV Park \u2014 1 Main St, Odessa, TX', state: 'TX', price: 800000 }, 't');
+  const b = await app.upsertDeal({ lane: 'rv_park', address: 'Test Pines RV Park \u2014 city/state not stated', state: '' }, 't');
+  assert.equal(b.id, a.id); assert.equal(b.merged, true);
+  const c = await app.upsertDeal({ lane: 'rv_park', address: 'Other Park \u2014 x', state: 'TX' }, 't');
+  const m = await app.mergeDeals(c.id, a.id, 't');
+  assert.equal(m.id, a.id);
+  assert.equal(await app.q1('SELECT id FROM deals WHERE id=?', c.id), undefined);
+  srv.closeAllConnections?.(); srv.close();
+});
