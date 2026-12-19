@@ -39,8 +39,8 @@ async function home(m){const d=await api('/api/dashboard');const total=(d.by_sta
   `<h2>Bots</h2><div class="card">`+(d.bots.map(b=>`<div style="margin:6px 0"><b>${esc(b.bot)}</b> <span class="mut">${esc(b.line||'')} · ${esc((b.last_seen||'').slice(11,16))}Z</span></div>`).join('')||'<span class="mut">No bot has checked in yet.</span>')+`</div>`;
   bindDeals(m);m.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;const id=e.target.dataset.id;try{await api(`/api/drafts/${id}/${a}`,'POST',{body:m.querySelector(`[data-ed="${id}"]`).value});render()}catch(x){alert(x.message)}}}
 async function pipe(m){const lane=localStorage.getItem('dd_lane')||'';const q=localStorage.getItem('dd_q')||'';const view=localStorage.getItem('dd_view')||'board';
-  const ds=await api(`/api/deals?lane=${lane}&q=${encodeURIComponent(q)}`);
-  const top=`<div class="scroller"><button class="chip btn ${lane===''?'sel':''}" data-l="">All</button>${me.lanes.map(l=>`<button class="chip btn ${lane===l?'sel':''}" data-l="${l}">${esc(LANEN[l]||l)}</button>`).join('')}</div>
+  const bd=lane==='__bd';const ds=await api(`/api/deals?${bd?'source=wholesaler':'lane='+lane}&q=${encodeURIComponent(q)}`);
+  const top=`<div class="scroller"><button class="chip btn ${lane===''?'sel':''}" data-l="">All</button>${me.lanes.map(l=>`<button class="chip btn ${lane===l?'sel':''}" data-l="${l}">${esc(LANEN[l]||l)}</button>`).join('')}<button class="chip btn ${bd?'sel':''}" data-l="__bd">🐕 Bird dog</button></div>
   <div class="row"><input id="q" placeholder="Search deals" value="${esc(q)}" style="flex:3"><button class="b ghost sm" id="vw" style="flex:1">${view==='board'?'List':'Board'}</button></div><div class="mut" style="margin:4px 2px">${ds.length} deals</div>`;
   let body='';
   if(!ds.length)body='<div class="card empty">No deals match.</div>';
@@ -53,6 +53,7 @@ const DF=[['price','Price'],['units','Units/pads/doors'],['monthly_rent_per_unit
  ['sf.down_pct','Seller-fin down %'],['sf.rate_pct','Seller-fin rate %'],['sf.amort_years','Amort years'],['sf.balloon_years','Balloon years'],['subto.existing_balance','Sub-to loan balance'],['subto.rate_pct','Sub-to rate %'],['subto.years_left','Sub-to years left'],['subto.cash_to_seller','Cash to seller']];
 const dget=(o,k)=>{const p=k.split('.');let v=o;for(const x of p){v=v==null?undefined:v[x]}return v??''};
 function nvals(m){const o={};m.querySelectorAll('[data-n]').forEach(i=>{if(i.value==='')return;const p=i.dataset.n.split('.');let t=o;p.slice(0,-1).forEach(x=>t=t[x]=t[x]||{});t[p[p.length-1]]=+i.value});return o}
+const BD=[['vetted','Wholesaler checked out (who they are, Sub2 member, references)'],['contract','Proof they have the seller under contract'],['details','Deal details gathered (price, terms, assignable?)'],['buyer','Matched to one of my buyers'],['agreement','Written bird-dog / JV agreement, attorney checked'],['dd','Buyer finished their own due diligence'],['sent','Randy OK to pass it along']];
 async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underwriting,m=$('#main');const s=u.structures||{};
   m.innerHTML=`<button class="b ghost sm" id="bk">← Back</button><div class="card" style="border-left:6px solid ${LANEC[d.lane]||'#64748b'}"><h3>${esc(d.address)}</h3>
   <span class="chip">${esc(LANEN[d.lane]||d.lane)}</span>${d.state?`<span class="chip">${esc(d.state)}</span>`:''}${d.inputs.unverified?'<span class="chip">Unverified figures</span>':''}<span class="chip">Source: ${esc(d.inputs.source_type||'not checked')}</span>
@@ -63,6 +64,7 @@ async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underw
   <div class="mut">${esc(d.gate.state_rule?.note||'')}</div></div>
   <div class="card"><label style="margin-top:0">Stage (tap to move)</label><div class="scroller" id="stg">${me.stages.map((x,i)=>`<button class="chip btn ${d.stage===i+1?'sel':''}" data-s="${i+1}">${i+1}. ${esc(x)}</button>`).join('')}</div>
   <label>Who is behind this lead? (never chase another wholesaler's deal)</label><div class="scroller" id="srcs">${['owner','broker','wholesaler','unknown'].map(x=>`<button class="chip btn ${d.inputs.source_type===x?'sel':''}" data-src="${x}">${x}</button>`).join('')}</div>
+  ${d.inputs.source_type==='wholesaler'?`<div class="card" style="margin:8px 0"><b>🐕 Bird dog checklist</b><div class="mut">Someone else already has this under contract. We only match it to a buyer. We never negotiate or contact the seller.</div>${BD.map(([k,t])=>`<label style="display:block;margin-top:6px"><input type="checkbox" style="width:auto" data-bd="${k}" ${(d.inputs.bd||{})[k]?'checked':''}> ${t}</label>`).join('')}</div>`:''}
   <label>Status</label><div class="scroller" id="sts">${me.statuses.map(x=>`<button class="chip btn ${d.status===x?'sel':''}" data-st="${x}">${esc(x.replace('_',' '))}</button>`).join('')}</div>
   <label>Expected fee</label><input id="fee" inputmode="decimal" value="${d.expected_fee||''}"><label>Notes</label><textarea id="nt" rows="4">${esc(d.notes)}</textarea>
   <label><input type="checkbox" id="keep" style="width:auto" ${d.keep_for_myself?'checked':''}> Keep for myself (investor shortlist)</label><button class="b" id="sv" style="margin-top:12px">Save</button></div>
@@ -83,6 +85,7 @@ async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underw
   $('#bk').onclick=()=>{cur=null;render()};
   let stg=d.stage,sts=d.status;m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stg=+b.dataset.s;m.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('sel',x===b))});
   m.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{sts=b.dataset.st;m.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('sel',x===b))});
+  m.querySelectorAll('[data-bd]').forEach(c=>c.onchange=async()=>{const bd={...(d.inputs.bd||{})};m.querySelectorAll('[data-bd]').forEach(x=>bd[x.dataset.bd]=x.checked);await api('/api/deals/'+id,'PATCH',{inputs:{bd}})});
   m.querySelectorAll('[data-src]').forEach(b=>b.onclick=async()=>{await api('/api/deals/'+id,'PATCH',{inputs:{source_type:b.dataset.src}});dealView(id)});
   $('#sv').onclick=async()=>{await api('/api/deals/'+id,'PATCH',{stage:stg,status:sts,expected_fee:+$('#fee').value||0,notes:$('#nt').value,keep_for_myself:$('#keep').checked?1:0});dealView(id)};
   $('#dp').onclick=async()=>{const best=d.buyers[0];await api('/api/drafts','POST',{deal_id:id,kind:'buyer_pitch',channel:'facebook',body:`DRAFT — ${d.lane} in ${d.state}, ${money(d.inputs.price)}. Cash flow est. ${money((s[u.best_structure]||{}).cash_flow_monthly)}/mo (${u.best_structure}). [Randy: edit before approving; no income claims.]`});alert('Drafted. Find it on Home.')}}
