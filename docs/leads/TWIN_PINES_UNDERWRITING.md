@@ -56,3 +56,13 @@ Value on base NOI: about $855K at 8%, $760K at 9%, $684K at 10%.
 
 ### Read
 The deal moved from "doesn't work at the ask" to "borderline works at $800K" if (1) the management cost is truly in the P&L, (2) 30 pads at $500 is real on the rent roll, and (3) the noteholder language is not an underlying lender who can block or call it. The Dec 31 deadline is a pressure point; do not let it rush diligence. Texas: written equitable-interest disclosure, no brokering. Randy decides any offer; nothing sent.
+
+---
+## Correction 2026-12-19 — checked line by line against the owner's Income Statement (Dec 2025 - Nov 2026, through NOI)
+Income $163,523.58; cost of goods $6,109.30; expenses $68,858.96; NOI $88,555.32. What the statement actually shows:
+- **Already included:** electric $36,768 (ENGIE $18,473 + NRG $18,295; park pays all of it, so summer electric is answered by the package), management company "Campground Support" $6,109 (in cost of goods), commercial/liability insurance $1,790, internet, trash, maintenance, marketing, software, contractor $2,350.
+- **Not in the statement:** property tax (no line), reserves (not an expense line), any payroll or wage line for the on-site manager, debt service (NOI is before debt).
+- **My earlier note that the P&L has "no management line" was wrong.** Campground Support is the paid management company. The earlier 8% management add-on has been removed since 12/19 (base NOI $68.4K already excludes it).
+- **Cancellation revenue $3,057.20:** $2,810.50 is one December 2025 amount; the other $246.70 spread over Jan-May. I removed the full $3,057 as conservative. It is not all "one-time".
+- Base NOI check: 163,523.58 - 6,109.30 - 3,057.20 - 68,858.96 - 8,101 (tax estimate) - 9,000 (reserves, my $250/pad assumption) = 68,397.
+- Still open: how the on-site manager is paid (no payroll line), property and wind insurance, the note's noteholder wording, the current pad-by-pad rent roll.
