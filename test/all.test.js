@@ -194,3 +194,14 @@ test('a bot can withdraw only its own pending draft, and the Approvals list name
   await assert.rejects(app.withdrawDraft(a.id, 'claude_code'), /pending/);
   srv.closeAllConnections(); srv.close();
 });
+
+test('bird dog board matches wholesaler deals to buyers, including buyers with no buy box yet', async () => {
+  const { srv, app } = await setup();
+  const w = await app.upsertDeal({ lane: 'multifamily', address: 'W Duplex \u2014 1 A St, Dayton, OH', state: 'OH', inputs: { source_type: 'wholesaler', price: 90000 } }, 't');
+  await app.run("INSERT INTO buyers(name,lanes,states,financing,notes) VALUES('Open Box Buyer','[\"sfr\"]','[]','[]','NEEDS BUY BOX. Ask.')");
+  await app.run("INSERT INTO buyers(name,lanes,states,financing,notes) VALUES('Fit Buyer','[\"multifamily\"]','[\"OH\"]','[]','box confirmed')");
+  const b = await app.birdDogBoard();
+  assert.equal(b.length, 1); assert.equal(b[0].confirmed, 1); assert.equal(b[0].possible, 1);
+  assert.equal(b[0].top[0].name, 'Fit Buyer');
+  srv.closeAllConnections?.(); srv.close();
+});
