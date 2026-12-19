@@ -64,3 +64,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - **Each draft now says which property it is for**, the lane, where we found it, the asking price and stated NOI (marked unverified), plus **Owner / Broker / Wholesaler buttons** right on the card, so you can confirm who is behind a lead and approve in one place.
 - **Bots can withdraw their own pending drafts** (`POST /api/drafts/:id/withdraw`) to replace them with corrected ones. This never approves or sends anything, and a bot can only withdraw drafts it wrote itself. Approve, reject and edit remain Randy only.
 - Service worker cache `dd-v6`. 15 tests pass.
+- Approvals cards show a "Looks like:" line (a best guess at owner, broker or wholesaler, with the reason, from the contact's email company and cue words in the post). It is only a hint. Randy still taps the final answer, and approval stays blocked until he does. Cache `dd-v7`.
