@@ -80,3 +80,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Overhaul batch: Approvals filter chips with counts (All, Email, Facebook, Crexi, Unconfirmed); a Sent list on Home (GET /api/sent); one shared rules list every bot reads (GET /api/rules, lib/rules.js).
 - Fix blank screens and jumping: the app no longer redraws the page by itself every few seconds. It shows a 'New updates, tap to refresh' button instead, keeps your scroll spot, and the bird dog section loads without blocking taps.
 - Fixed screens jumping, going blank, Home button doing nothing: a slow older screen could land after you tapped a newer one and overwrite it. Old answers are now dropped, errors show a Try again button, and the app waits for each screen to finish.
+- Fixed the 'Try again' screen: one card with empty details crashed the Home list. The app now treats empty details as blank.

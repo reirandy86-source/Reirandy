@@ -219,3 +219,12 @@ test('sent list and shared rules endpoint', async () => {
   const l = await app.sentList(); assert.equal(l.length, 1); assert.equal(l[0].status, 'sent');
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('dashboard survives a draft whose card has no inputs', async () => {
+  const { srv, app } = await setup();
+  const o = await app.upsertDeal({ lane: 'rv_park', address: 'N Park \u2014 4 A St, Tyler, TX', state: 'TX' }, 't');
+  await app.run("UPDATE deals SET inputs=NULL WHERE id=?", o.id);
+  await app.createDraft({ deal_id: o.id, kind: 'package_request', body: 'x' }, 't');
+  const d = await app.dashboard(); assert.equal(d.waiting_on_randy.length, 1);
+  srv.closeAllConnections?.(); srv.close();
+});
