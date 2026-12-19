@@ -89,3 +89,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Land deals no longer list SFR-only "needs buy box" buyers as possible matches.
 - Oil Well Rd card (184) set to Due Diligence stage, owner source, contract terms in notes.
 - Seller finance can use the contract's fixed monthly payment, cash to get in, note amount and stated balloon (engine + analyzer fields). Land deals with a seller-finance deal run without income. Oil Well Rd card filled with its real terms. App cache v20.
+- Buyer matches: 'said no' button per buyer on a deal (inputs.declined_buyers); declined buyers never match that deal again. David Lisi removed from Oil Well Rd. Cache v21.
