@@ -41,3 +41,7 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 
 ## 2026-12-18 - Deal analyzer inside each deal
 - Every deal screen now has "Run the numbers": enter price, rent, expenses, seller-finance and sub-to terms, see cash / seller-finance / sub-to results live, and Save them to the deal. The separate Numbers tab stays.
+
+## 2026-12-19
+- Twin Pines RV Park underwritten from the owner's package (docs/leads/TWIN_PINES_UNDERWRITING.md). Questions sent to the owner by Randy's OK.
+- More tab: added a "Connect Claude Code" button, so Claude Code can post on the board with its own key instead of Randy's PIN.
