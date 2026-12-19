@@ -210,3 +210,12 @@ test('bird dog board matches wholesaler deals to buyers, including buyers with n
   assert.equal(b[0].top[0].name, 'Fit Buyer');
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('sent list and shared rules endpoint', async () => {
+  const { srv, app } = await setup();
+  const o = await app.upsertDeal({ lane: 'rv_park', address: 'S Park \u2014 3 A St, Tyler, TX', state: 'TX', inputs: { source_type: 'broker' } }, 't');
+  const d = await app.createDraft({ deal_id: o.id, kind: 'package_request', body: 'x' }, 't');
+  await app.setDraftTo(d.id, 'a@example.com', 'randy', true); await app.decideDraft(d.id, 'approve', '', 'randy'); await app.markSent(d.id, true, '', 'claude_code');
+  const l = await app.sentList(); assert.equal(l.length, 1); assert.equal(l[0].status, 'sent');
+  srv.closeAllConnections?.(); srv.close();
+});

@@ -77,3 +77,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Any bot may set the recipient address on a pending email draft (Randy still sees it on the card and approves).
 - claude_code may withdraw any pending draft (cleanup). Wholesaler cards no longer get seller-facing drafts.
 - Hardening (Randy asked for it to be built solid): wholesaler deals accept buyer pitches only, never messages to the wholesaler. A draft Randy rejected or approved is never recreated, and duplicates are blocked. One bot cannot add more than 60 drafts an hour.
+- Overhaul batch: Approvals filter chips with counts (All, Email, Facebook, Crexi, Unconfirmed); a Sent list on Home (GET /api/sent); one shared rules list every bot reads (GET /api/rules, lib/rules.js).
