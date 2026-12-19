@@ -55,13 +55,14 @@ const dget=(o,k)=>{const p=k.split('.');let v=o;for(const x of p){v=v==null?unde
 function nvals(m){const o={};m.querySelectorAll('[data-n]').forEach(i=>{if(i.value==='')return;const p=i.dataset.n.split('.');let t=o;p.slice(0,-1).forEach(x=>t=t[x]=t[x]||{});t[p[p.length-1]]=+i.value});return o}
 async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underwriting,m=$('#main');const s=u.structures||{};
   m.innerHTML=`<button class="b ghost sm" id="bk">← Back</button><div class="card" style="border-left:6px solid ${LANEC[d.lane]||'#64748b'}"><h3>${esc(d.address)}</h3>
-  <span class="chip">${esc(LANEN[d.lane]||d.lane)}</span>${d.state?`<span class="chip">${esc(d.state)}</span>`:''}${d.inputs.unverified?'<span class="chip">Unverified figures</span>':''}
+  <span class="chip">${esc(LANEN[d.lane]||d.lane)}</span>${d.state?`<span class="chip">${esc(d.state)}</span>`:''}${d.inputs.unverified?'<span class="chip">Unverified figures</span>':''}<span class="chip">Source: ${esc(d.inputs.source_type||'not checked')}</span>
   <div class="stat"><div><b>${money(d.inputs.price)}</b><span>Price</span></div><div><b>${u.cap_rate_pct!=null?u.cap_rate_pct+'%':'—'}</b><span>Cap rate</span></div><div><b>${money(d.expected_fee)}</b><span>Expected fee</span></div></div>
   ${d.inputs.stated_noi?`<div class="mut" style="margin-top:8px">Seller-stated NOI ${money(d.inputs.stated_noi)} (not verified)</div>`:''}
   <div class="mut" style="margin-top:4px">Best structure: ${esc(u.best_structure||'needs numbers')}</div>
   ${(u.flags||[]).map(f=>`<div class="warn">⚠ ${esc(f)}</div>`).join('')}${d.gate.allowed?'':`<div class="bad">${esc(d.gate.reason)}</div>`}
   <div class="mut">${esc(d.gate.state_rule?.note||'')}</div></div>
   <div class="card"><label style="margin-top:0">Stage (tap to move)</label><div class="scroller" id="stg">${me.stages.map((x,i)=>`<button class="chip btn ${d.stage===i+1?'sel':''}" data-s="${i+1}">${i+1}. ${esc(x)}</button>`).join('')}</div>
+  <label>Who is behind this lead? (never chase another wholesaler's deal)</label><div class="scroller" id="srcs">${['owner','broker','wholesaler','unknown'].map(x=>`<button class="chip btn ${d.inputs.source_type===x?'sel':''}" data-src="${x}">${x}</button>`).join('')}</div>
   <label>Status</label><div class="scroller" id="sts">${me.statuses.map(x=>`<button class="chip btn ${d.status===x?'sel':''}" data-st="${x}">${esc(x.replace('_',' '))}</button>`).join('')}</div>
   <label>Expected fee</label><input id="fee" inputmode="decimal" value="${d.expected_fee||''}"><label>Notes</label><textarea id="nt" rows="4">${esc(d.notes)}</textarea>
   <label><input type="checkbox" id="keep" style="width:auto" ${d.keep_for_myself?'checked':''}> Keep for myself (investor shortlist)</label><button class="b" id="sv" style="margin-top:12px">Save</button></div>
@@ -82,6 +83,7 @@ async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underw
   $('#bk').onclick=()=>{cur=null;render()};
   let stg=d.stage,sts=d.status;m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stg=+b.dataset.s;m.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('sel',x===b))});
   m.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{sts=b.dataset.st;m.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('sel',x===b))});
+  m.querySelectorAll('[data-src]').forEach(b=>b.onclick=async()=>{await api('/api/deals/'+id,'PATCH',{inputs:{source_type:b.dataset.src}});dealView(id)});
   $('#sv').onclick=async()=>{await api('/api/deals/'+id,'PATCH',{stage:stg,status:sts,expected_fee:+$('#fee').value||0,notes:$('#nt').value,keep_for_myself:$('#keep').checked?1:0});dealView(id)};
   $('#dp').onclick=async()=>{const best=d.buyers[0];await api('/api/drafts','POST',{deal_id:id,kind:'buyer_pitch',channel:'facebook',body:`DRAFT — ${d.lane} in ${d.state}, ${money(d.inputs.price)}. Cash flow est. ${money((s[u.best_structure]||{}).cash_flow_monthly)}/mo (${u.best_structure}). [Randy: edit before approving; no income claims.]`});alert('Drafted. Find it on Home.')}}
 async function contacts(m){const cs=await api('/api/contacts');m.innerHTML=cs.map(c=>`<div class="card"><b>${esc(c.name||'(no name)')}</b> <span class="chip">${esc(c.kind)}</span><div class="mut">${esc(c.phone_masked)} ${esc(c.email_masked)} · opted in: ${c.opted_in?'yes':'no'}</div><div class="mut">last touch ${esc(c.last_touch||'—')} · next ${esc(c.next_followup||'—')}</div></div>`).join('')||'<div class="card mut">No contacts.</div>'}

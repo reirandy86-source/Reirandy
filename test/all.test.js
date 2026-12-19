@@ -146,3 +146,16 @@ test('same property named twice (one without a state) merges into one card, and 
   assert.equal(await app.q1('SELECT id FROM deals WHERE id=?', c.id), undefined);
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('wholesaler-sourced deals get bird-dog drafts only; approval needs a confirmed owner/broker source', async () => {
+  const { srv, app } = await setup();
+  const w = await app.upsertDeal({ lane: 'rv_park', address: 'W Park \u2014 1 A St, Tyler, TX', state: 'TX', inputs: { source_type: 'wholesaler' } }, 't');
+  await assert.rejects(app.createDraft({ deal_id: w.id, kind: 'package_request', body: 'x' }, 't'), /wholesaler/);
+  assert.ok((await app.createDraft({ deal_id: w.id, kind: 'bird_dog', body: 'x' }, 't')).id);
+  const o = await app.upsertDeal({ lane: 'rv_park', address: 'O Park \u2014 2 A St, Tyler, TX', state: 'TX' }, 't');
+  const d = await app.createDraft({ deal_id: o.id, kind: 'package_request', body: 'x' }, 't');
+  await assert.rejects(app.decideDraft(d.id, 'approve', '', 'randy'), /SOURCE NOT CONFIRMED/);
+  await app.updateDeal(o.id, { inputs: { source_type: 'owner' } }, 'randy');
+  assert.equal((await app.decideDraft(d.id, 'approve', '', 'randy')).state, 'approved');
+  srv.closeAllConnections?.(); srv.close();
+});
