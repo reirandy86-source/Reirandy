@@ -58,3 +58,9 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Tap any buyer in the Buyers tab to open it. Shows contact on file (masked only), an editable buy box (what they buy, states, price range, financing, notes), a "Buy box confirmed" checkbox, and the message to ask for their buy box with a Copy button. The message is never sent by the app.
 - Buyers tab has filters: All, Needs buy box, Sub-to / seller finance.
 - Service worker cache `dd-v5`.
+
+## 2026-12-19 — Approvals screen fixes
+- **Approvals now shows every pending draft** (was capped at 50, so most were hidden), and the "Waiting on you" count is the true count.
+- **Each draft now says which property it is for**, the lane, where we found it, the asking price and stated NOI (marked unverified), plus **Owner / Broker / Wholesaler buttons** right on the card, so you can confirm who is behind a lead and approve in one place.
+- **Bots can withdraw their own pending drafts** (`POST /api/drafts/:id/withdraw`) to replace them with corrected ones. This never approves or sends anything, and a bot can only withdraw drafts it wrote itself. Approve, reject and edit remain Randy only.
+- Service worker cache `dd-v6`. 15 tests pass.

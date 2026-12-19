@@ -174,3 +174,17 @@ test('wake link: a board message pings the other bot automatically', async () =>
   await assert.rejects(app.setWake('muse', 'http://localhost/x'), /https/);
   hook.close(); srv.closeAllConnections?.(); srv.close();
 });
+
+test('a bot can withdraw only its own pending draft, and the Approvals list names the property and source', async () => {
+  const { srv, app } = await setup();
+  const o = await app.upsertDeal({ lane: 'rv_park', address: 'Pines Park \u2014 5 A St, Tyler, TX', state: 'TX', inputs: { source_channel: 'crexi_listing' } }, 'muse');
+  const a = await app.createDraft({ deal_id: o.id, kind: 'package_request', body: 'old' }, 'claude_code');
+  await assert.rejects(app.withdrawDraft(a.id, 'muse'), /only the author/);
+  const dash = await app.dashboard();
+  assert.equal(dash.waiting_on_randy[0].deal_address, 'Pines Park \u2014 5 A St, Tyler, TX');
+  assert.equal(dash.waiting_on_randy[0].source_channel, 'crexi_listing');
+  assert.equal((await app.withdrawDraft(a.id, 'claude_code')).state, 'withdrawn');
+  assert.equal((await app.dashboard()).waiting_on_randy.length, 0);
+  await assert.rejects(app.withdrawDraft(a.id, 'claude_code'), /pending/);
+  srv.closeAllConnections(); srv.close();
+});
