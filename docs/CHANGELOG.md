@@ -93,3 +93,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Saving part of the seller-finance or sub-to terms no longer wipes the other terms already on the card (sf/subto merge). Oil Well card has taxes and insurance from the one-pager.
 - Structures: seller finance listed first, plain 'All cash' option labelled as not this deal when seller finance exists. Cache v22.
 - Deal page: seller-finance fields (cash to get in, note, fixed payment, balloon) shown and editable; top row shows buyer cash in, payment, cash flow. Cache v23.
+- Approve tab: messages to buyers show a TO A BUYER label and no owner/broker/wholesaler chips, banner or missing-info line; not counted as Unconfirmed. Cache v24.
