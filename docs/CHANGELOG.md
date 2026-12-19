@@ -53,3 +53,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 ## 2026-12-19 — Buyer edit route + old CRM buyers loaded
 - Added `PATCH /api/buyers/:id` (name, lanes, states, price range, financing, notes). Used to tag every imported buyer "needs buy box".
 - Loaded 65 buyers from the old CRM export (contacts stored masked and hashed only; do-not-contact people were not loaded). All tagged single family only until buy boxes are known.
+
+## 2026-12-19 — Buyer screen
+- Tap any buyer in the Buyers tab to open it. Shows contact on file (masked only), an editable buy box (what they buy, states, price range, financing, notes), a "Buy box confirmed" checkbox, and the message to ask for their buy box with a Copy button. The message is never sent by the app.
+- Buyers tab has filters: All, Needs buy box, Sub-to / seller finance.
+- Service worker cache `dd-v5`.
