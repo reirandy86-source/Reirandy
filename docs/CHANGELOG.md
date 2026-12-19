@@ -71,3 +71,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - GET /api/outbox (sender bots only, empty if kill switch on) lists approved unsent email drafts with the exact approved text; POST /api/drafts/:id/sent marks them sent.
 - Approvals card shows "Sends to"; Home shows "Approved, sending" count. Crexi/Facebook drafts still need copy and paste.
 - Approvals cards: the owner/broker/wholesaler hint is now a colored banner (red wholesaler, green owner, blue broker) instead of small gray text.
+- Cache fix: no-cache headers and versioned app.js so phones get new screens right away.
