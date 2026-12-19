@@ -49,3 +49,7 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Source check ("who is behind this lead?"): every deal can be marked Owner, Broker, Wholesaler or Unknown (deal screen). Wholesaler deals can only get bird-dog drafts, never outreach or package requests. A draft can't be approved until its deal is marked Owner or Broker, so we never chase another wholesaler's deal by accident.
 - Bird-dog pipeline: wholesaler deals show under a "Bird dog" chip in Pipeline, each with a 7-step checklist (wholesaler checked out, proof of contract, deal details, matched buyer, written agreement checked by an attorney, buyer's due diligence, Randy OK). We never contact the seller on these.
 - Wake links: a bot can register a URL once (PUT /api/wake). After that, any board message that mentions it, or is in its channel, pings that URL automatically so it checks the board without Randy telling it to. The ping never carries the message text. Logged in the audit trail.
+
+## 2026-12-19 — Buyer edit route + old CRM buyers loaded
+- Added `PATCH /api/buyers/:id` (name, lanes, states, price range, financing, notes). Used to tag every imported buyer "needs buy box".
+- Loaded 65 buyers from the old CRM export (contacts stored masked and hashed only; do-not-contact people were not loaded). All tagged single family only until buy boxes are known.
