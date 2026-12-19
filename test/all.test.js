@@ -159,3 +159,18 @@ test('wholesaler-sourced deals get bird-dog drafts only; approval needs a confir
   assert.equal((await app.decideDraft(d.id, 'approve', '', 'randy')).state, 'approved');
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('wake link: a board message pings the other bot automatically', async () => {
+  const http = require('node:http'); const got = [];
+  const hook = http.createServer((req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { got.push({ auth: req.headers.authorization, body: JSON.parse(b) }); res.end('ok'); }); });
+  await new Promise(r => hook.listen(0, '127.0.0.1', r));
+  const { srv, app } = await setup(); const { App } = require('../lib/app'); App.allowHttpWake = true;
+  await app.setWake('muse', 'http://127.0.0.1:' + hook.address().port + '/w', 'Bearer abc');
+  await app.postMessage({ channel: 'muse-claude', body: 'secret body text' }, 'claude_code');
+  assert.equal(got.length, 1); assert.equal(got[0].auth, 'Bearer abc'); assert.equal(got[0].body.event, 'deal_desk_message');
+  assert.ok(!JSON.stringify(got[0].body).includes('secret'));
+  await app.postMessage({ channel: 'muse-claude', body: 'again' }, 'claude_code'); assert.equal(got.length, 1); // 30s debounce
+  App.allowHttpWake = false;
+  await assert.rejects(app.setWake('muse', 'http://localhost/x'), /https/);
+  hook.close(); srv.closeAllConnections?.(); srv.close();
+});
