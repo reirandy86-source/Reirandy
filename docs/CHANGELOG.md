@@ -91,3 +91,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Seller finance can use the contract's fixed monthly payment, cash to get in, note amount and stated balloon (engine + analyzer fields). Land deals with a seller-finance deal run without income. Oil Well Rd card filled with its real terms. App cache v20.
 - Buyer matches: 'said no' button per buyer on a deal (inputs.declined_buyers); declined buyers never match that deal again. David Lisi removed from Oil Well Rd. Cache v21.
 - Saving part of the seller-finance or sub-to terms no longer wipes the other terms already on the card (sf/subto merge). Oil Well card has taxes and insurance from the one-pager.
+- Structures: seller finance listed first, plain 'All cash' option labelled as not this deal when seller finance exists. Cache v22.
