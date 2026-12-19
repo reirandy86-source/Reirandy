@@ -96,3 +96,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Approve tab: messages to buyers show a TO A BUYER label and no owner/broker/wholesaler chips, banner or missing-info line; not counted as Unconfirmed. Cache v24.
 - Buyer matches: house-only unconfirmed buyers no longer listed on non-house deals. Brittany Fields and Jeff Anderson buy boxes read from their own sites and saved.
 - Approve: buyer messages are titled 'Message to <buyer name>' with 'About: <property>' under it (uses the draft subject). Cache v25.
+- Rules in code: no 'not a licensed agent / may be assigned' line in any message to a buyer; no buyer pitch unless the card has a street address, a price and income or rent (or Randy sets buyer_ok). /api/drafts can filter by state, kind, deal_id, channel and return up to 2000. Added to /api/rules.

@@ -151,9 +151,12 @@ test('same property named twice (one without a state) merges into one card, and 
 
 test('wholesaler-sourced deals get bird-dog drafts only; approval needs a confirmed owner/broker source', async () => {
   const { srv, app } = await setup();
-  const w = await app.upsertDeal({ lane: 'rv_park', address: 'W Park \u2014 1 A St, Tyler, TX', state: 'TX', inputs: { source_type: 'wholesaler' } }, 't');
+  const w = await app.upsertDeal({ lane: 'rv_park', address: '1 A St, Tyler, TX', state: 'TX', inputs: { source_type: 'wholesaler', price: 500000, gross_income_annual: 90000 } }, 't');
   await assert.rejects(app.createDraft({ deal_id: w.id, kind: 'package_request', body: 'x' }, 't'), /wholesaler/);
   await assert.rejects(app.createDraft({ deal_id: w.id, kind: 'bird_dog', body: 'x' }, 't'), /Only buyer pitches/);
+  await assert.rejects(app.createDraft({ deal_id: w.id, kind: 'buyer_pitch', channel: 'facebook', body: 'I am not a licensed agent and any agreement I sign may be assigned to one of them.' }, 't'), /belong only in broker/);
+  const thin = await app.upsertDeal({ lane: 'multifamily', address: 'Houston 10 unit, no street address', state: 'TX', inputs: { source_type: 'broker', price: 875000 } }, 't');
+  await assert.rejects(app.createDraft({ deal_id: thin.id, kind: 'buyer_pitch', channel: 'facebook', body: 'x' }, 't'), /not enough known/);
   const bp = await app.createDraft({ deal_id: w.id, kind: 'buyer_pitch', channel: 'facebook', body: 'x' }, 't');
   assert.ok(bp.id);
   await assert.rejects(app.createDraft({ deal_id: w.id, kind: 'buyer_pitch', channel: 'facebook', body: 'again' }, 't'), /already exists/);
