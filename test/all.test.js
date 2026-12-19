@@ -153,7 +153,12 @@ test('wholesaler-sourced deals get bird-dog drafts only; approval needs a confir
   const { srv, app } = await setup();
   const w = await app.upsertDeal({ lane: 'rv_park', address: 'W Park \u2014 1 A St, Tyler, TX', state: 'TX', inputs: { source_type: 'wholesaler' } }, 't');
   await assert.rejects(app.createDraft({ deal_id: w.id, kind: 'package_request', body: 'x' }, 't'), /wholesaler/);
-  assert.ok((await app.createDraft({ deal_id: w.id, kind: 'bird_dog', body: 'x' }, 't')).id);
+  await assert.rejects(app.createDraft({ deal_id: w.id, kind: 'bird_dog', body: 'x' }, 't'), /Only buyer pitches/);
+  const bp = await app.createDraft({ deal_id: w.id, kind: 'buyer_pitch', channel: 'facebook', body: 'x' }, 't');
+  assert.ok(bp.id);
+  await assert.rejects(app.createDraft({ deal_id: w.id, kind: 'buyer_pitch', channel: 'facebook', body: 'again' }, 't'), /already exists/);
+  await app.decideDraft(bp.id, 'reject', '', 'randy');
+  await assert.rejects(app.createDraft({ deal_id: w.id, kind: 'buyer_pitch', channel: 'facebook', body: 'again' }, 't'), /already exists/);
   const o = await app.upsertDeal({ lane: 'rv_park', address: 'O Park \u2014 2 A St, Tyler, TX', state: 'TX' }, 't');
   const d = await app.createDraft({ deal_id: o.id, kind: 'package_request', body: 'x' }, 't');
   await assert.rejects(app.decideDraft(d.id, 'approve', '', 'randy'), /SOURCE NOT CONFIRMED/);

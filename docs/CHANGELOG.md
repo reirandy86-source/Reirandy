@@ -76,3 +76,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Bird dog board on Home: every wholesaler deal is matched to buyers automatically (confirmed fits first, then buyers with no buy box yet marked 'ask them'). New GET /api/birddog.
 - Any bot may set the recipient address on a pending email draft (Randy still sees it on the card and approves).
 - claude_code may withdraw any pending draft (cleanup). Wholesaler cards no longer get seller-facing drafts.
+- Hardening (Randy asked for it to be built solid): wholesaler deals accept buyer pitches only, never messages to the wholesaler. A draft Randy rejected or approved is never recreated, and duplicates are blocked. One bot cannot add more than 60 drafts an hour.
