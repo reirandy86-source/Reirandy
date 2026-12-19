@@ -2,11 +2,14 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n==null?'—':'$'+Math.round(n).toLocaleString();
-let tok=localStorage.getItem('dd_tok'),me=null,tab='home',cur=null;
+let tok=localStorage.getItem('dd_tok'),me=null,tab='home',cur=null,rid=0;
 async function api(p,m='GET',b){
+  const my=rid;
   const r=await fetch(p,{method:m,headers:{authorization:'Bearer '+tok,'content-type':'application/json'},body:b?JSON.stringify(b):undefined});
   if(r.status===401){tok=null;localStorage.removeItem('dd_tok');login();throw new Error('auth')}
-  const j=await r.json(); if(!r.ok)throw new Error(j.error||r.status); return j;
+  const j=await r.json(); if(!r.ok)throw new Error(j.error||r.status);
+  if(m==='GET'&&my!==rid)throw new Error('stale'); // a newer screen was opened: drop this old answer so it cannot overwrite it
+  return j;
 }
 const TABS=[['home','Home','🏠'],['pipe','Pipeline','📋'],['contacts','People','👥'],['buyers','Buyers','💰'],['board','Bots','🤖'],['uw','Numbers','🧮'],['more','More','⋯']];
 const LANEC={sfr:'#38bdf8',multifamily:'#a78bfa',rv_park:'#22c55e',mhp:'#f59e0b',storage:'#f472b6',lodge_business:'#2dd4bf',land:'#a3a3a3'};
@@ -21,10 +24,10 @@ $('#kill').onclick=async()=>{if(!tok)return;const on=!me.kill;if(on||confirm('Re
 let lastPulse='';
 function stream(){setInterval(async()=>{try{const p=await api('/api/pulse');const k=JSON.stringify(p);$('#offline').textContent='';
   if(p.kill!==me.kill){me.kill=p.kill;setKill()}
-  if(lastPulse&&k!==lastPulse&&['home','board','pipe'].includes(tab)&&!cur){let f=$('#fresh');if(!f){f=document.createElement('button');f.id='fresh';f.textContent='New updates. Tap to refresh';f.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:50;padding:10px 16px;border-radius:20px;border:0;background:#175cd3;color:#fff;font-weight:600;box-shadow:0 2px 8px #0005';f.onclick=()=>{f.remove();render()};document.body.appendChild(f)}}lastPulse=k}catch{$('#offline').textContent='offline'}},5000)}
-async function render(){const fr=$('#fresh');if(fr)fr.remove();nav();const m=$('#main');try{
-  if(cur&&cur.deal)return dealView(cur.deal);
-  ({home,pipe,contacts,buyers,board,uw,more})[tab](m)}catch(e){if(e.message!=='auth')m.innerHTML=`<div class="card bad">${esc(e.message)}</div>`}}
+  if(lastPulse&&k!==lastPulse&&['home','board','pipe'].includes(tab)&&!cur){let f=$('#fresh');if(!f){f=document.createElement('button');f.id='fresh';f.textContent='New updates. Tap to refresh';f.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:50;padding:10px 16px;border-radius:20px;border:0;background:#175cd3;color:#fff;font-weight:600;box-shadow:0 2px 8px #0005';f.onclick=()=>{f.remove();render()};document.body.appendChild(f)}}lastPulse=k}catch(e){if(e.message!=='stale'&&e.message!=='auth')$('#offline').textContent='offline'}},5000)}
+async function render(){rid++;const fr=$('#fresh');if(fr)fr.remove();nav();const m=$('#main');try{
+  if(cur&&cur.deal)return await dealView(cur.deal);
+  await ({home,pipe,contacts,buyers,board,uw,more})[tab](m)}catch(e){if(e.message!=='auth'&&e.message!=='stale')m.innerHTML=`<div class="card bad">${esc(e.message)}<br><button class="b" onclick="render()">Try again</button></div>`}}
 function verdict(d){const u=d.underwriting||{};if(u.can_cash_flow)return['g','Cash flows'];if(u.noi>0)return['y','Thin'];return['n','Needs numbers']}
 function dealRow(d){const u=d.underwriting||{};const [vc,vt]=verdict(d);const price=d.inputs&&d.inputs.price;
   return `<div class="deal" data-deal="${d.id}" style="--lc:${LANEC[d.lane]||'#64748b'}"><span class="badge ${vc}">${vt}</span><div class="t">${esc(d.address)}</div>
