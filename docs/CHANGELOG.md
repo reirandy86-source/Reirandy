@@ -72,3 +72,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Approvals card shows "Sends to"; Home shows "Approved, sending" count. Crexi/Facebook drafts still need copy and paste.
 - Approvals cards: the owner/broker/wholesaler hint is now a colored banner (red wholesaler, green owner, blue broker) instead of small gray text.
 - Cache fix: no-cache headers and versioned app.js so phones get new screens right away.
+- Approvals: tapping Owner/Broker/Wholesaler no longer jumps to another page or reloads; Approve and Reject remove just that card. Owner/broker/wholesaler auto-selected from the hints (Randy ok).
