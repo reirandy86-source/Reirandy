@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>n==null?'—':'$'+Math.round(n).toLocaleString();
+const money=n=>n==null?'not given':'$'+Math.round(n).toLocaleString();
 let tok=localStorage.getItem('dd_tok'),me=null,tab='home',cur=null,rid=0;
 async function api(p,m='GET',b){
   const my=rid;
@@ -72,7 +72,7 @@ async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underw
   <div class="stat"><div><b>${money(d.inputs.price)}</b><span>Price</span></div><div><b>${u.cap_rate_pct!=null?u.cap_rate_pct+'%':'—'}</b><span>Cap rate</span></div><div><b>${money(d.expected_fee)}</b><span>Expected fee</span></div></div>
   ${d.inputs.stated_noi?`<div class="mut" style="margin-top:8px">Seller-stated NOI ${money(d.inputs.stated_noi)} (not verified)</div>`:''}
   <div class="mut" style="margin-top:4px">Best structure: ${esc(u.best_structure||'needs numbers')}</div>
-  ${(u.flags||[]).map(f=>`<div class="warn">⚠ ${esc(f)}</div>`).join('')}${d.gate.allowed?'':`<div class="bad">${esc(d.gate.reason)}</div>`}
+  ${(u.flags||[]).map(f=>`<div class="warn">⚠ ${esc(String(f).replace(/_/g,' ').toLowerCase())}</div>`).join('')}${d.gate.allowed?'':`<div class="bad">${esc(d.gate.reason)}</div>`}
   <div class="mut">${esc(d.gate.state_rule?.note||'')}</div></div>
   <div class="card"><label style="margin-top:0">Stage (tap to move)</label><div class="scroller" id="stg">${me.stages.map((x,i)=>`<button class="chip btn ${d.stage===i+1?'sel':''}" data-s="${i+1}">${i+1}. ${esc(x)}</button>`).join('')}</div>
   <label>Who is behind this lead? (never chase another wholesaler's deal)</label><div class="scroller" id="srcs">${['owner','broker','wholesaler','unknown'].map(x=>`<button class="chip btn ${d.inputs.source_type===x?'sel':''}" data-src="${x}">${x}</button>`).join('')}</div>
@@ -87,7 +87,7 @@ async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underw
   <div class="card"><h4>Run the numbers</h4><div class="mut">Fill in what you know. Results update as you type. Tap Save to keep them on this deal.</div>
   <div class="grid">${DF.map(([k,l])=>`<label>${l}<input data-n="${k}" inputmode="decimal" value="${esc(dget(d.inputs,k))}"></label>`).join('')}</div>
   <div id="nout"></div><button class="b" id="nsv" style="margin-top:10px">Save numbers to this deal</button></div>
-  <div class="card"><h4>Buyer matches</h4>${d.buyers.map(b=>`<div>${esc(b.name)} <span class="mut">${b.match_score} · ${esc(b.why.join(', '))}</span></div>`).join('')||'<span class="mut">None yet.</span>'}
+  <div class="card"><button class="b" id="toanalyzer" style="width:100%">Open in the Deal Analyzer</button></div><div class="card"><h4>Buyer matches</h4>${d.buyers.map(b=>`<div>${esc(b.name)} <span class="mut">${b.match_score} · ${esc(b.why.join(', '))}</span></div>`).join('')||'<span class="mut">None yet.</span>'}
   <button class="b ghost" id="dp" style="width:100%;margin-top:8px">Draft buyer pitch (goes to approval queue)</button></div>
   <div class="card"><h4>History</h4>${d.history.map(h=>`<div class="mut">${esc(h.at.slice(0,16))} ${esc(h.actor)} ${esc(h.action)}</div>`).join('')}</div>`;
   const calcN=async()=>{const v=nvals(m);const r=await api('/api/underwrite','POST',{...d.inputs,lane:d.lane,...v,sf:{...(d.inputs.sf||{}),...(v.sf||{})},subto:{...(d.inputs.subto||{}),...(v.subto||{})}});
@@ -100,6 +100,7 @@ async function dealView(id){const d=await api('/api/deals/'+id);const u=d.underw
   m.querySelectorAll('[data-bd]').forEach(c=>c.onchange=async()=>{const bd={...(d.inputs.bd||{})};m.querySelectorAll('[data-bd]').forEach(x=>bd[x.dataset.bd]=x.checked);await api('/api/deals/'+id,'PATCH',{inputs:{bd}})});
   m.querySelectorAll('[data-src]').forEach(b=>b.onclick=async()=>{await api('/api/deals/'+id,'PATCH',{inputs:{source_type:b.dataset.src}});dealView(id)});
   $('#sv').onclick=async()=>{await api('/api/deals/'+id,'PATCH',{stage:stg,status:sts,expected_fee:+$('#fee').value||0,notes:$('#nt').value,keep_for_myself:$('#keep').checked?1:0});dealView(id)};
+  $('#toanalyzer').onclick=()=>{localStorage.setItem('dd_uw_deal',id);tab='uw';cur=null;render();window.scrollTo(0,0)};
   $('#dp').onclick=async()=>{const best=d.buyers[0];await api('/api/drafts','POST',{deal_id:id,kind:'buyer_pitch',channel:'facebook',body:`DRAFT — ${d.lane} in ${d.state}, ${money(d.inputs.price)}. Cash flow est. ${money((s[u.best_structure]||{}).cash_flow_monthly)}/mo (${u.best_structure}). [Randy: edit before approving; no income claims.]`});alert('Drafted. Find it on Home.')}}
 async function contacts(m){const cs=await api('/api/contacts');m.innerHTML=cs.map(c=>`<div class="card"><b>${esc(c.name||'(no name)')}</b> <span class="chip">${esc(c.kind)}</span><div class="mut">${esc(c.phone_masked)} ${esc(c.email_masked)} · opted in: ${c.opted_in?'yes':'no'}</div><div class="mut">last touch ${esc(c.last_touch||'—')} · next ${esc(c.next_followup||'—')}</div></div>`).join('')||'<div class="card mut">No contacts.</div>'}
 async function buyers(m){const bs=await api('/api/buyers');
@@ -135,16 +136,43 @@ async function board(m){const r=await api('/api/messages?limit=80');m.innerHTML=
   $('#ms').onclick=async()=>{const b=$('#mb').value.trim();if(b){await api('/api/messages','POST',{channel:$('#ch').value,body:b});render()}}}
 const F=[['price','Price'],['units','Units/pads/doors'],['monthly_rent_per_unit','Rent per unit/mo'],['vacancy_pct','Vacancy %'],['opex_pct','Opex % of income'],['taxes_annual','Taxes /yr'],['insurance_annual','Insurance /yr'],['arv','Value/ARV'],['rehab','Rehab'],['expected_fee','Expected fee'],
  ['sf_down','SF down %'],['sf_rate','SF rate %'],['sf_amort','SF amort yrs'],['sf_balloon','SF balloon yrs'],['st_bal','Sub-to loan balance'],['st_rate','Sub-to rate %'],['st_yrs','Sub-to yrs left'],['st_cash','Cash to seller']];
-async function uw(m){const saved=JSON.parse(localStorage.getItem('dd_uw')||'{"lane":"multifamily"}');
-  m.innerHTML=`<div class="card"><select id="lane">${me.lanes.map(l=>`<option ${saved.lane===l?'selected':''}>${l}</option>`).join('')}</select><div class="grid">${F.map(([k,l])=>`<label class="mut">${l}<input data-k="${k}" inputmode="decimal" value="${esc(saved[k]??'')}"></label>`).join('')}</div></div><div id="out"></div>`;
-  const calc=async()=>{const v={lane:$('#lane').value};m.querySelectorAll('[data-k]').forEach(i=>{if(i.value!=='')v[i.dataset.k]=+i.value});localStorage.setItem('dd_uw',JSON.stringify(v));
-    const d={lane:v.lane,price:v.price,units:v.units,monthly_rent_per_unit:v.monthly_rent_per_unit,vacancy_pct:v.vacancy_pct,opex_pct:v.opex_pct,taxes_annual:v.taxes_annual,insurance_annual:v.insurance_annual,arv:v.arv,rehab:v.rehab,expected_fee:v.expected_fee};
-    if(v.sf_down!==undefined)d.sf={down_pct:v.sf_down,rate_pct:v.sf_rate||0,amort_years:v.sf_amort||30,balloon_years:v.sf_balloon||0};
-    if(v.st_bal)d.subto={existing_balance:v.st_bal,rate_pct:v.st_rate||0,years_left:v.st_yrs||25,cash_to_seller:v.st_cash||0};
-    const u=await api('/api/underwrite','POST',d);
-    $('#out').innerHTML=`<div class="card"><b>NOI ${money(u.noi)}</b> · cap ${u.cap_rate_pct??'—'}% · per door ${money(u.price_per_door)} · ${u.can_cash_flow?'<span class="good">CASH FLOWS</span>':'<span class="warn">does not cash flow</span>'}${(u.flags||[]).map(f=>`<div class="warn">⚠ ${esc(f)}</div>`).join('')}</div>`+
-    Object.values(u.structures).map(x=>`<div class="card"><b>${esc(x.name)}</b><div>${money(x.cash_flow_monthly)}/mo · DSCR ${x.dscr??'—'} · CoC ${x.coc_pct??'—'}% · cash in ${money(x.cash_in)}</div>${x.stress_25?`<div class="mut">−25% income: ${money(x.stress_25.cash_flow_monthly)}/mo ${x.stress_25.survives?'ok':'FAILS'}</div>`:''}${x.balloon?`<div class="mut">Balloon: ${x.balloon.passes?'passes':'FAILS by '+money(x.balloon.shortfall)}</div>`:''}</div>`).join('')};
-  m.oninput=calc;$('#lane').onchange=calc;calc()}
+const UWF=[['price','Price'],['gross_income_annual','Income per year (what the listing says)'],['opex_annual','Expenses per year'],['units','Units, pads or doors'],['monthly_rent_per_unit','Rent per unit per month'],['vacancy_pct','Vacancy %'],['opex_pct','Expenses % of income'],['taxes_annual','Taxes per year'],['insurance_annual','Insurance per year'],['arv','Value or ARV'],['rehab','Rehab'],['expected_fee','Expected fee'],
+ ['sf_down','Seller finance: down %'],['sf_rate','Seller finance: rate %'],['sf_amort','Seller finance: amortize years'],['sf_balloon','Seller finance: balloon years'],['st_bal','Sub-to: loan balance'],['st_rate','Sub-to: rate %'],['st_yrs','Sub-to: years left'],['st_cash','Sub-to: cash to seller']];
+const UWKEY=['price','gross_income_annual','taxes_annual','insurance_annual'];
+function flat(i){const o={};for(const [k] of UWF){if(i[k]!==undefined&&i[k]!==null&&i[k]!=='')o[k]=i[k]}const sf=i.sf||{},st=i.subto||{};
+  if(sf.down_pct!==undefined)o.sf_down=sf.down_pct;if(sf.rate_pct!==undefined)o.sf_rate=sf.rate_pct;if(sf.amort_years!==undefined)o.sf_amort=sf.amort_years;if(sf.balloon_years!==undefined)o.sf_balloon=sf.balloon_years;
+  if(st.existing_balance!==undefined)o.st_bal=st.existing_balance;if(st.rate_pct!==undefined)o.st_rate=st.rate_pct;if(st.years_left!==undefined)o.st_yrs=st.years_left;if(st.cash_to_seller!==undefined)o.st_cash=st.cash_to_seller;return o}
+function known(o){return UWKEY.filter(k=>o[k]!==undefined).length+((o.units&&o.monthly_rent_per_unit)&&o.gross_income_annual===undefined?1:0)}
+async function uw(m){
+  const deals=await api('/api/deals');const curId=+(localStorage.getItem('dd_uw_deal')||0);
+  const rows=deals.map(d=>({d,n:known(flat(d.inputs||{}))})).sort((a,b)=>b.n-a.n||b.d.id-a.d.id);
+  const row=({d,n})=>`<div class="card" draggable="true" data-pick="${d.id}" style="margin:6px 0;padding:10px;border-left:6px solid ${LANEC[d.lane]||'#64748b'}${d.id===curId?';outline:2px solid #38bdf8':''}"><b>${esc(d.address)}</b><div class="mut">${esc(LANEN[d.lane]||d.lane)} ${d.state?'· '+esc(d.state):''} · ${n?n+' number'+(n>1?'s':'')+' already in':'no numbers yet'}</div></div>`;
+  m.innerHTML=`<div class="card" id="drop"><h4>Deal analyzer</h4><div class="mut" style="margin-bottom:6px">Tap a lead (or drag it here on a computer). Its numbers fill in by themselves.</div><input id="uq" placeholder="Search leads"><div id="ulist" style="max-height:230px;overflow:auto">${rows.slice(0,60).map(row).join('')}</div></div><div id="uwbody"></div>`;
+  const bindPick=()=>m.querySelectorAll('[data-pick]').forEach(e=>{e.onclick=()=>load(+e.dataset.pick);e.ondragstart=ev=>ev.dataTransfer.setData('text/plain',e.dataset.pick)});bindPick();
+  $('#uq').oninput=e=>{const q=e.target.value.toLowerCase();$('#ulist').innerHTML=rows.filter(r=>!q||(r.d.address||'').toLowerCase().includes(q)).slice(0,60).map(row).join('');bindPick()};
+  const dz=$('#drop');dz.ondragover=e=>{e.preventDefault();dz.style.outline='2px dashed #38bdf8'};dz.ondragleave=()=>dz.style.outline='';dz.ondrop=e=>{e.preventDefault();dz.style.outline='';const id=+e.dataTransfer.getData('text/plain');if(id)load(id)};
+  async function load(id){localStorage.setItem('dd_uw_deal',id);const d=await api('/api/deals/'+id);const o=flat(d.inputs||{});const lane=d.lane;
+    const miss=UWKEY.filter(k=>o[k]===undefined);const unver=d.inputs&&(d.inputs.unverified||d.inputs.noi_is_stated);
+    $('#uwbody').innerHTML=`<div class="card"><b>${esc(d.address)}</b><div class="mut">${esc(LANEN[lane]||lane)} ${d.state?'· '+esc(d.state):''}</div>
+      ${Object.keys(o).length?`<div style="margin-top:6px">Filled from the lead: ${Object.keys(o).filter(k=>UWF.some(f=>f[0]===k)).map(k=>`<span class="chip">${esc(UWF.find(f=>f[0]===k)[1].split(' (')[0])}</span>`).join(' ')}</div>`:'<div class="warn" style="margin-top:6px">This lead has no numbers yet.</div>'}
+      ${unver?'<div class="warn" style="margin-top:6px">These numbers come from the listing or post. Not verified.</div>':''}
+      ${miss.length?`<div class="mut" style="margin-top:6px">Still missing: ${miss.map(k=>UWF.find(f=>f[0]===k)[1].split(' (')[0]).join(', ')}. Fill them in below, or ask the seller or broker.</div>`:''}
+      <div class="grid" style="margin-top:8px">${UWF.map(([k,l])=>`<label class="mut">${l}<input data-k="${k}" inputmode="decimal" value="${esc(o[k]??'')}" style="${miss.includes(k)?'border-color:#f59e0b':''}"></label>`).join('')}</div>
+      <div class="row" style="margin-top:8px"><button class="b ok" id="usave">Save these numbers to the card</button><button class="b ghost" id="uopen">Open the card</button></div></div><div id="out"></div>`;
+    const calc=async()=>{const v={lane};$('#uwbody').querySelectorAll('[data-k]').forEach(i=>{if(i.value!=='')v[i.dataset.k]=+i.value});
+      const x={lane:v.lane,price:v.price,units:v.units,monthly_rent_per_unit:v.monthly_rent_per_unit,vacancy_pct:v.vacancy_pct,opex_pct:v.opex_pct,taxes_annual:v.taxes_annual,insurance_annual:v.insurance_annual,arv:v.arv,rehab:v.rehab,expected_fee:v.expected_fee,gross_income_annual:v.gross_income_annual,opex_annual:v.opex_annual};
+      if(v.sf_down!==undefined)x.sf={down_pct:v.sf_down,rate_pct:v.sf_rate||0,amort_years:v.sf_amort||30,balloon_years:v.sf_balloon||0};
+      if(v.st_bal)x.subto={existing_balance:v.st_bal,rate_pct:v.st_rate||0,years_left:v.st_yrs||25,cash_to_seller:v.st_cash||0};
+      if(v.price===undefined||(v.gross_income_annual===undefined&&!(v.units&&v.monthly_rent_per_unit))){$('#out').innerHTML='<div class="card mut">Not enough to run the numbers yet. It needs a price and either the income per year or the unit count and rent per unit.</div>';return}
+      const u=await api('/api/underwrite','POST',x);
+      $('#out').innerHTML=`<div class="card"><b>NOI ${money(u.noi)}</b> · cap ${u.cap_rate_pct??'n/a'}% · per door ${money(u.price_per_door)} · ${u.can_cash_flow?'<span class="good">CASH FLOWS</span>':'<span class="warn">does not cash flow</span>'}${(u.flags||[]).map(f=>`<div class="warn">⚠ ${esc(String(f).replace(/_/g,' ').toLowerCase())}</div>`).join('')}</div>`+
+        Object.values(u.structures).map(y=>`<div class="card"><b>${esc(y.name)}</b><div>${money(y.cash_flow_monthly)}/mo · DSCR ${y.dscr??'n/a'} · CoC ${y.coc_pct??'n/a'}% · cash in ${money(y.cash_in)}</div>${y.stress_25?`<div class="mut">25% less income: ${money(y.stress_25.cash_flow_monthly)}/mo ${y.stress_25.survives?'ok':'FAILS'}</div>`:''}${y.balloon?`<div class="mut">Balloon: ${y.balloon.passes?'passes':'FAILS by '+money(y.balloon.shortfall)}</div>`:''}</div>`).join('')};
+    $('#uwbody').oninput=()=>{clearTimeout(calc.t);calc.t=setTimeout(calc,300)};calc();
+    $('#uopen').onclick=()=>{cur={deal:id};render()};
+    $('#usave').onclick=async()=>{const v={};$('#uwbody').querySelectorAll('[data-k]').forEach(i=>{if(i.value!=='')v[i.dataset.k]=+i.value});const inp={};for(const k of ['price','gross_income_annual','opex_annual','units','monthly_rent_per_unit','vacancy_pct','opex_pct','taxes_annual','insurance_annual','arv','rehab','expected_fee'])if(v[k]!==undefined)inp[k]=v[k];
+      if(v.sf_down!==undefined)inp.sf={down_pct:v.sf_down,rate_pct:v.sf_rate||0,amort_years:v.sf_amort||30,balloon_years:v.sf_balloon||0};if(v.st_bal)inp.subto={existing_balance:v.st_bal,rate_pct:v.st_rate||0,years_left:v.st_yrs||25,cash_to_seller:v.st_cash||0};
+      await api('/api/deals/'+id,'PATCH',{inputs:inp});$('#usave').textContent='Saved to the card'}}
+  if(curId&&deals.some(d=>d.id===curId))load(curId)}
 async function more(m){const iv=await api('/api/investor');const k=await api('/api/knowledge');const au=await api('/api/audit');
   m.innerHTML=`<div class="card"><h4>Investor view</h4>Fees earned: <b>${money(iv.fees_earned)}</b>${iv.fees_by_lane.map(l=>`<div class="mut">${esc(l.lane)}: ${money(l.earned)}</div>`).join('')}<h4>Keep-for-myself shortlist</h4>${iv.shortlist.map(s=>`<div class="msg">${esc(s.address)} · cap ${s.cap_rate_pct}% · CoC ${s.coc_pct}% · DSCR ${s.dscr} · equity ${money(s.equity)} · cash needed ${money(s.cash_needed)}</div>`).join('')||'<span class="mut">None flagged.</span>'}</div>
   <div class="card"><h4>Knowledge base (${k.length})</h4>${k.slice(0,15).map(x=>`<div class="msg">${esc(x.title)} <span class="chip">${esc(x.source_tag)}</span>${x.is_current?'':'<span class="chip">old</span>'}</div>`).join('')||'<span class="mut">Empty — ingest pending.</span>'}</div>
