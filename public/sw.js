@@ -1,6 +1,6 @@
 // Offline read access: cache app shell and the last good GET responses; never cache or replay writes.
-const V='dd-v16';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['/','/app.js?v=16','/manifest.webmanifest','/icon.svg'])));self.skipWaiting()});
+const V='dd-v18';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['/','/app.js?v=18','/manifest.webmanifest','/icon.svg'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k))))));
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET'||r.url.includes('/api/stream')||r.url.includes('wait='))return;
