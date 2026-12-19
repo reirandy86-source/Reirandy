@@ -74,3 +74,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Cache fix: no-cache headers and versioned app.js so phones get new screens right away.
 - Approvals: tapping Owner/Broker/Wholesaler no longer jumps to another page or reloads; Approve and Reject remove just that card. Owner/broker/wholesaler auto-selected from the hints (Randy ok).
 - Bird dog board on Home: every wholesaler deal is matched to buyers automatically (confirmed fits first, then buyers with no buy box yet marked 'ask them'). New GET /api/birddog.
+- Any bot may set the recipient address on a pending email draft (Randy still sees it on the card and approves).
