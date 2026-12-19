@@ -37,3 +37,22 @@ Value on underwritten NOI: $700K at 8%, $623K at 9%, $560K at 10%. The $815K ask
 
 ## Read
 At $815K it works only if the owner's NOI is real, and the underwritten NOI says it isn't. The structure (35% down, low interest-only note) is good for a buyer, but the balloon is the problem. A price near $620K–$700K, or a longer balloon, would work. Fee room exists only if a buyer pays more than a contract price below roughly $700K. Randy decides whether to offer and at what number.
+
+---
+## Update 2026-12-19 — owner's answers (Caden Wappler, 02:08Z)
+Answers (seller's word, unverified): after Nov 2028 the note is 7% **interest only** until the Nov 2030 balloon (confirms our assumption). No prepayment penalty. The reply says the note is "subject to the noteholder's approval" (unclear; possibly an underlying lender, must be clarified). Paid on-site manager plus Campground Support (management company); owner says that cost is already in the P&L. Well and septic. 2026 tax $2,026.13 (current bill, not post-sale). Occupancy now 30 of 36, all new guests at $500/mo. **Price $800,000 with seller financing if closed by Dec 31, 2026; $815,000 after.** Still to come from owner: insurance, summer electric, pad-by-pad rent roll, assignment of the note. Asked for an LOI and proof of funds.
+
+### Revised numbers (note stays $531K; $800K means about $269K down)
+Management is removed from our add-backs because the owner says it is in the P&L (to verify which line). Tax still reassessed to about $8.1K, reserves $9K.
+| Case | NOI | Cap at $800K | Yrs 1-2 cash flow/mo (CoC) | Yrs 3-4 cash flow/mo (CoC) | DSCR yr1-2 / yr3-4 |
+|---|---|---|---|---|---|
+| Base (T12 revenue) | $68.4K | 8.5% | $3,487 (15.6%) | $2,602 (11.6%) | 2.58 / 1.84 |
+| If 30 pads hold at $500 (unverified) | about $81.8K | 10.2% | $4,601 (20.5%) | $3,716 (16.6%) | 3.08 / 2.20 |
+| Old conservative (mgmt added again) | $56.0K | 7.0% | $2,458 (11.0%) | $1,573 (7.0%) | 2.11 / 1.51 |
+
+Balloon ($531K, 70% refi, no appreciation), base NOI: 8% cap passes (+$67K), 9% passes by about $1K, 10% short $52K. Upside case passes at all three. Old conservative case failed all three.
+25% income stress on base: NOI about $29.8K. Year 1 +$3.3K, years 3-4 about -$7.4K.
+Value on base NOI: about $855K at 8%, $760K at 9%, $684K at 10%.
+
+### Read
+The deal moved from "doesn't work at the ask" to "borderline works at $800K" if (1) the management cost is truly in the P&L, (2) 30 pads at $500 is real on the rent roll, and (3) the noteholder language is not an underlying lender who can block or call it. The Dec 31 deadline is a pressure point; do not let it rush diligence. Texas: written equitable-interest disclosure, no brokering. Randy decides any offer; nothing sent.
