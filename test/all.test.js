@@ -65,6 +65,8 @@ test('bots can draft but never approve; approval only by Randy; kill switch bloc
   assert.equal((await botReq(base, 'muse', 'm1', 'POST', `/api/drafts/${d.id}/approve`, {})).status, 403);
   assert.equal((await botReq(base, 'muse', 'm1', 'POST', '/api/kill', { on: false })).status, 403);
   const H = { authorization: 'Bearer ' + tok };
+  assert.equal((await fetch(base + `/api/drafts/${d.id}/approve`, { method: 'POST', headers: H, body: '{}' })).status, 409); // no recipient yet
+  assert.equal((await fetch(base + `/api/drafts/${d.id}/to`, { method: 'POST', headers: H, body: JSON.stringify({ to: 'broker@example.com' }) })).status, 200);
   await fetch(base + '/api/kill', { method: 'POST', headers: H, body: JSON.stringify({ on: true }) });
   assert.equal((await fetch(base + `/api/drafts/${d.id}/approve`, { method: 'POST', headers: H, body: '{}' })).status, 409);
   await fetch(base + '/api/kill', { method: 'POST', headers: H, body: JSON.stringify({ on: false }) });
@@ -156,7 +158,11 @@ test('wholesaler-sourced deals get bird-dog drafts only; approval needs a confir
   const d = await app.createDraft({ deal_id: o.id, kind: 'package_request', body: 'x' }, 't');
   await assert.rejects(app.decideDraft(d.id, 'approve', '', 'randy'), /SOURCE NOT CONFIRMED/);
   await app.updateDeal(o.id, { inputs: { source_type: 'owner' } }, 'randy');
+  await app.setDraftTo(d.id, 'x@example.com', 'randy', true);
   assert.equal((await app.decideDraft(d.id, 'approve', '', 'randy')).state, 'approved');
+  assert.equal((await app.outbox()).length, 1);
+  await app.markSent(d.id, true, '', 'claude_code');
+  assert.equal((await app.outbox()).length, 0);
   srv.closeAllConnections?.(); srv.close();
 });
 

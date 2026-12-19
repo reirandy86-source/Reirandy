@@ -65,3 +65,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - **Bots can withdraw their own pending drafts** (`POST /api/drafts/:id/withdraw`) to replace them with corrected ones. This never approves or sends anything, and a bot can only withdraw drafts it wrote itself. Approve, reject and edit remain Randy only.
 - Service worker cache `dd-v6`. 15 tests pass.
 - Approvals cards show a "Looks like:" line (a best guess at owner, broker or wholesaler, with the reason, from the contact's email company and cue words in the post). It is only a hint. Randy still taps the final answer, and approval stays blocked until he does. Cache `dd-v7`.
+
+## 2026-12-19 Approve sends email
+- Email drafts need a recipient before Randy can approve (POST /api/drafts/:id/to). Address kept in settings, shown only to Randy.
+- GET /api/outbox (sender bots only, empty if kill switch on) lists approved unsent email drafts with the exact approved text; POST /api/drafts/:id/sent marks them sent.
+- Approvals card shows "Sends to"; Home shows "Approved, sending" count. Crexi/Facebook drafts still need copy and paste.
