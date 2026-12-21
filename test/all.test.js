@@ -245,3 +245,15 @@ test('brain briefing: has rules and live state, never leaks emails or phones', a
   assert.ok(!/seller@example\.com|bob@example\.com|405 555 1212/.test(md));
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('bookkeeping: a pending draft Randy okayed in chat can be logged as sent without approving in the app', async () => {
+  const { srv, app } = await setup();
+  const o = await app.upsertDeal({ lane: 'rv_park', address: '1 Log St, Valley, WA', state: 'WA', inputs: { source_type: 'broker' } }, 't');
+  const d = await app.createDraft({ deal_id: o.id, channel: 'email', kind: 'reply', subject: 's', body: 'hi' }, 'claude_code');
+  await assert.rejects(app.markSent(d.id, true, 'Randy said send it on the call', 'claude_code'), /only approved/);
+  await assert.rejects(app.markSent(d.id, true, 'x', 'claude_code', true), /only approved/);
+  await app.markSent(d.id, true, 'Randy said send it in chat 12/21', 'claude_code', true);
+  assert.equal((await app.q1('SELECT state FROM drafts WHERE id=?', d.id)).state, 'approved');
+  assert.equal((await app.outbox()).length, 0);
+  srv.closeAllConnections?.(); srv.close();
+});

@@ -1,5 +1,9 @@
 # Changelog (for Randy)
 
+## 2026-12-21 Log sends right away
+- markSent now accepts a pending draft when a sender bot passes randy_ok:true plus a note (at least 10 characters) naming where Randy's go-ahead came from. It marks the draft approved and sent, keeps it out of the outbox, and writes deal.contacted on the card history. It never sends anything and bots still cannot approve. Test added.
+- Brain standing order and CLAUDE.md: log sends in the same turn; check history, drafts and Gmail before saying no contact; Grok cross-checks each deal draft before it goes to Randy.
+
 ## 2026-12-18 - Milestone 1 core (new app; nothing existing was touched)
 - NEW: Deal Desk app (Node, SQLite file DB, phone PWA). Message board, deals DB with dedupe, shared underwriting, approval queue, kill switch, audit log, investor view, knowledge base tables.
 - NO existing tool was changed, replaced or deleted. Existing Drive docs and sheets were only read.

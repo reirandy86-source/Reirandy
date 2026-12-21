@@ -13,6 +13,11 @@ Start every session by reading the live brain: `GET /api/brain?format=md` (needs
 - Never post or promote in the Subto community. No income claims. Bots never text, email or call a seller without Randy's per-message approval.
 - Keep everything that already works. Log every change in docs/CHANGELOG.md.
 
+## Hard rules added 12/21 (Randy)
+- Log it right away: the moment anything is sent or posted, the bot that did it updates the card in the same turn (POST /api/drafts/:id/sent with randy_ok:true and a note saying where Randy's go-ahead came from, if he approved in chat or on a call). Recording never sends or approves anything.
+- Never tell Randy "we have not contacted them" until you check the card history, the drafts and Gmail sent mail.
+- Before presenting a deal draft to Randy, post it to the board and have Grok cross-check it (Grok can browse and log in where Claude Code cannot). Present the draft with Grok's findings.
+
 ## Working notes
 - Run tests with `node --test test/all.test.js` (Node 22). One async core in lib/app.js, router in lib/router.js, PWA in public/.
 - Randy's drafting voice: plain paragraphs, no bullets, no dashes, no parentheses, no fee numbers, never mention other buyers to a seller. Signature "Randy Nickerson, 503 910 1853". The "not a licensed agent / may be assigned" line goes only to brokers, agents and sellers.
