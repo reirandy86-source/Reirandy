@@ -97,3 +97,9 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Buyer matches: house-only unconfirmed buyers no longer listed on non-house deals. Brittany Fields and Jeff Anderson buy boxes read from their own sites and saved.
 - Approve: buyer messages are titled 'Message to <buyer name>' with 'About: <property>' under it (uses the draft subject). Cache v25.
 - Rules in code: no 'not a licensed agent / may be assigned' line in any message to a buyer; no buyer pitch unless the card has a street address, a price and income or rent (or Randy sets buyer_ok). /api/drafts can filter by state, kind, deal_id, channel and return up to 2000. Added to /api/rules.
+
+## 2026-12-21 The brain
+- NEW: GET /api/brain (JSON) and GET /api/brain?format=md (plain text). One briefing any chat or bot reads first: standing rules and orders, deadlines, drafts waiting on Randy, buyers who said no, active deals, latest status post and last board messages. Rebuilt from live data on every call. Deal notes and board text are masked (emails and phones become [email] and [phone]). No keys, passwords or PINs.
+- More tab: 'Copy the brain' button puts that text on the clipboard to paste into any Claude chat or a Claude Project. Cache v26.
+- NEW: CLAUDE.md at the repo root so any Claude Code session starts with the hard lines and where the brain is.
+- NEW: apps/tarot-journal backup of Randy's daughter's app (private, separate from the Deal Desk).

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarot and crystal journal</title>
+<meta name="claude:search" content="A phone-friendly tarot and crystal journal. Pull a daily card, draw one or three card spreads, log readings with notes, and keep a collection of crystals with meanings. Deep midnight purple with antique gold, old-book type, flip-over cards. A fishing game for fortunes, stickers and treasures, cozy rain and purring sounds, a monthly recap. A vision board, stats about the cards you pull and a cat wardrobe. A card of the week to carry with daily questions. A dream journal logs dreams with feelings, the moon phase and a card. A cat companion with a new daily activity, messages and a gift each day reacts to the daily card and mood. A moon journal tracks the moon phase, a small ritual and daily mood, and a look-back reminder shows if a reading came true. Backup and restore by copy and paste. Also called a tarot diary or witchy app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one phone-width column, bottom tab bar, cards as the hero. Single dark world by choice. */
+:root{--ink:#130f2a;--panel:#1d1740;--panel2:#271f55;--line:#3d3373;--gold:#dcbd72;--rose:#e89ab6;--text:#f1ebff;--mute:#a79fd0;--display:'IM Fell English',Georgia,serif;--body:'Figtree',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(120% 60% at 50% -10%,#2c2160 0%,var(--ink) 60%) fixed var(--ink)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 18px}
+.eyebrow{margin:0 0 2px;color:var(--gold);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:34px;line-height:1.08}
+h2{font-size:24px;margin-bottom:6px}
+.moon{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);min-width:64px;text-align:center}
+.moon svg{width:38px;height:38px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.mute{color:var(--mute)}
+.btn{background:var(--gold);color:#241a05;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.small{padding:8px 14px;min-height:36px;font-size:14px}
+.btn:active{transform:scale(.98)}
+input[type=text],textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:92px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--gold);color:#241a05;border-color:var(--gold);font-weight:700}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(19,15,42,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.nav div{display:flex;width:100%;max-width:520px}
+.nav button{flex:1;background:none;border:0;padding:10px 4px 12px;color:var(--mute);cursor:pointer;font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}
+.nav button[aria-current=page]{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gold);color:#241a05;padding:10px 18px;border-radius:999px;font-weight:700;z-index:9}
+.foot{margin:28px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.catcard{display:flex;gap:14px;align-items:flex-start}
+.catwrap{position:relative;flex:none;width:128px;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.catsvg{width:100%;height:auto;display:block;overflow:visible}
+.catside{flex:1;min-width:0}
+.catname{font-family:var(--display);font-size:22px;color:var(--gold);line-height:1.1}
+.bubble{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
+.lnk{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:inherit}
+.tail{transform-origin:104px 108px;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
+.eyes{transform-origin:70px 62px;animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.hap{display:none}
+.happy .eyes,.sleepy .eyes{display:none}
+.happy .hap,.sleepy .hap{display:inline}
+.happy .catsvg{animation:hop .5s}
+@keyframes hop{50%{transform:translateY(-8px)}}
+.heart{position:absolute;left:45%;top:10%;color:var(--rose);font-size:22px;animation:flo 1.2s forwards;pointer-events:none}
+@keyframes flo{to{transform:translateY(-44px);opacity:0}}
+.tw{animation:twk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.t2{animation-delay:.8s}.t3{animation-delay:1.5s}
+@keyframes twk{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+.zz{animation:zf 3s ease-in-out infinite}.z2{animation-delay:.6s}.z3{animation-delay:1.2s}
+@keyframes zf{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+.glow{animation:gl 2.6s ease-in-out infinite}
+@keyframes gl{0%,100%{filter:drop-shadow(0 0 1px #fff)}50%{filter:drop-shadow(0 0 5px #fff)}}
+
+.board{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:78px;gap:8px;padding:10px;border-radius:16px;border:1px solid var(--line);min-height:180px}
+.bt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text);cursor:pointer;overflow:hidden;min-width:0}
+.bt svg{width:44px;height:44px}
+.bt .catsvg{width:70px;height:auto}
+.bt span{font-size:11px;line-height:1.1;text-align:center;margin-top:2px}
+.bt.c2{grid-column:span 2}.bt.r2{grid-row:span 2}
+.bt.word{font-family:var(--display);font-size:20px;text-align:center;line-height:1.15;padding:8px}
+.bt.cardt{padding:4px}
+.bt .fc{height:100%;width:auto;aspect-ratio:2/3;margin:0 auto}
+.sw{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);cursor:pointer}
+
+.pond{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+.pond svg{display:block;width:100%;height:auto}
+.bob{animation:bb 3s ease-in-out infinite;transform-origin:150px 66px}
+@keyframes bb{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.cast .bob{animation:dip 1.2s ease-in-out}
+@keyframes dip{0%{transform:translateY(0)}30%{transform:translateY(10px)}45%{transform:translateY(-2px)}60%{transform:translateY(12px)}100%{transform:translateY(0)}}
+.rip ellipse{animation:rp 3s ease-out infinite;transform-origin:150px 70px}
+@keyframes rp{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.bar{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+</style>
+<style>
+.fc{perspective:900px;cursor:pointer;aspect-ratio:2/3;width:100%;-webkit-tap-highlight-color:transparent}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.fc.on .fi{transform:rotateY(180deg)}
+.fb,.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden;border:2px solid var(--gold)}
+.fb{background:linear-gradient(160deg,#35276f,#1a1340)}
+.fb svg{width:100%;height:100%}
+.ff{transform:rotateY(180deg);background:linear-gradient(170deg,#f3e6c4,#e2cd96);color:#2a1d45}
+.in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 6% 7%;text-align:center}
+.face.rev .in{transform:rotate(180deg)}
+.in .top{font-family:var(--display);font-size:clamp(14px,4.2vw,22px);letter-spacing:.12em}
+.in svg{width:68%;flex:1;min-height:0;margin:4% 0}
+.in .nm{font-family:var(--display);font-size:clamp(12px,3.6vw,19px);line-height:1.1}
+.hero{width:min(58%,230px);margin:6px auto 0}
+.slots{display:grid;gap:10px;margin:14px 0}
+.slot{text-align:center;font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.slot .fc{margin-top:6px}
+.slots.n3 .in .nm{font-size:clamp(10px,2.9vw,15px)}
+.slots.n3 .in .top{font-size:clamp(11px,3vw,16px)}
+.meaning{margin:14px 0}
+.meaning h3{font-size:26px;color:var(--gold)}
+.meaning .o{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.pair{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pair svg{width:44px;height:44px;flex:none}
+.pair p{margin:0;font-size:14px}
+.tap{text-align:center;margin:12px 0 0;color:var(--mute);font-size:15px}
+.streak{display:inline-block;margin-top:6px;font-size:13px;color:var(--gold)}
+</style>
+<style>
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.eh{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.tag{color:var(--gold);text-transform:uppercase;letter-spacing:.1em}
+.q{font-family:var(--display);font-style:italic;font-size:19px;margin:6px 0}
+.cards{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cc{background:var(--panel2);border-radius:8px;padding:5px 9px;font-size:13px}
+.cc b{color:var(--gold);font-weight:500}
+.entry textarea{min-height:64px;font-size:15px}
+.entry .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.tile{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;text-align:center;cursor:pointer;color:var(--text)}
+.tile svg{width:52px;height:52px}
+.tile span{display:block;font-size:13px;line-height:1.2;margin-top:4px}
+.tile i{position:absolute;top:6px;right:8px;font-style:normal;font-size:11px;color:var(--gold)}
+.tile.own{border-color:var(--gold)}
+.tile.dim svg{opacity:.55}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,5,24,.7)}
+.sheet[hidden]{display:none}
+.sheet .box{background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:88%;overflow:auto;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet .big{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.sheet .big svg{width:72px;height:72px;flex:none}
+.facts{margin:10px 0;padding:0;list-style:none;font-size:15px}
+.facts li{padding:6px 0;border-top:1px solid var(--line)}
+.facts b{color:var(--gold);font-weight:500;display:inline-block;min-width:78px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+input[type=color]{width:48px;height:40px;border:1px solid var(--line);background:var(--ink);border-radius:10px;padding:2px}
+</style>
+<div id="app"><main id="view"></main></div>
+<nav class="nav" aria-label="Main"><div id="nav"></div></nav>
+<div id="sheet" class="sheet" hidden><div class="box" id="sheetbox" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast" hidden></div>
+<script>
+"use strict";
+/* ---------- deck data ---------- */
+const MAJORS=[
+["The Fool","a fresh start and a leap of faith","recklessness, or hesitating at the edge"],
+["The Magician","skill, focus and the power to make it happen","scattered energy, big talk with no follow-through"],
+["The High Priestess","quiet intuition and things not yet said","ignoring your gut, secrets kept too long"],
+["The Empress","creativity, comfort and growing things with care","smothering, or a creative block"],
+["The Emperor","structure, boundaries and steady leadership","rigid rules, a need to control"],
+["The Hierophant","tradition, learning and a trusted guide","rebelling just to rebel, or breaking the mold"],
+["The Lovers","a meaningful choice and a close bond","disagreement, or a choice you keep dodging"],
+["The Chariot","drive, determination and pulling in one direction","losing direction, no steering"],
+["Strength","gentle courage and patience with yourself","self-doubt, raw emotions running the show"],
+["The Hermit","time alone and looking inward for answers","isolating too much, pulling away"],
+["Wheel of Fortune","change, cycles and luck turning","bad timing, resisting a change that is coming"],
+["Justice","fairness, truth and cause and effect","unfairness, or dodging responsibility"],
+["The Hanged Man","a pause and a new way of seeing it","stalling, or giving up something for nothing"],
+["Death","an ending that clears space for something new","clinging to what is already over"],
+["Temperance","balance, patience and blending things together","going overboard, being out of sync"],
+["The Devil","temptation, habits and feeling stuck","breaking free, taking your power back"],
+["The Tower","sudden change and a truth coming out","avoiding the shake-up, a slow crumble"],
+["The Star","hope, healing and a little inspiration","lost faith, feeling discouraged"],
+["The Moon","dreams, illusions and following your intuition","confusion lifting, fears easing"],
+["The Sun","joy, success and plain happiness","a dimmed mood, success running late"],
+["Judgement","an awakening, a calling and forgiveness","self-doubt, ignoring the call"],
+["The World","completion, wholeness and a finished chapter","almost there, a loose end to tie up"]];
+const RANKS=["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+const RANKREV=["a delayed or missed start","imbalance, indecision","setbacks, weak teamwork","restlessness, security shifting","tension easing, time to move on","stalled progress, ego in the way","doubt, giving in too soon","hesitation, feeling stuck","burnout, running on empty","release, or being overwhelmed","immaturity, a wobbly start","recklessness, or stalling","insecurity, drained energy","misused power, stubbornness"];
+const SUITS=[
+{k:"wands",n:"Wands",el:"fire",u:["a spark of inspiration","planning your next move","plans taking off","celebration and a happy home","friendly competition, clashing ideas","victory and recognition","standing up for your position","fast movement, news arriving","resilience when you are nearly there","carrying too much","curiosity and a new idea","bold action, a little impatience","warm confidence and charisma","a visionary leader"]},
+{k:"cups",n:"Cups",el:"water",u:["a new feeling, an open heart","a real connection","friends and celebration","boredom, missing an offer","grief, focusing on what is lost","nostalgia and kindness","lots of options, lots of daydreams","walking away to find more","a wish granted, contentment","emotional fulfillment, family","a message of feeling, creativity","following your heart","compassion and intuition","calm, balanced emotions"]},
+{k:"swords",n:"Swords",el:"air",u:["clarity and a breakthrough","a tough choice, a stalemate","heartbreak or a painful truth","rest and recovery","conflict and a hollow win","moving toward calmer waters","sneaky tactics, going it alone","feeling trapped by your own thoughts","anxiety and sleepless worry","a painful ending, rock bottom","curiosity and sharp questions","fast, blunt, charging ahead","clear and honest words","sound judgment and logic"]},
+{k:"pentacles",n:"Pentacles",el:"earth",u:["a new opportunity, a seed planted","juggling priorities","teamwork and craft","holding on tight to what is safe","hard times, asking for help","giving and receiving fairly","patience while things grow","practice and mastering a skill","independence and earned comfort","lasting stability, family","studying, a practical new goal","steady, reliable, slow progress","nurturing and generous","abundance and dependable success"]}];
+const DECK=[];
+MAJORS.forEach((m,i)=>DECK.push({id:"m"+i,kind:"major",n:i,name:m[0],up:m[1],rev:m[2]}));
+SUITS.forEach(s=>RANKS.forEach((r,i)=>DECK.push({id:s.k[0]+i,kind:"minor",suit:s.k,n:i,rank:r.length>4&&i<9?r:(i<9?r:r),name:r+" of "+s.n,up:s.u[i],rev:RANKREV[i]})));
+DECK.forEach(c=>{if(c.kind==="minor")c.rank=c.n<10?String(c.n+1==1?"A":c.n+1):RANKS[c.n]});
+const byId=id=>DECK.find(c=>c.id===id);
+
+/* ---------- crystals ---------- */
+const CRYSTALS=[
+{key:"amethyst",name:"Amethyst",color:"#9b6bd1",tag:"calm and intuition",use:"Keep it by your bed or near your cards to settle a busy mind.",el:"Air, Third eye"},
+{key:"rose",name:"Rose quartz",color:"#f0a6bd",tag:"self-love and friendship",use:"Hold it when you are being too hard on yourself.",el:"Water, Heart"},
+{key:"clear",name:"Clear quartz",color:"#dfe9f0",tag:"clarity and amplifying intentions",use:"Set it on a card or a question to make the focus louder.",el:"All elements"},
+{key:"citrine",name:"Citrine",color:"#e8b230",tag:"confidence and optimism",use:"Carry it on a day you need a boost.",el:"Fire, Solar plexus"},
+{key:"tourmaline",name:"Black tourmaline",color:"#34323f",tag:"protection and grounding",use:"Keep it near the door or in a bag for a steady feeling.",el:"Earth, Root"},
+{key:"moonstone",name:"Moonstone",color:"#cfd8ec",tag:"new beginnings and cycles",use:"Pair it with new moon intentions and fresh journal pages.",el:"Water, Crown"},
+{key:"labradorite",name:"Labradorite",color:"#4f7f93",tag:"change and a little magic",use:"Tilt it in the light. Good for readings about transformation.",el:"Air, Third eye"},
+{key:"obsidian",name:"Obsidian",color:"#1d1b27",tag:"truth and shielding",use:"Look into it when you need an honest answer.",el:"Earth, Root"},
+{key:"lapis",name:"Lapis lazuli",color:"#2a4aa0",tag:"honest self-expression",use:"Keep it close when you need to say something true.",el:"Water, Throat"},
+{key:"tigers",name:"Tiger's eye",color:"#b57a28",tag:"courage and focus",use:"Carry it into a test or a big day.",el:"Fire, Solar plexus"},
+{key:"selenite",name:"Selenite",color:"#f2eee3",tag:"cleansing and peace",use:"Rest your other stones on it to reset them. Keep it dry.",el:"Air, Crown"},
+{key:"carnelian",name:"Carnelian",color:"#d9552b",tag:"motivation and creativity",use:"Keep it on your desk while you make things.",el:"Fire, Sacral"},
+{key:"aventurine",name:"Green aventurine",color:"#5aa56b",tag:"luck and opportunity",use:"Pair it with Pentacles cards and new goals.",el:"Earth, Heart"},
+{key:"fluorite",name:"Fluorite",color:"#7ec8b8",tag:"focus and study",use:"Set it beside your homework or your journal.",el:"Air, Third eye"},
+{key:"smoky",name:"Smoky quartz",color:"#7b6a5f",tag:"grounding and letting go",use:"Hold it after a rough day to shake it off.",el:"Earth, Root"},
+{key:"amazonite",name:"Amazonite",color:"#5fc1b3",tag:"calm communication",use:"Good for a hard conversation or a tricky text.",el:"Water, Throat"},
+{key:"garnet",name:"Garnet",color:"#8e1b2c",tag:"passion and energy",use:"Wear it or keep it near when you feel flat.",el:"Fire, Root"}];
+const SUITGEM={wands:["carnelian","citrine"],cups:["moonstone","rose"],swords:["fluorite","clear"],pentacles:["aventurine","smoky"]};
+const SPREADS={
+one:{n:"One card",pos:["Your card"]},
+ppf:{n:"Past, present, future",pos:["Past","Present","Future"]},
+sca:{n:"Situation, challenge, advice",pos:["Situation","Challenge","Advice"]},mbs:{n:"Mind, body, spirit",pos:["Mind","Body","Spirit"]},yn:{n:"Yes or no",pos:["The answer"]}};
+
+/* ---------- state ---------- */
+const KEY="tcj1";
+const defState=()=>({name:"",readings:[],crystals:{},custom:[],moonlog:[],noRev:false,lastBackup:0,cat:null,pets:0,gift:null,treas:{},dreams:[],outfit:"auto",board:{title:"My vision board",bg:"night",items:[]},fish:{day:"",casts:0,golden:0,total:0},stickers:{},catches:[]});
+let S=defState();
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=Object.assign(defState(),r)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dkey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmtDate=d=>d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+const allCrystals=()=>CRYSTALS.concat(S.custom);
+const crystalBy=k=>allCrystals().find(c=>c.key===k);
+const ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+
+/* ---------- drawing ---------- */
+function gem(c){return `<svg viewBox="0 0 80 80" aria-hidden="true"><polygon points="40,6 68,28 58,70 22,70 12,28" fill="${E(c)}"/><polygon points="40,6 68,28 40,38 12,28" fill="#fff" opacity=".38"/><polygon points="40,38 68,28 58,70" fill="#000" opacity=".2"/><polygon points="40,38 12,28 22,70" fill="#fff" opacity=".1"/><path d="M12 28L40 38L68 28M40 38L40 70" stroke="#fff" stroke-opacity=".35" fill="none"/></svg>`}
+function sigil(c){
+ const st='fill="none" stroke="#3a2a63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+ let g="";
+ if(c.kind==="major"){const n=6+(c.n%8);let r="";for(let i=0;i<n;i++){const a=i*2*Math.PI/n;r+=`M${(40+20*Math.cos(a)).toFixed(1)} ${(50+20*Math.sin(a)).toFixed(1)}L${(40+32*Math.cos(a)).toFixed(1)} ${(50+32*Math.sin(a)).toFixed(1)}`}
+  g=`<circle cx="40" cy="50" r="13" ${st}/><path d="${r}" ${st}/><circle cx="40" cy="50" r="3" fill="#3a2a63"/>`}
+ else if(c.suit==="cups")g=`<path d="M22 22h36q0 26-18 30q-18-4-18-30z M40 52v22 M28 76h24" ${st}/>`;
+ else if(c.suit==="wands")g=`<path d="M40 12v78 M40 34q-14-4-16-16q14 0 16 16 M40 52q14-4 16-16q-14 0-16 16 M40 70q-12-3-14-13q12 0 14 13" ${st}/>`;
+ else if(c.suit==="swords")g=`<path d="M40 8l6 56h-12z M26 66h28 M40 66v22" ${st}/>`;
+ else{let p=[];for(let i=0;i<5;i++){const a=(-90+i*144)*Math.PI/180;p.push((40+20*Math.cos(a)).toFixed(1)+" "+(50+20*Math.sin(a)).toFixed(1))}
+  g=`<circle cx="40" cy="50" r="27" ${st}/><path d="M${p.join("L")}Z" ${st}/>`}
+ return `<svg viewBox="0 0 80 100" aria-hidden="true">${g}</svg>`}
+const BACK=`<svg viewBox="0 0 80 120" aria-hidden="true"><rect x="6" y="6" width="68" height="108" rx="6" fill="none" stroke="#dcbd72" stroke-opacity=".5"/><circle cx="40" cy="60" r="22" fill="none" stroke="#dcbd72" stroke-opacity=".7"/><path d="M40 30l5 24 24 6-24 6-5 24-5-24-24-6 24-6z" fill="#dcbd72" fill-opacity=".85"/></svg>`;
+function face(c,rev){return `<div class="face${rev?" rev":""}"><div class="in"><div class="top">${c.kind==="major"?ROM[c.n]:E(c.rank)}</div>${sigil(c)}<div class="nm">${E(c.name)}</div></div></div>`}
+function flip(c,rev,on,extra){return `<div class="fc${on?" on":""}" role="button" tabindex="0" aria-label="${on?E(c.name+(rev?", reversed":"")):"Face-down card, tap to flip"}" ${extra||""}><div class="fi"><div class="fb">${BACK}</div><div class="ff">${face(c,rev)}</div></div></div>`}
+function moon(){const syn=29.530588853,d=(Date.now()-Date.UTC(2000,0,6,18,14))/864e5,p=(((d%syn)+syn)%syn)/syn;
+ const names=["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"];
+ const i=Math.floor(p*8+.5)%8;return{p,i,name:names[i],lit:Math.round((1-Math.cos(2*Math.PI*p))/2*100),toNew:Math.round((1-p)*syn),toFull:Math.round((p<.5?.5-p:1.5-p)*syn)}}
+function moonSvg(m){const r=15,k=Math.cos(2*Math.PI*m.p),rx=(r*Math.abs(k)).toFixed(1),wax=m.p<.5;
+ const s1=wax?1:0,s2=wax?(k>0?0:1):(k>0?1:0);
+ return `<svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="${r}" fill="#2a2257" stroke="#dcbd72" stroke-opacity=".5"/><path d="M19 ${19-r}A${r} ${r} 0 0 ${s1} 19 ${19+r}A${rx} ${r} 0 0 ${s2} 19 ${19-r}Z" fill="#f3e6c4"/></svg>`}
+function crystalFor(c){const o=S.crystals;let k;if(c.kind==="major")k=CRYSTALS[(c.n*5)%CRYSTALS.length].key;else k=SUITGEM[c.suit][c.n%2];return crystalBy(k)}
+function say(c,rev){return rev?c.rev:c.up}
+
+/* ---------- views ---------- */
+const TABS=[["today","Today",'<path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3.1L7 19l1.4-5.8L4 9.3l5.8-.7z"/>'],["draw","Draw",'<rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M12 8v6M9 11h6"/>'],["journal","Journal",'<path d="M6 4h12v16H6zM9 8h6M9 12h6"/>'],["crystals","Crystals",'<path d="M12 3l7 6-3 12H8L5 9z"/><path d="M5 9h14M12 3l-2 6 2 12 2-12z"/>'],["moon","Moon",'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>']];
+let tab=(location.hash||"").slice(1);if(!TABS.some(t=>t[0]===tab))tab="today";
+let D={spread:"one",cards:null,q:"",note:""};
+let justPulled=false,filter="all",search="";
+const $=s=>document.querySelector(s);
+function greet(){const h=new Date().getHours();return h<5?"Late night":h<12?"Good morning":h<18?"Good afternoon":"Good evening"}
+function streak(){let n=0;const d=new Date();if(!S.readings.some(r=>r.id==="d-"+dkey(d)))d.setDate(d.getDate()-1);while(S.readings.some(r=>r.id==="d-"+dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+
+const PHASES=[
+{n:"New moon",t:"Set one intention",x:"Write one thing you want to grow this month. Keep it short and kind to yourself.",g:"moonstone"},
+{n:"Waxing crescent",t:"Take one small step",x:"Do one tiny thing toward your intention today. Small counts.",g:"citrine"},
+{n:"First quarter",t:"Push through the wobble",x:"Something may feel hard right now. Name it, then do the next small thing.",g:"tigers"},
+{n:"Waxing gibbous",t:"Tweak and adjust",x:"Look at what you started. What needs a small change to work better?",g:"fluorite"},
+{n:"Full moon",t:"Celebrate and let go",x:"Write what is going well, then one thing you are ready to let go of.",g:"clear"},
+{n:"Waning gibbous",t:"Say thanks",x:"Write down three things you are grateful for, big or tiny.",g:"rose"},
+{n:"Last quarter",t:"Forgive and clear",x:"Clear one thing out: a messy spot, an old grudge, a chat full of noise.",g:"smoky"},
+{n:"Waning crescent",t:"Rest",x:"Slow down and sleep early. No pressure. Rest is part of the cycle.",g:"amethyst"}];
+const MOODS=["Low","Meh","Okay","Good","Glowing"];
+const OUT={yes:"It fit",kinda:"Kind of",no:"Not really"};
+const DAY=864e5;
+const dshort=ts=>new Date(ts).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+function dueHtml(){const now=Date.now(),rows=S.readings.filter(r=>r.due&&r.due<=now&&!r.outcome).sort((a,b)=>a.due-b.due).slice(0,3);if(!rows.length)return"";
+ return `<section class="panel"><h2 style="font-size:20px">Time to look back</h2>`+rows.map(r=>`<div style="margin:10px 0"><div class="mute" style="font-size:13px">${E(dshort(r.ts))}${r.q?", "+E(r.q):""}</div><div class="cards">${r.cards.map(x=>`<span class="cc">${E(byId(x.id).name)}${x.rev?" (rev.)":""}</span>`).join("")}</div><div class="btns" style="margin:6px 0 0"><span class="mute" style="align-self:center;font-size:14px">Did it fit?</span>${Object.keys(OUT).map(k=>`<button class="btn ghost small" data-act="out" data-id="${E(r.id)}" data-v="${k}">${OUT[k]}</button>`).join("")}</div></div>`).join("")+`</section>`}
+function nudge(){if(S.readings.length+S.moonlog.length<3||Date.now()-(S.lastBackup||0)<14*DAY)return"";return `<section class="panel"><p style="margin:0 0 8px">It has been a while since you backed up your journal.</p><button class="btn small" data-act="tab" data-k="journal">Back it up</button></section>`}
+function lbHtml(r){return r.due?`<p class="mute" style="margin:8px 0 0;font-size:14px">Look-back set for ${E(dshort(r.due))}.</p>`:`<button class="btn ghost small" style="margin-top:10px" data-act="lookback" data-id="${E(r.id)}">Look back at this in a week</button>`}
+function setMoon(patch){const m=moon(),k=dkey();let e=S.moonlog.find(x=>x.id===k);if(!e){e={id:k,ts:Date.now(),phase:m.i,pname:m.name,mood:0,done:false,note:""};S.moonlog.push(e)}Object.assign(e,patch);save();return e}
+function viewMoon(){
+ const m=moon(),ph=PHASES[m.i],cr=crystalBy(ph.g),e=S.moonlog.find(x=>x.id===dkey())||{};
+ let h=`<header class="hd"><div><p class="eyebrow">${E(fmtDate(new Date()))}</p><h1>Moon journal</h1></div><div class="moon">${moonSvg(m)}<span>${m.name}</span></div></header>
+ <section class="panel"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)">${m.name}, ${m.lit}% lit</div><h2 style="margin-top:4px">${E(ph.t)}</h2><p style="margin:0">${E(ph.x)}</p><div class="pair">${gem(cr.color)}<p><b>${E(cr.name)}</b> pairs well with tonight, ${E(cr.tag)}.</p></div><p class="mute" style="margin:10px 0 0;font-size:14px">Full moon in ${m.toFull} day${m.toFull===1?"":"s"}. New moon in ${m.toNew} day${m.toNew===1?"":"s"}.</p></section>
+ <h2 style="font-size:20px;margin-top:20px">How are you today?</h2><div class="chips" role="group" aria-label="Mood">${MOODS.map((n,i)=>`<button class="chip" data-act="mood" data-v="${i+1}" aria-pressed="${e.mood===i+1}">${n}</button>`).join("")}</div>
+ <div class="chips"><button class="chip" data-act="ritual" aria-pressed="${!!e.done}">${e.done?"Ritual done":"I did tonight's ritual"}</button></div>
+ <label for="mnote">A few words about today</label><textarea id="mnote" placeholder="What is on your mind? What did you notice?">${E(e.note||"")}</textarea>`;
+ const log=S.moonlog.filter(x=>x.mood);
+ if(log.length>=3){const sums=Array(8).fill(0),cnt=Array(8).fill(0);log.forEach(x=>{sums[x.phase]+=x.mood;cnt[x.phase]++});
+  h+=`<section class="panel"><h2 style="font-size:20px">Your mood by moon phase</h2>`+PHASES.map((p,i)=>cnt[i]?`<div style="margin:10px 0"><div class="eh"><span>${E(p.n)}</span><span>${(sums[i]/cnt[i]).toFixed(1)} of 5, ${cnt[i]} day${cnt[i]===1?"":"s"}</span></div><div class="bar"><i style="width:${sums[i]/cnt[i]/5*100}%"></i></div></div>`:"").join("")+`</section>`}
+ else h+=`<p class="mute">Log your mood for a few days and your pattern shows up here.</p>`;
+ const rec=S.moonlog.slice().sort((a,b)=>b.ts-a.ts).slice(0,10);
+ if(rec.length)h+=`<h2 style="font-size:20px;margin-top:20px">Recent days</h2>`+rec.map(x=>`<article class="entry"><div class="eh"><span>${E(dshort(x.ts))}</span><span class="tag">${E(x.pname)}</span></div><div class="cards">${x.mood?`<span class="cc"><b>Mood</b> ${MOODS[x.mood-1]}</span>`:""}${x.done?`<span class="cc"><b>Ritual</b> done</span>`:""}</div>${x.note?`<p style="margin:6px 0 0">${E(x.note)}</p>`:""}</article>`).join("");
+ return h+cozyHtml()}
+const CATS=[{k:"night",n:"Midnight",c:"#2b2550",e:"#dcbd72",ink:"#f1ebff"},{k:"cream",n:"Cream",c:"#f1dfc0",e:"#4f8a5a",ink:"#4a3a2a"},{k:"ginger",n:"Ginger",c:"#e08a3c",e:"#3d6b3d",ink:"#4a2a10"},{k:"grey",n:"Smoke",c:"#8d8aa3",e:"#dcbd72",ink:"#1a1340"},{k:"snow",n:"Snow",c:"#f4f1fa",e:"#4a78c0",ink:"#3a3560"}];
+let catPick=null,catNameTmp=null,catEdit=false,catRoll=0;
+const catBy=k=>CATS.find(c=>c.k===k)||CATS[0];
+const hsh=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+function ykey(){const d=new Date();d.setDate(d.getDate()-1);return dkey(d)}
+function pk(arr,seed,avoid){let i=hsh(seed+dkey()+(catRoll||""))%arr.length;if(avoid){const j=hsh(seed+ykey())%arr.length;if(i===j)i=(i+1)%arr.length}return arr[i]}
+const ACTS=[{k:"nap",t:"is taking a nap"},{k:"stars",t:"is counting stars"},{k:"yarn",t:"found some yarn"},{k:"book",t:"is reading a tiny book"},{k:"crystal",t:"is holding a crystal"},{k:"fish",t:"is eating a tiny fish snack"}];
+function catAct(){const h=new Date().getHours();if(h>=23||h<5)return ACTS[0];let i=hsh("act"+dkey())%ACTS.length;if(i===hsh("act"+ykey())%ACTS.length)i=(i+1)%ACTS.length;return ACTS[i]}
+const OUTFITS=[{k:"bow",n:"Pink bow",need:1},{k:"scarf",n:"Cozy scarf",need:3},{k:"wizard",n:"Wizard hat",need:5},{k:"flowers",n:"Flower crown",need:8},{k:"glasses",n:"Gold glasses",need:12},{k:"crown",n:"Royal crown",need:18}];
+function treasFound(){return Object.keys(S.treas||{}).length}
+function seasonGear(){const d=new Date(),mo=d.getMonth()+1,dd=d.getDate();return mo===12&&dd>=15&&dd<=26?"santa":(mo===10&&dd>=24?"witch":"")}
+function catGear(){const f=treasFound();
+ if(S.outfit&&S.outfit!=="auto"){if(S.outfit==="none")return"";const o=OUTFITS.find(x=>x.k===S.outfit);if(o&&f>=o.need)return o.k}
+ const sg=seasonGear();if(sg)return sg;
+ let best="";OUTFITS.forEach(o=>{if(f>=o.need)best=o.k});return best}
+function wardrobeSheet(){const f=treasFound(),cur=catGear(),col=S.cat?S.cat.color:"night",sg=seasonGear();
+ const items=[{k:"auto",n:"Automatic",x:"Seasonal, then your newest"},{k:"none",n:"No outfit",x:""}].concat(sg?[{k:sg,n:sg==="santa"?"Santa hat":"Witch hat",x:"Just for this season",open:true}]:[]).concat(OUTFITS.map(o=>({k:o.k,n:o.n,x:f>=o.need?"":"Find "+(o.need-f)+" more treasure"+(o.need-f===1?"":"s"),open:f>=o.need})));
+ openSheet(`<h2>Wardrobe</h2><p class="mute" style="margin:0">${E(S.cat?S.cat.name:"Your cat")} unlocks new outfits as you find treasures. You have found ${f}.</p><div class="grid">${items.map(o=>{const ok=o.open||o.k==="auto"||o.k==="none",on=(S.outfit||"auto")===o.k||(o.k==="santa"||o.k==="witch")&&S.outfit===o.k;return `<button class="tile${on?" own":""}${ok?"":" dim"}" data-act="wear" data-k="${o.k}" ${ok?"":"disabled"}><div style="width:64px;margin:0 auto">${o.k==="auto"||o.k==="none"?catSvg(col,{gear:o.k==="auto"?cur:""}):catSvg(col,{gear:o.k})}</div><span>${E(o.n)}</span>${o.x?`<span class="mute" style="font-size:11px">${E(o.x)}</span>`:""}</button>`}).join("")}</div><div class="btns"><button class="btn ghost small" data-act="close">Close</button></div>`)}
+function catSvg(k,o){o=o||{};const t=catBy(k),c=t.c,ink=t.ink,pkc="#e89ab6",act=o.act||"",gear=o.gear||"",gc=o.gem||"#9b6bd1";
+ const props={
+  nap:`<g fill="#dcbd72" font-family="serif" font-weight="700"><text class="zz z1" x="104" y="28" font-size="14">z</text><text class="zz z2" x="114" y="16" font-size="11">z</text><text class="zz z3" x="122" y="6" font-size="8">z</text></g>`,
+  stars:`<g fill="#dcbd72"><path class="tw" d="M16 22l2.5 6 6 .5-4.6 4 1.5 6-5.4-3.4-5.4 3.4 1.5-6-4.6-4 6-.5z"/><path class="tw t2" d="M122 14l2 4.6 4.6.4-3.5 3 1.1 4.6-4.2-2.6-4.2 2.6 1.1-4.6-3.5-3 4.6-.4z"/><circle class="tw t3" cx="128" cy="50" r="2.4"/><circle class="tw" cx="8" cy="56" r="2"/></g>`,
+  yarn:`<g><path d="M24 118q18-8 28 4" stroke="${pkc}" stroke-width="2" fill="none"/><circle cx="18" cy="114" r="11" fill="${pkc}" stroke="#1a1340" stroke-opacity=".35" stroke-width="2"/><path d="M9 112q9 6 18-2M11 119q8-2 14-8M15 105q4 6 2 14" stroke="#fff" stroke-opacity=".6" fill="none"/></g>`,
+  book:`<g><rect x="48" y="104" width="44" height="22" rx="3" fill="#3b2d78" stroke="#dcbd72" stroke-width="1.6"/><path d="M70 104v22M54 110h10M54 115h10M76 110h10M76 115h10" stroke="#dcbd72" stroke-opacity=".8" fill="none"/></g>`,
+  crystal:`<g class="glow"><polygon points="118,92 128,102 124,122 112,122 108,102" fill="${gc}" stroke="#fff" stroke-opacity=".5"/><polygon points="118,92 128,102 118,106 108,102" fill="#fff" opacity=".4"/></g>`,
+  fish:`<g><ellipse cx="114" cy="116" rx="12" ry="6" fill="#9ec7d9" stroke="#1a1340" stroke-opacity=".35" stroke-width="1.6"/><path d="M125 116l9-6v12z" fill="#9ec7d9"/><circle cx="108" cy="114" r="1.6" fill="#1a1340"/></g>`}[act]||"";
+ const hats={
+  santa:`<path d="M48 36Q54 4 84 12Q76 18 90 40Z" fill="#c43a3a"/><rect x="46" y="32" width="46" height="9" rx="4.5" fill="#f4f1fa"/><circle cx="84" cy="12" r="5" fill="#f4f1fa"/>`,
+  witch:`<path d="M50 36L72 -12L92 36Z" fill="#2a1d45"/><ellipse cx="70" cy="36" rx="30" ry="6" fill="#2a1d45"/><rect x="58" y="24" width="24" height="6" fill="#e8892c"/>`,
+  wizard:`<path d="M52 36L72 -12L90 36Z" fill="#3b2d78" stroke="#dcbd72" stroke-width="1.4"/><ellipse cx="70" cy="36" rx="26" ry="5" fill="#3b2d78" stroke="#dcbd72" stroke-width="1.4"/><path d="M70 6l2 5 5 .4-3.8 3.2 1.2 5-4.4-2.8-4.4 2.8 1.2-5-3.8-3.2 5-.4z" fill="#dcbd72"/>`,
+  crown:`<path d="M50 34L52 14L62 26L70 10L78 26L88 14L90 34Z" fill="#dcbd72" stroke="#8a6d1e" stroke-width="1.4"/><circle cx="70" cy="22" r="2.2" fill="#e89ab6"/>`,
+  scarf:`<path d="M42 88q28 14 56 0l-3 11q-25 11-50 0z" fill="#e8737f" stroke="#1a1340" stroke-opacity=".3" stroke-width="1.6"/><path d="M84 97l8 22 10-4-6-20z" fill="#e8737f" stroke="#1a1340" stroke-opacity=".3" stroke-width="1.6"/><path d="M50 93q20 8 40 0M88 105l8-3" stroke="#fff" stroke-opacity=".45" fill="none"/>`,
+  flowers:`<path d="M44 40q26-14 52 0" stroke="#5aa56b" stroke-width="3" fill="none"/><g><circle cx="48" cy="38" r="5" fill="#e89ab6"/><circle cx="60" cy="31" r="5" fill="#f4f1fa"/><circle cx="72" cy="28" r="5.5" fill="#e8b230"/><circle cx="84" cy="31" r="5" fill="#9b6bd1"/><circle cx="96" cy="38" r="5" fill="#e89ab6"/></g><g fill="#dcbd72"><circle cx="48" cy="38" r="1.8"/><circle cx="60" cy="31" r="1.8"/><circle cx="84" cy="31" r="1.8" fill="#fff"/><circle cx="96" cy="38" r="1.8"/></g>`,
+  glasses:`<g fill="none" stroke="#dcbd72" stroke-width="2.6"><circle cx="54" cy="62" r="12"/><circle cx="86" cy="62" r="12"/><path d="M66 62h8M42 60l-8-3M98 60l8-3"/></g><g fill="#fff" opacity=".25"><circle cx="54" cy="62" r="11"/><circle cx="86" cy="62" r="11"/></g>`,
+  bow:`<path d="M92 34l12-8v16z" fill="#e89ab6"/><path d="M92 34l-12-8v16z" fill="#e89ab6" transform="translate(16 0)"/><circle cx="92" cy="34" r="3.4" fill="#c46a8a"/>`}[gear]||"";
+ const sleepy=act==="nap";
+ return `<svg class="catsvg${sleepy?" sleepy":""}" viewBox="0 -14 140 144" aria-hidden="true"><g stroke="#1a1340" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round"><path class="tail" d="M104 108q30-2 28-34q-1-10-9-8" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-opacity="1"/><ellipse cx="70" cy="100" rx="38" ry="26" fill="${c}"/><ellipse cx="52" cy="122" rx="12" ry="7" fill="${c}"/><ellipse cx="88" cy="122" rx="12" ry="7" fill="${c}"/><path d="M32 56L38 16L66 38Z" fill="${c}"/><path d="M108 56L102 16L74 38Z" fill="${c}"/><ellipse cx="70" cy="62" rx="40" ry="34" fill="${c}"/></g>
+ <path d="M41 46L43 27L57 37Z" fill="${pkc}"/><path d="M99 46L97 27L83 37Z" fill="${pkc}"/>
+ <path d="M44 88q26 14 52 0" stroke="#dcbd72" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="70" cy="98" r="4.5" fill="#dcbd72"/>
+ <g class="eyes"><ellipse cx="54" cy="62" rx="6" ry="8" fill="${t.e}"/><ellipse cx="86" cy="62" rx="6" ry="8" fill="${t.e}"/><ellipse cx="54" cy="63" rx="2.6" ry="6" fill="#1a1340"/><ellipse cx="86" cy="63" rx="2.6" ry="6" fill="#1a1340"/><circle cx="52" cy="58" r="1.8" fill="#fff"/><circle cx="84" cy="58" r="1.8" fill="#fff"/></g>
+ <g class="hap" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"><path d="M47 64q7-10 14 0"/><path d="M79 64q7-10 14 0"/></g>
+ <ellipse cx="42" cy="74" rx="6" ry="4" fill="${pkc}" opacity=".55"/><ellipse cx="98" cy="74" rx="6" ry="4" fill="${pkc}" opacity=".55"/>
+ <path d="M66 71h8l-4 5z" fill="${pkc}"/><path d="M70 76q-4 6-9 3M70 76q4 6 9 3" stroke="${ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+ <g stroke="#cfc6f0" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"><path d="M34 70L14 66M34 76L14 78M106 70L126 66M106 76L126 78"/></g>${hats}${props}</svg>`}
+function catDays(){return new Set(S.readings.map(x=>dkey(new Date(x.ts))).concat(S.moonlog.map(x=>x.id))).size}
+function catLevel(){const n=catDays();return n<3?"new friends":n<10?"good friends":n<30?"best friends":"soulmates"}
+const OPEN=["Mrrp.","Okay, look.","Ooh.","Hm, interesting.","Ears up.","Paws on the table.","Listen closely.","Big news."];
+const CLOSE=["Just my opinion, but I am a cat.","Trust your gut. Mine is usually full of treats.","Drink some water.","I will be on the windowsill if you need me.","That is all. Back to napping.","Do one kind thing for yourself today.","I believe in you, and also in snacks.","Maybe write it in your journal."];
+const SUIT={wands:["Fire energy today. Go make something.","Wands are about sparks. Chase one, like a laser dot.","Busy, bold energy. Pick one project and pounce."],cups:["It is a feelings day. Be kind to yours.","Cups are about the heart. Say the true thing, softly.","Water energy. Let yourself feel it, then shake it off."],swords:["A thinking day. Work it out, then nap.","Swords are sharp and clear. Be honest, but gentle.","Brain day. Write the thoughts down so they stop circling."],pentacles:["A steady day. Small steps count.","Pentacles are about the real world. Tidy one thing.","Slow and sturdy wins. Think of a cat sitting on a warm rock."]};
+const MAJOR=["That is a big card, so pay attention today.","Major cards are the loud ones. Something here matters.","A major card! These are the ones the whole deck leans on."];
+const REVS=["It came up reversed, which just means slow down and check in with yourself.","Reversed, so it is a gentle warning, not a bad omen.","Upside down means look at the inside version of this."];
+const SPEC={m13:["Death is not scary. It just means something is ending so something new can start.","Death card! Do not panic. It is about endings that make room."],m16:["The Tower is a big shake-up, but it clears space. I will stay close.","The Tower. Rough, but it only knocks down what was not holding."],m15:["The Devil is about feeling stuck. You can always take your power back."],m17:["The Star! Hope and healing. Good sign."],m19:["The Sun! A plain happy card. Go enjoy it."],m0:["The Fool! A fresh start. Be brave and a little silly."],m2:["The High Priestess. Be quiet and listen. Cats are experts."],m18:["The Moon. Things look strange in the dark, so wait for the light."]};
+const MOODL={1:["Rough day? I am right here. Pet me as long as you like.","Low day. You do not have to fix it. Just sit with me.","Hard days end. Until then, blanket, cat, tea."],2:["Meh days happen. Maybe do the small ritual on the Moon tab, then come back and I will sit on your lap.","A so-so day. Try one tiny thing that feels nice.","Not great, not terrible. I am here either way."]};
+const TIMEL={m:["Good morning. Pull your card and I will tell you what I think.","Early bird? I prefer second breakfast. Pull a card?","Morning! The day is a blank page. Card first?"],d:["Hi. Pull your card and I will tell you what I think.","Afternoon stretch time. Then a card, maybe.","I saved you a sunny spot. Pull a card when you are ready."],e:["Good evening. Pull a card and let us see how the day lands.","Evening is the best time for cards. Cozy lights, quiet.","Welcome back. Tell me how it went, with a card."],n:["You are up late. Pull a card, then get some sleep.","Quiet night. Good time for a card, and then bed.","The night shift cats are out. One card, then rest."]};
+const MOONL=["New moon: a clean page. Think about what you want to grow.","The crescent is growing. So can you, a little each day.","Half moon. A good night to push through something small.","Almost full. Things are building up.","Full moon! Everything feels louder tonight, even me.","The moon is shrinking. Time to let go of one thing.","Last quarter. A good night to clear out clutter.","Thin crescent. Rest. Even the moon rests."];
+const PETL=[["purrrrr...","Mrrp!","*headbutt*","More please.","*slow blink*","Hello, human."],["You are my favorite person.","*kneading the air*","Do not stop.","I was hoping you would come back.","Purr level: high.","*happy tail wiggle*"],["I would knit you a sweater if I had thumbs.","Best. Friend. Ever.","*rumbles like a tiny motor*","You always know the right spot.","I saved you the good half of the couch."]];
+const WISDOM=["Cats do not rush. Neither do good ideas.","Stretch before you decide anything.","A nap is a legit strategy.","You do not need to be useful every minute.","Pounce on the small joys.","Take the sunny spot when it shows up.","It is okay to ignore a text until you are ready.","Curiosity did not kill the cat. Ignoring it did not help either.","Land on your feet, even when you fall a little.","Purr when something feels good. Say it out loud.","Hide in a box when you need to. Come out when you are ready.","Rest first. Answers show up better rested.","Be picky about who gets your lap.","Slow blink at someone you trust today.","You can start over as many times as you need.","Knock one thing off the table that is not serving you.","Drink water. Your cat said so.","Not every day needs a big plan.","Notice three small things around you.","Your feelings are allowed to be weird.","Be soft with yourself. Fur is soft for a reason.","Chase something just for fun.","A quiet room is a good reading.","It is fine to not know yet.","Look out the window for five minutes.","Say thanks to someone. Even a cat.","Warm things help. Blankets, tea, laps.","You are allowed to take up space.","Trust the person who feeds you, and be kind to them.","Stars come out on their own schedule."];
+const TREAS=[["a shiny button","I found it under the couch. It is yours now."],["a gold star sticker","It was on my paw. Somehow."],["a tiny feather","Not from a bird I chased. Promise."],["a smooth river pebble","Very good for holding when you are nervous."],["a four-leaf clover","Lucky! I almost sat on it."],["a pressed flower","Dried and flat, just like me after a nap."],["a mystery key","It does not open anything yet. Keep it."],["a glittery bottle cap","The best thing in the whole yard."],["a little silver bell","I took it off my collar. Do not tell."],["a seashell","You can hear the ocean. Or maybe just me purring."],["a paper crane","I did not fold it. A very clever mouse did."],["a dried lavender sprig","For calm. Smells like sleep."],["a purple marble","It rolled right to me. Fate."],["a cat-shaped cookie","I only took one bite. Okay, two."],["a pearl","Do not ask where I got it."],["a golden thimble","Tiny helmet for a very tiny hero."],["a snowflake that did not melt","Do not ask me how."],["a bird feather, blue","The jay said I could have it."],["an old coin","Make a wish and toss it somewhere nice."],["a crystal shard","It hummed when I touched it."],["a rolled up scroll","It says: you are doing fine."],["a cozy striped sock","Missing its pair, like all socks."],["a heart shaped leaf","Found it on the ground. The ground loves you too."],["a tiny teacup","For tiny tea parties."],["a compass that points to snacks","It has never been wrong."],["a moon rock from the garden","Technically from the garden. Still a moon rock."],["a piece of blue sea glass","The waves rounded it. So can time."],["a ribbon the color of dusk","For your hair, or your wrist."],["a wishbone, very small","Pull it with someone you like."],["a star map","Drawn in my own paw prints."]];
+function special(){const d=new Date(),m=d.getMonth()+1,n=d.getDate();
+ if(m===12&&n===24)return"It is Christmas Eve. I am pretending I did not see the tree.";
+ if(m===12&&n===25)return"Merry Christmas! I got you something. Check below.";
+ if(m===12&&n===31)return"Last day of the year. I am proud of you for making it. Make a wish tonight.";
+ if(m===1&&n===1)return"New year, new nap spots. What do you want to grow this year?";
+ if(m===10&&n===31)return"Spooky night! Cats are basically wizards, so tonight is my night.";
+ if(m===2&&n===14)return"Happy Valentine's Day. You are my favorite human, no competition.";
+ if(d.getDay()===5&&n===13)return"Friday the thirteenth! Black cats get blamed for everything. I am innocent.";
+ return""}
+function catSay(r){
+ const e=S.moonlog.find(x=>x.id===dkey()),sp=special();
+ if(e&&e.mood&&e.mood<=2)return pk(MOODL[e.mood],"mood"+e.mood,1);
+ let s;
+ if(!r){const h=new Date().getHours(),tl=h<5||h>=22?"n":h<12?"m":h<18?"d":"e";s=pk(TIMEL[tl],"time",1);
+  if(sp)s=sp+" "+s;else if(hsh("mn"+dkey())%2===0)s=MOONL[moon().i]+" "+s}
+ else{const c=byId(r.cards[0].id),rev=r.cards[0].rev,sd=c.id;
+  s=pk(OPEN,"op"+sd,1)+" ";
+  const spc=SPEC[c.id];
+  s+=spc?pk(spc,"sp"+sd):"You pulled "+c.name+", "+say(c,rev)+".";
+  if(!spc){if(c.kind==="major")s+=" "+pk(MAJOR,"mj"+sd);else s+=" "+pk(SUIT[c.suit],"su"+sd)}
+  if(rev)s+=" "+pk(REVS,"rv"+sd);
+  if(sp)s+=" "+sp;
+  if(e&&e.mood>=4)s+=" I can tell it is a good day.";
+  s+=" "+pk(CLOSE,"cl"+sd,1)}
+ const n=catDays();if([3,7,14,30,50,100].includes(n))s+=" We have hung out on "+n+" different days. That is a lot for a cat.";
+ return s}
+function giftToday(){const k=dkey();if(!S.gift||S.gift.day!==k){let i=hsh("gift"+k)%TREAS.length;if(S.gift&&S.gift.idx===i)i=(i+1)%TREAS.length;S.gift={day:k,idx:i,taken:false};save()}return S.gift}
+function catHtml(r){
+ if(!S.cat||catEdit){const pick=catPick||(S.cat&&S.cat.color)||"night",nm=catNameTmp!==null?catNameTmp:(S.cat?S.cat.name:"");
+  return `<section class="panel"><h2 style="font-size:22px">${S.cat?"Change your cat":"A cat wandered in"}</h2><p class="mute" style="margin:0 0 8px">${S.cat?"":"It wants to stay. Pick a look and give it a name."}</p><div style="width:150px;margin:0 auto">${catSvg(pick)}</div><div class="chips" role="group" aria-label="Fur color" style="justify-content:center">${CATS.map(c=>`<button class="chip" data-act="catcolor" data-k="${c.k}" aria-pressed="${pick===c.k}">${c.n}</button>`).join("")}</div><label for="catName">Name</label><input type="text" id="catName" maxlength="20" placeholder="Luna" value="${E(nm)}"><div class="btns"><button class="btn small" data-act="adopt">${S.cat?"Save":"Adopt"}</button>${S.cat?`<button class="btn ghost small" data-act="catcancel">Cancel</button>`:""}</div></section>`}
+ const a=catAct(),g=giftToday(),cr=crystalFor(byId("m"+(hsh("gem"+dkey())%22))),found=Object.keys(S.treas||{}).length;
+ return `<section class="panel catcard"><button class="catwrap" data-act="pet" aria-label="Pet ${E(S.cat.name)}">${catSvg(S.cat.color,{act:a.k,gear:catGear(),gem:cr.color})}</button><div class="catside"><div class="catname">${E(S.cat.name)}</div><div class="mute" style="font-size:13px;margin-bottom:6px">${E(S.cat.name)} ${a.t}.</div><div class="bubble" id="catbub" aria-live="polite">${E(catSay(r))}</div><div class="mute" style="font-size:13px;margin-top:8px"><i>Cat wisdom:</i> <span id="catwis">${E(pk(WISDOM,"wis",1))}</span> <button class="lnk" data-act="another">Another thought</button></div><div class="btns" style="margin:10px 0 0">${g.taken?`<button class="btn ghost small" data-act="box">Treasure box, ${found} of ${TREAS.length}</button>`:`<button class="btn small" data-act="gift">${E(S.cat.name)} brought you something</button>`}</div><div class="mute" style="font-size:12px;margin-top:6px"><span id="petc">${S.pets||0}</span> pets, ${catLevel()}. <button class="lnk" data-act="catedit">Change look</button> <button class="lnk" data-act="wardrobe">Wardrobe</button> <button class="lnk" data-act="gofish">Fishing</button></div></div></section>`}
+function viewToday(){
+ const k=dkey(),r=S.readings.find(x=>x.id==="d-"+k),m=moon();
+ let h=`<header class="hd"><div><p class="eyebrow">${E(fmtDate(new Date()))}</p><h1>${greet()}${S.name?", "+E(S.name):""}</h1></div><div class="moon">${moonSvg(m)}<span>${m.name}</span></div></header>`;
+ h+=dueHtml()+nudge();
+ if(!S.name)h+=`<div class="panel"><label for="nameIn" style="margin-top:0">What should I call you?</label><div style="display:flex;gap:8px"><input type="text" id="nameIn" maxlength="30" autocomplete="given-name" placeholder="Your name"><button class="btn small" data-act="name">Save</button></div></div>`;
+ if(!r)h+=catHtml(r);
+ if(!r){h+=`<div class="hero">${flip(DECK[0],false,false,'data-act="pull"')}</div><p class="tap">Tap the card to pull today's card</p>`}
+ else{const c=byId(r.cards[0].id),rev=r.cards[0].rev,cr=crystalFor(c),own=S.crystals[cr.key]&&S.crystals[cr.key].status==="own";
+  h+=`<div class="hero">${flip(c,rev,!justPulled,'id="dailyCard"')}</div>
+  <section class="meaning panel"><div class="o">${rev?"Reversed":"Upright"}</div><h3>${E(c.name)}</h3><p style="margin:6px 0 0">${E(cap(say(c,rev)))}.</p>
+  <div class="pair">${gem(cr.color)}<p><b>${E(cr.name)}</b> for today, ${E(cr.tag)}.${own?" You have this one.":""}</p></div></section>
+  ${catHtml(r)}${lbHtml(r)}<label for="dailyNote">Your thoughts on today's card</label><textarea id="dailyNote" placeholder="What does it mean for you today?">${E(r.note||"")}</textarea>`;
+  const n=streak();if(n>1)h+=`<span class="streak">${n} days in a row</span>`}
+ h+=weekHtml();
+ h+=`<p class="foot">Made for you by Dad. Your journal is saved on this phone, in this browser.</p>`;
+ return h}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+function viewDraw(){
+ const sp=SPREADS[D.spread];
+ let h=`<header class="hd"><div><p class="eyebrow">Ask the cards</p><h1>Draw a spread</h1></div></header><div class="chips" role="group" aria-label="Spread">`;
+ for(const k in SPREADS)h+=`<button class="chip" data-act="spread" data-k="${k}" aria-pressed="${D.spread===k}">${SPREADS[k].n}</button>`;
+ h+=`</div><div class="btns" style="margin:4px 0 0"><button class="btn ghost small" data-act="deck">Browse the deck (${Object.keys(pulledCounts()).length} of ${DECK.length} pulled)</button></div><label for="q">Your question (optional)</label><input type="text" id="q" maxlength="140" placeholder="What do I need to know about..." value="${E(D.q)}">
+ <div class="btns"><button class="btn" data-act="draw">${D.cards?"Shuffle again":"Shuffle and draw"}</button></div>`;
+ if(D.cards){h+=`<div class="slots n${D.cards.length}" style="grid-template-columns:repeat(${D.cards.length},1fr)">`;
+  D.cards.forEach((x,i)=>{const c=byId(x.id);h+=`<div class="slot">${E(sp.pos[i])}${flip(c,x.rev,x.on,'data-act="flipcard" data-i="'+i+'"')}</div>`});
+  h+=`</div><div id="readout"></div><label for="dnote">Notes</label><textarea id="dnote" placeholder="What stands out? How does it fit your question?">${E(D.note)}</textarea><label style="margin-top:14px">Remind me to look back at this</label><div class="chips" role="group" aria-label="Look back">${[[0,"No thanks"],[1,"Tomorrow"],[7,"In a week"],[30,"In a month"]].map(o=>`<button class="chip" data-act="chk" data-k="${o[0]}" aria-pressed="${(D.chk===undefined?7:D.chk)===o[0]}">${o[1]}</button>`).join("")}</div><div class="btns"><button class="btn" data-act="saveread">Save to journal</button></div>`}
+ else h+=`<p class="tap">Think of your question, then shuffle.</p>`;
+ return h}
+function readout(){const sp=SPREADS[D.spread];const box=$("#readout");if(!box||!D.cards)return;
+ box.innerHTML=D.cards.map((x,i)=>{if(!x.on)return"";const c=byId(x.id);return `<div class="panel meaning" style="margin:10px 0"><div class="o">${E(sp.pos[i])}, ${x.rev?"reversed":"upright"}</div><h3 style="font-size:22px">${E(c.name)}</h3><p style="margin:4px 0 0">${E(cap(say(c,x.rev)))}.</p></div>`}).join("")+catRead()}
+
+function catRead(){if(!S.cat||!D.cards||!D.cards.every(x=>x.on))return"";const n=D.cards.length,maj=D.cards.filter(x=>byId(x.id).kind==="major").length,rv=D.cards.filter(x=>x.rev).length;
+ let s;if(D.spread==="yn")s=rv?"Leaning no, or at least not yet.":"Leaning yes.";
+ else if(maj>=2)s="Lots of major cards. This is a big-picture reading.";else if(maj===1)s="One major card in here. Start with that one.";else if(rv>=2)s="A few came up upside down. Slow down and look inward.";else s="All small, steady cards. A quiet, practical reading.";
+ return `<div class="bubble" style="margin:10px 0"><b style="color:var(--gold);font-weight:500">${E(S.cat.name)} says:</b> ${E(s)}</div>`}
+const MJ=[["A traveler steps off a cliff edge with a small bag and a dog, trusting the road.","Try the new thing. Perfect is not required."],["Everything needed is on the table: cup, sword, wand and coin. The Magician just has to use them.","Pick one skill you have and use it today."],["She sits between two pillars with a scroll, guarding what is not said out loud.","Get quiet. Your first feeling is probably right."],["A queen in a garden of wheat, surrounded by things she nurtured.","Make something, or take care of someone, including you."],["A king on a stone throne who built rules so things can grow safely.","Set one clear boundary or routine."],["A teacher passing down traditions to two students.","Ask someone you trust, or learn from what already works."],["Two figures under an angel. It is about a choice made with your whole heart.","Choose what matches your values, not just what is easy."],["A driver with two sphinxes pulling opposite ways, steering by will alone.","Pick a direction and commit."],["A woman gently closes a lion's mouth. Courage that is calm, not loud.","Be patient with the wild part of yourself."],["An old traveler with a lantern that lights only the next step.","Take some quiet time. You do not need the whole map."],["A great wheel turning: ups, downs, luck and cycles.","This will change. Ride it, do not fight it."],["Scales and a sword: honest weighing of what is fair.","Tell the truth, and expect fairness back."],["Someone hangs upside down, calm, seeing the world from a new angle.","Pause. Try looking at it the other way up."],["Mostly not about dying. A rider and a rising sun: an ending that makes room.","Let one finished thing be finished."],["An angel pours water between two cups, mixing slowly.","Aim for balance, not extremes."],["Two figures loosely chained. The chains are looser than they look.","Notice a habit that has hold of you. You can take it off."],["Lightning splits a tower. A shake-up that clears false foundations.","If something collapses, rebuild on truer ground."],["A woman pours water under a sky of stars after the storm.","Rest, heal, and let yourself hope."],["A moon over a path between two towers. Things are not clear in this light.","Do not decide in a fog. Wait, and trust your intuition."],["A child on a white horse under a huge sun. Simple joy.","Enjoy something plainly today."],["An angel's trumpet wakes people rising up. A calling.","Forgive yourself and answer the call."],["A dancer in a wreath, with everything complete.","Celebrate what you finished."]];
+const SUITINFO={wands:"Wands are fire. They are about energy, ideas, passion and action.",cups:"Cups are water. They are about feelings, love and friendship.",swords:"Swords are air. They are about thoughts, truth and conflict.",pentacles:"Pentacles are earth. They are about money, work, home and your body."};
+const RANKINFO=["Ace: a seed, a new beginning.","Two: a choice or a partnership.","Three: growth and first results.","Four: stability, a pause.","Five: conflict or a challenge.","Six: moving on, some relief.","Seven: testing and patience.","Eight: effort and movement.","Nine: nearly there, resilience.","Ten: completion, a full cycle.","Page: a student with a message.","Knight: action, going after it.","Queen: mastery, caring for it.","King: leadership, in charge of it."];
+let deckF="all",deckPick=false;
+function pulledCounts(){const m={};S.readings.forEach(r=>r.cards.forEach(c=>{m[c.id]=(m[c.id]||0)+1}));return m}
+function deckSheet(){const pc=pulledCounts(),got=Object.keys(pc).length;
+ const fl=[["all","All"],["major","Major"],["wands","Wands"],["cups","Cups"],["swords","Swords"],["pentacles","Pentacles"]];
+ openSheet(`<h2>The deck</h2><p class="mute" style="margin:0">${deckPick?"Tap a card to add it to your board.":"You have pulled "+got+" of "+DECK.length+" cards. Tap one to learn about it."}</p><div class="chips" role="group" aria-label="Filter">${fl.map(f=>`<button class="chip" data-act="deckf" data-k="${f[0]}" aria-pressed="${deckF===f[0]}">${f[1]}</button>`).join("")}</div><div class="grid">${DECK.filter(c=>deckF==="all"||(deckF==="major"?c.kind==="major":c.suit===deckF)).map(c=>`<button class="tile${pc[c.id]?" own":" dim"}" data-act="cardinfo" data-id="${c.id}">${pc[c.id]?`<i>${pc[c.id]}x</i>`:""}${sigil(c).replace(/#3a2a63/g,"#dcbd72")}<span>${E(c.name)}</span></button>`).join("")}</div><div class="btns"><button class="btn ghost small" data-act="close">Close</button></div>`)}
+function cardSheet(id){const c=byId(id),pc=pulledCounts()[id]||0;
+ let learn;if(c.kind==="major"){const m=MJ[c.n];learn=`<li><b>Picture</b> ${E(m[0])}</li><li><b>Try this</b> ${E(m[1])}</li>`}
+ else learn=`<li><b>Suit</b> ${E(SUITINFO[c.suit])}</li><li><b>Number</b> ${E(RANKINFO[c.n])}</li>`;
+ openSheet(`<div style="width:150px;margin:0 auto 10px">${flip(c,false,true,"")}</div><h2 style="text-align:center">${E(c.name)}</h2><ul class="facts"><li><b>Upright</b> ${E(cap(c.up))}.</li><li><b>Reversed</b> ${E(cap(c.rev))}.</li>${learn}<li><b>Pulled</b> ${pc?pc+" time"+(pc>1?"s":""):"not yet"}</li></ul><div class="btns"><button class="btn small" data-act="deck">Back to the deck</button><button class="btn ghost small" data-act="close">Close</button></div>`)}
+
+
+function viewJournal(){
+ let h=`<header class="hd"><div><p class="eyebrow">${jv==="board"?"Your goals":jv==="stats"?"Your patterns":jv==="dream"?S.dreams.length+" dream"+(S.dreams.length===1?"":"s"):S.readings.length+" reading"+(S.readings.length===1?"":"s")}</p><h1>Journal</h1></div></header>
+ ${segHtml()}${jv==="dream"?dreamForm():""}
+ ${jv==="board"?boardHtml():jv==="stats"?statsHtml():`<label for="search" style="margin-top:0">Search</label><input type="text" id="search" placeholder="A card, a question, a word from your notes" value="${E(search)}"><div id="list"></div>`}
+ <section class="panel"><h2 style="font-size:20px">Keep your journal safe</h2><p class="mute" style="margin:0 0 8px">Your journal lives only on this phone. Copy a backup and paste it somewhere safe, like Notes or a message to yourself. ${S.lastBackup?"Last backup: "+E(dshort(S.lastBackup))+".":"No backup yet."}</p><div class="btns"><button class="btn small" data-act="backup">Copy backup</button><button class="btn ghost small" data-act="restoreopen">Restore from backup</button></div><div id="bkbox"></div></section>
+ <div class="btns" style="margin-top:20px"><button class="btn ghost small" data-act="copyall">Copy my journal</button><button class="btn ghost small" data-act="norev">Reversed cards: ${S.noRev?"off":"on"}</button><button class="btn ghost small" data-act="rename">Change my name</button></div><div id="copybox"></div>`;
+ return h}
+let jv="read",DR={title:"",text:"",feel:"",card:true},dreamMsg="";
+const FEELS=["Peaceful","Happy","Weird","Confusing","Sad","Scary"];
+const DREAMCAT={Peaceful:["Soft dreams are a good sign. Keep them close.","Peaceful! I slept through all of it, naturally."],Happy:["A happy dream! Hold on to that feeling today.","Yes! Dreams like that are free vacations."],Weird:["Weird dreams are the best ones. Write down every detail.","Strange is fine. Dreams do not have to make sense."],Confusing:["Confusing dreams often get clearer after you sleep on them.","Do not force the meaning. It might show up later."],Sad:["Sad dreams can leave a heavy morning. Be gentle with yourself today.","I am here if you want to pet something soft."],Scary:["Scary dreams are just your brain sorting things out. You are safe. I am on watch.","If it had a monster, I would have scared it off. Probably."]};
+function segHtml(){return `<div class="chips" role="group" aria-label="Journal section">${[["read","Readings"],["dream","Dreams"],["board","Board"],["stats","Stats"]].map(o=>`<button class="chip" data-act="jv" data-k="${o[0]}" aria-pressed="${jv===o[0]}">${o[1]}</button>`).join("")}</div>`}
+function dreamForm(){return `<section class="panel"><h2 style="font-size:20px">Log a dream</h2>${dreamMsg?`<div class="bubble" style="margin:8px 0">${E(dreamMsg)}</div>`:""}<label for="dtitle" style="margin-top:6px">Title</label><input type="text" id="dtitle" maxlength="60" placeholder="The house with no floor" value="${E(DR.title)}"><label for="dtext">What happened?</label><textarea id="dtext" placeholder="Write what you remember, even small pieces">${E(DR.text)}</textarea><label>How did it feel?</label><div class="chips" role="group" aria-label="Feeling">${FEELS.map(f=>`<button class="chip" data-act="dfeel" data-k="${f}" aria-pressed="${DR.feel===f}">${f}</button>`).join("")}</div><div class="chips"><button class="chip" data-act="dcard" aria-pressed="${DR.card}">Draw a card for this dream</button></div><div class="btns"><button class="btn" data-act="savedream">Save dream</button></div></section>`}
+function dreamList(box){const q=search.trim().toLowerCase();
+ const all=S.dreams.slice().sort((a,b)=>b.ts-a.ts),rows=all.filter(x=>!q||((x.title||"")+" "+(x.text||"")+" "+(x.feel||"")).toLowerCase().includes(q));
+ let ins="";
+ if(all.length>=3){const fc={},pc={};all.forEach(x=>{if(x.feel)fc[x.feel]=(fc[x.feel]||0)+1;pc[x.phase]=(pc[x.phase]||0)+1});
+  const top=o=>Object.keys(o).sort((a,b)=>o[b]-o[a])[0];const tf=top(fc),tp=top(pc);
+  ins=`<section class="panel"><h2 style="font-size:20px">Your dream patterns</h2><p style="margin:0">${tf?"Most common feeling: <b style=\"color:var(--gold);font-weight:500\">"+E(tf)+"</b>. ":""}Most dreams logged around the <b style="color:var(--gold);font-weight:500">${E(PHASES[tp].n.toLowerCase())}</b>.</p></section>`}
+ box.innerHTML=ins+(rows.length?rows.map(x=>{const c=x.card?byId(x.card.id):null;return `<article class="entry"><div class="eh"><span>${E(new Date(x.ts).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}))}</span><span class="tag">${E(PHASES[x.phase|0].n)}</span></div><div class="q">${E(x.title||"Untitled dream")}</div><div class="cards">${x.feel?`<span class="cc"><b>Felt</b> ${E(x.feel)}</span>`:""}${c?`<span class="cc"><b>Card</b> ${E(c.name)}${x.card.rev?" (rev.)":""}</span>`:""}</div>${x.text?`<p style="margin:6px 0 0;white-space:pre-wrap">${E(x.text)}</p>`:""}${c?`<p class="mute" style="font-size:14px;margin:6px 0 0">${E(cap(say(c,x.card.rev)))}.</p>`:""}<div class="row"><span></span><button class="btn ghost small" data-act="deldream" data-id="${E(x.id)}">Delete</button></div></article>`}).join(""):`<p class="mute">${S.dreams.length?"Nothing matches that.":"No dreams yet. Write one down when you wake up, even a small piece."}</p>`)}
+const WKD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function mondayOf(d){d=new Date(d);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function wkKey(d){return "w-"+dkey(mondayOf(d||new Date()))}
+function wkDays(){const m=mondayOf(new Date());return WKD.map((n,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);return{n,k:dkey(d)}})}
+function wkPrompt(name){const i=(new Date().getDay()+6)%7;return["Start the week. What does "+name+" ask of you?","Notice one moment today that fits "+name+".","Midweek check. Is "+name+" showing up how you expected?","Do one small thing in the spirit of "+name+".","What has "+name+" taught you so far this week?","Rest and let it sink in. Any surprises?","Look back. How did "+name+" show up this week? Write a note."][i]}
+function weekHtml(){
+ const r=S.readings.find(x=>x.id===wkKey()),m=mondayOf(new Date());
+ const prev=new Date(m);prev.setDate(m.getDate()-7);const pr=S.readings.find(x=>x.id===wkKey(prev));
+ const last=pr?`<p class="mute" style="margin:10px 0 0;font-size:13px">Last week's card: ${E(byId(pr.cards[0].id).name)}${pr.cards[0].rev?" (reversed)":""}.</p>`:"";
+ if(!r)return `<section class="panel"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)">Card of the week, week of ${E(dshort(m.getTime()))}</div><h2 style="margin-top:4px;font-size:22px">A card to carry</h2><p style="margin:0 0 10px">Pull one card and keep it in mind all week. Each day has a small question, and you can tick off the days you notice it.</p><button class="btn small" data-act="weekpull">Pull this week's card</button>${last}</section>`;
+ const c=byId(r.cards[0].id),rev=r.cards[0].rev,days=r.days||[],td=dkey();
+ return `<section class="panel"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)">Card of the week, week of ${E(dshort(m.getTime()))}</div><div style="display:flex;gap:14px;align-items:flex-start;margin-top:8px"><div style="width:100px;flex:none">${flip(c,rev,true,"")}</div><div style="flex:1;min-width:0"><h2 style="font-size:22px;color:var(--gold)">${E(c.name)}</h2><div class="mute" style="font-size:13px">${rev?"Reversed":"Upright"}</div><p style="margin:6px 0 0">${E(cap(say(c,rev)))}.</p></div></div><p style="margin:12px 0 6px"><b style="color:var(--gold);font-weight:500">Today:</b> ${E(wkPrompt(c.name))}</p><div class="chips" role="group" aria-label="Days you noticed it">${wkDays().map(d=>`<button class="chip" data-act="weekday" data-d="${d.k}" aria-pressed="${days.includes(d.k)}" ${d.k>td?"disabled":""} style="${d.k===td?"border-color:var(--gold)":""}${d.k>td?";opacity:.45":""}">${d.n}</button>`).join("")}</div><p class="mute" style="margin:0 0 6px;font-size:13px">${days.length} of 7 days noticed. Tap a day when you saw this card show up.</p><textarea id="weekNote" placeholder="How is this card showing up?">${E(r.note||"")}</textarea>${last}</section>`}
+const BGS={night:["Night","linear-gradient(160deg,#2c2160,#130f2a)"],dawn:["Dawn","linear-gradient(160deg,#7a4a8a,#d98aa8)"],forest:["Forest","linear-gradient(160deg,#1f4a3d,#0f2a24)"],ocean:["Ocean","linear-gradient(160deg,#1e3f6e,#0f1f3c)"]};
+const SWATCH=["#e89ab6","#9b6bd1","#dcbd72","#5fc1b3","#4a78c0","#e08a3c","#f4f1fa","#2b2550"];
+function bItemHtml(x,i){
+ if(x.kind==="card"){const c=byId(x.ref);if(!c)return"";return `<button class="bt cardt r2" data-act="bitem" data-i="${i}" aria-label="${E(c.name)}">${flip(c,!!x.rev,true,"")}</button>`}
+ if(x.kind==="crystal"){const c=crystalBy(x.ref);if(!c)return"";return `<button class="bt" data-act="bitem" data-i="${i}">${gem(c.color)}<span>${E(c.name)}</span></button>`}
+ if(x.kind==="word")return `<button class="bt word c2" data-act="bitem" data-i="${i}" style="color:${i%2?"var(--rose)":"var(--gold)"}">${E(x.ref)}</button>`;
+ if(x.kind==="color")return `<button class="bt" data-act="bitem" data-i="${i}" aria-label="Color" style="background:${E(x.ref)};border-color:rgba(255,255,255,.3)"></button>`;
+ if(x.kind==="cat")return `<button class="bt" data-act="bitem" data-i="${i}" aria-label="Cat sticker">${catSvg(S.cat?S.cat.color:"night",{gear:catGear()})}</button>`;
+ if(x.kind==="sticker")return `<button class="bt" data-act="bitem" data-i="${i}" aria-label="${E((STK.find(s=>s.k===x.ref)||{}).n||"Sticker")}"><div style="width:56px">${stkSvg(x.ref)}</div></button>`;
+ return ""}
+function boardHtml(){const B=S.board;
+ return `<section class="panel"><label for="btitle" style="margin-top:0">Board name</label><input type="text" id="btitle" maxlength="50" value="${E(B.title)}"><p class="mute" style="margin:8px 0 0;font-size:13px">Collect the cards, crystals, colors and words that go with something you want. Tap anything on the board to move or remove it.</p></section>
+ <div class="chips" role="group" aria-label="Background">${Object.keys(BGS).map(k=>`<button class="chip" data-act="bbg" data-k="${k}" aria-pressed="${B.bg===k}">${BGS[k][0]}</button>`).join("")}</div>
+ <h2 style="font-size:22px;margin:10px 0 8px">${E(B.title)}</h2>
+ <div class="board" style="background:${BGS[B.bg]?BGS[B.bg][1]:BGS.night[1]}">${B.items.length?B.items.map(bItemHtml).join(""):`<p class="mute" style="grid-column:1/-1;align-self:center;text-align:center">Nothing here yet. Add something below.</p>`}</div>
+ <div class="btns"><button class="btn small" data-act="bcrystalmenu">Add a crystal</button><button class="btn small" data-act="bcardmenu">Add a card</button><button class="btn small" data-act="bwordmenu">Add words</button><button class="btn small" data-act="bcolormenu">Add a color</button><button class="btn small" data-act="bstickmenu">Add a sticker</button>${S.cat?`<button class="btn small" data-act="bcat">Add ${E(S.cat.name)}</button>`:""}</div>
+ <div class="btns"><button class="btn ghost small" data-act="bcopy">Copy as text</button></div><div id="bbox"></div>`}
+function addB(it){if(S.board.items.length>=24){toast("The board is full");return}S.board.items.push(it);save();closeSheet();render()}
+function bDesc(x){return x.kind==="card"?(byId(x.ref)?byId(x.ref).name+(x.rev?" (reversed)":""):"Card"):x.kind==="crystal"?(crystalBy(x.ref)?crystalBy(x.ref).name:"Crystal"):x.kind==="word"?"\u201c"+x.ref+"\u201d":x.kind==="color"?"A color":x.kind==="sticker"?((STK.find(s=>s.k===x.ref)||{}).n||"Sticker"):"Cat sticker"}
+function statsHtml(){return recapHtml()+statsBody()}
+function statsBody(){
+ const cards=[];S.readings.forEach(r=>r.cards.forEach(c=>cards.push(c)));
+ if(cards.length<3)return `<section class="panel"><p style="margin:0">Pull a few more cards and your patterns show up here.</p></section>`;
+ const cnt={},suit={major:0,wands:0,cups:0,swords:0,pentacles:0};let rv=0;
+ cards.forEach(c=>{const d=byId(c.id);if(!d)return;cnt[c.id]=(cnt[c.id]||0)+1;suit[d.kind==="major"?"major":d.suit]++;if(c.rev)rv++});
+ const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,5),tot=cards.length;
+ const bars=(rows,max)=>rows.map(r=>`<div style="margin:8px 0"><div class="eh"><span>${E(r[0])}</span><span>${r[1]}</span></div><div class="bar"><i style="width:${max?Math.round(r[1]/max*100):0}%"></i></div></div>`).join("");
+ const sn={major:"Major cards",wands:"Wands (fire)",cups:"Cups (water)",swords:"Swords (air)",pentacles:"Pentacles (earth)"};
+ const sk=Object.keys(suit).sort((a,b)=>suit[b]-suit[a]),smax=suit[sk[0]];
+ const wd=[0,0,0,0,0,0,0];S.readings.forEach(r=>{wd[(new Date(r.ts).getDay()+6)%7]++});const wm=Math.max.apply(null,wd);
+ const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push({k:d.getFullYear()+"-"+d.getMonth(),n:d.toLocaleDateString(undefined,{month:"short"}),c:0})}
+ S.readings.forEach(r=>{const d=new Date(r.ts),k=d.getFullYear()+"-"+d.getMonth(),m=months.find(x=>x.k===k);if(m)m.c++});const mm=Math.max.apply(null,months.map(x=>x.c));
+ const SL={major:"Lots of big, major cards lately. Big-picture time.",wands:"Lots of Wands. Plenty of energy and ideas.",cups:"Lots of Cups. Lots of feelings lately?",swords:"Lots of Swords. Busy brain lately.",pentacles:"Lots of Pentacles. Practical, real-world stuff."};
+ const tc=byId(top[0]);
+ return `<section class="panel"><h2 style="font-size:20px">Cards you pull most</h2>${bars(top.map(id=>[byId(id).name,cnt[id]]),cnt[top[0]])}<p class="mute" style="margin:6px 0 0;font-size:13px">${tot} cards pulled so far. Reversed: ${Math.round(rv/tot*100)}%.</p></section>
+ <section class="panel"><h2 style="font-size:20px">Which kinds of cards</h2>${bars(sk.map(k=>[sn[k],suit[k]]),smax)}${S.cat?`<div class="bubble" style="margin-top:10px"><b style="color:var(--gold);font-weight:500">${E(S.cat.name)} says:</b> ${E(SL[sk[0]])}</div>`:""}</section>
+ <section class="panel"><h2 style="font-size:20px">When you read</h2>${bars(WKD.map((n,i)=>[n,wd[i]]),wm)}</section>
+ <section class="panel"><h2 style="font-size:20px">Readings by month</h2>${bars(months.map(m=>[m.n,m.c]),mm)}</section>
+ <section class="panel"><h2 style="font-size:20px">Your journey</h2><ul class="facts"><li><b>Cards seen</b> ${Object.keys(cnt).length} of ${DECK.length}</li><li><b>Days in a row</b> ${streak()}</li><li><b>Dreams</b> ${S.dreams.length}</li><li><b>Treasures</b> ${treasFound()} of ${TREAS.length}</li><li><b>Crystals</b> ${Object.values(S.crystals).filter(c=>c.status==="own").length} in your collection</li></ul></section>`}
+/* ---------- cozy corner: fishing, stickers, sounds, recap ---------- */
+const FORTUNES=["Something small and good is coming your way before the weekend.","You already know the answer. You are just waiting for permission.","A kind message is on its way to you.","Today is a good day to start the thing you keep putting off.","Someone is thinking about you right now.","Be patient. The pond looks still, but there is a lot going on underneath.","You are braver than you feel.","A little rest will fix more than you think.","Say yes to the next small adventure.","Your next idea is closer than it seems. Keep fishing.","The thing you are worried about will be smaller than you expect.","Wear the thing that makes you feel like yourself.","A friend needs your laugh. Send them something silly.","Not everything has to be figured out tonight.","You are allowed to change your mind.","Good luck arrives quietly. Notice it.","Make something just because you want to.","Something you lost will turn up.","A hard thing is almost behind you.","Spend a little time with someone who makes you feel easy.","Look up at the sky tonight. It is showing off.","You will smile at something unexpected today.","Take the long way. You will see something good.","The next page of your story is a nice one.","You have more luck than you give yourself credit for.","Listen to the song you have been avoiding. It is fine now.","Drink water, then be amazing.","Someone out there is a big fan of you.","Trust the tiny voice that says go.","Today you get to be the main character."];
+const GOLDF=["A golden fish! Wish for one thing tonight, and keep it a secret until it happens.","A golden fish, very rare. It says the next three weeks are going to be kinder than the last three.","Golden fish! It whispered: you are exactly on time.","A golden fish. Whatever you were about to do, do it. Luck is with you today."];
+const JUNK=["an old boot. Classic.","a soggy sock. Where is the other one?","a rubber duck. It stares at you.","a tangled bit of seaweed with a wish stuck in it. Wish later.","a very small shopping cart. Do not ask.","a tin can with a note that says hi."];
+const STK=[{k:"moon",n:"Crescent moon"},{k:"star",n:"Gold star"},{k:"nap",n:"Sleepy cat"},{k:"crown",n:"Crown cat"},{k:"wiz",n:"Wizard cat"},{k:"spec",n:"Cat with glasses"},{k:"fish",n:"Blue fish"},{k:"heart",n:"Heart"},{k:"paw",n:"Paw print"},{k:"tea",n:"Teacup"},{k:"spark",n:"Sparkles"},{k:"yarn",n:"Yarn ball"},{k:"full",n:"Full moon"},{k:"cloud",n:"Cloud"},{k:"gem",n:"Crystal"},{k:"snow",n:"Flower cat"}];
+function stkSvg(k){const s='viewBox="0 0 80 80" aria-hidden="true"';
+ const m={moon:`<svg ${s}><path d="M52 12A30 30 0 1 0 68 54A24 24 0 0 1 52 12z" fill="#f3e6c4"/></svg>`,
+ star:`<svg ${s}><path d="M40 8l9 21 23 2-17 15 5 22-20-12-20 12 5-22L8 31l23-2z" fill="#dcbd72"/></svg>`,
+ fish:`<svg ${s}><ellipse cx="38" cy="40" rx="24" ry="14" fill="#7fb8d6"/><path d="M58 40l16-12v24z" fill="#7fb8d6"/><circle cx="26" cy="36" r="3" fill="#1a1340"/><path d="M36 30q6 10 0 20" stroke="#fff" stroke-opacity=".6" fill="none"/></svg>`,
+ heart:`<svg ${s}><path d="M40 68C10 46 14 18 32 18q8 0 8 10q0-10 8-10c18 0 22 28-8 50z" fill="#e89ab6"/></svg>`,
+ paw:`<svg ${s}><ellipse cx="40" cy="50" rx="15" ry="13" fill="#b9a6e8"/><circle cx="22" cy="34" r="7" fill="#b9a6e8"/><circle cx="35" cy="24" r="7" fill="#b9a6e8"/><circle cx="48" cy="24" r="7" fill="#b9a6e8"/><circle cx="60" cy="34" r="7" fill="#b9a6e8"/></svg>`,
+ tea:`<svg ${s}><path d="M16 30h40v14q0 16-20 16t-20-16z" fill="#f4f1fa"/><path d="M56 34q14 0 12 10t-14 8" stroke="#f4f1fa" stroke-width="4" fill="none"/><path d="M28 20q-4-6 0-10M40 20q-4-6 0-10" stroke="#dcbd72" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="32" rx="18" ry="3" fill="#c9824b"/></svg>`,
+ spark:`<svg ${s}><path d="M30 10l5 16 16 5-16 5-5 16-5-16-16-5 16-5z" fill="#dcbd72"/><path d="M58 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#e89ab6"/></svg>`,
+ yarn:`<svg ${s}><circle cx="40" cy="40" r="26" fill="#e89ab6"/><path d="M18 36q22 14 44-4M20 50q22 10 40-8M30 18q10 24 28 38" stroke="#fff" stroke-opacity=".6" fill="none" stroke-width="2"/></svg>`,
+ full:`<svg ${s}><circle cx="40" cy="40" r="28" fill="#f3e6c4"/><circle cx="30" cy="32" r="5" fill="#dcc99c"/><circle cx="50" cy="46" r="7" fill="#dcc99c"/><circle cx="36" cy="54" r="3.5" fill="#dcc99c"/></svg>`,
+ cloud:`<svg ${s}><path d="M22 56a14 14 0 0 1 2-28a18 18 0 0 1 34 4a12 12 0 0 1 0 24z" fill="#cfd8ec"/></svg>`,
+ gem:`<svg ${s}><polygon points="40,6 68,28 58,70 22,70 12,28" fill="#9b6bd1"/><polygon points="40,6 68,28 40,38 12,28" fill="#fff" opacity=".38"/></svg>`};
+ if(m[k])return m[k];
+ const c={nap:["grey",{act:"nap"}],crown:["cream",{gear:"crown"}],wiz:["night",{gear:"wizard"}],spec:["ginger",{gear:"glasses"}],snow:["snow",{gear:"flowers"}]}[k];
+ return c?catSvg(c[0],c[1]):""}
+function stickerSheet(pick){const own=S.stickers||{};
+ openSheet(`<h2>Sticker book</h2><p class="mute" style="margin:0">${Object.keys(own).length} of ${STK.length} found. Catch more while fishing in the cozy corner.</p><div class="grid">${STK.map(s=>own[s.k]?`<button class="tile own" data-act="${pick?"bsticker":"stkinfo"}" data-k="${s.k}"><div style="width:56px;margin:0 auto">${stkSvg(s.k)}</div><span>${E(s.n)}</span></button>`:`<div class="tile dim"><span style="margin-top:22px">?</span><span class="mute" style="font-size:11px">Not found yet</span></div>`).join("")}</div><div class="btns"><button class="btn ghost small" data-act="close">Close</button></div>`)}
+let fishRes=null,fishBusy=false,AC=null,master=null,snd={},sndT=null;
+function fishLeft(){const f=S.fish;return f.day!==dkey()?3:Math.max(0,3-f.casts)}
+function fishSvg(c){return `<svg viewBox="0 0 80 50" width="64" aria-hidden="true"><ellipse cx="34" cy="25" rx="22" ry="13" fill="${c}"/><path d="M54 25l16-12v24z" fill="${c}"/><circle cx="22" cy="22" r="2.6" fill="#1a1340"/><path d="M32 15q6 10 0 20" stroke="#fff" stroke-opacity=".5" fill="none"/></svg>`}
+function rollFish(){const f=S.fish;if(f.day!==dkey()){f.day=dkey();f.casts=0}f.casts++;f.total++;const r=Math.random();let res;
+ const rnd=a=>a[Math.floor(Math.random()*a.length)];
+ const fort=()=>({c:"#7fb8d6",t:"A little fish with a message: "+rnd(FORTUNES),k:"fortune"});
+ if(r<.08){f.golden++;res={c:"#e8b230",t:rnd(GOLDF),k:"golden"}}
+ else if(r<.23){const lock=STK.filter(s=>!S.stickers[s.k]);if(lock.length){const s=rnd(lock);S.stickers[s.k]=1;res={c:"#b9a6e8",t:"A sticker floated up: "+s.n+"! It is in your sticker book now.",k:"sticker",st:s.k}}else res=fort()}
+ else if(r<.35){const miss=TREAS.map((x,i)=>i).filter(i=>!(S.treas||{})[i]);if(miss.length){const i=rnd(miss);S.treas=S.treas||{};const f0=Object.keys(S.treas).length;S.treas[i]=1;const nf=Object.keys(S.treas).length,nu=OUTFITS.find(o=>o.need===nf);res={c:"#9ec7d9",t:"Treasure! It is "+TREAS[i][0]+". "+TREAS[i][1]+(nu?" New outfit unlocked: "+nu.n+"!":""),k:"treasure"}}else res=fort()}
+ else if(r<.43)res={c:"#8a8a99",t:"Hmm, that is not a fish. It is "+rnd(JUNK),k:"junk"};
+ else res=fort();
+ S.catches=S.catches||[];S.catches.unshift({ts:Date.now(),k:res.k});if(S.catches.length>60)S.catches.length=60;save();return res}
+function cozyHtml(){const left=fishLeft(),nm=S.cat?S.cat.name:"Your cat";
+ const sn=[["rain","Rain"],["purr","Purring"],["pad","Moon music"]];
+ return `<section class="panel" id="cozy"><h2 style="font-size:22px">Cozy corner</h2><p class="mute" style="margin:0 0 6px">${E(nm)} is fishing in the moon pond. Cast a line for a fortune, a sticker or a treasure.</p>
+ <div id="pond" class="pond"><svg viewBox="0 0 300 110" aria-hidden="true"><defs><linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4f9a"/><stop offset="1" stop-color="#1a1f55"/></linearGradient></defs><rect x="0" y="30" width="300" height="80" rx="18" fill="url(#pw)"/><circle cx="250" cy="52" r="10" fill="#f3e6c4" opacity=".75"/><g class="rip" fill="none" stroke="#fff" stroke-opacity=".35"><ellipse cx="150" cy="70" rx="16" ry="4"/><ellipse cx="150" cy="70" rx="30" ry="7"/></g><g class="bob"><path d="M150 40v26" stroke="#dcbd72" stroke-width="1.5"/><circle cx="150" cy="68" r="6" fill="#e8737f"/><path d="M144 68a6 6 0 0 1 12 0z" fill="#f4f1fa"/></g></svg></div>
+ ${fishRes?`<div class="bubble" style="display:flex;gap:10px;align-items:center;margin:10px 0">${fishSvg(fishRes.c)}<div>${E(fishRes.t)}</div></div>`:""}
+ <div class="btns"><button class="btn small" data-act="cast" ${left?"":"disabled"}>${left?"Cast the line ("+left+" left today)":"No casts left today"}</button><button class="btn ghost small" data-act="stkbook">Sticker book (${Object.keys(S.stickers||{}).length} of ${STK.length})</button></div>
+ <h3 style="font-size:18px;margin:16px 0 6px">Sounds for journaling</h3><div class="chips" role="group" aria-label="Sounds">${sn.map(o=>`<button class="chip" data-act="snd" data-k="${o[0]}" aria-pressed="${!!snd[o[0]]}">${o[1]}</button>`).join("")}<button class="chip" data-act="sndoff">Stop all</button></div>
+ <label for="vol">Volume</label><input type="range" id="vol" min="5" max="100" value="${master?Math.round(master.gain.value*100):50}" style="width:100%"><p class="mute" style="font-size:12px;margin:6px 0 0">Sounds stop by themselves after 30 minutes.</p></section>`}
+function audio(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination)}if(AC.state==="suspended")AC.resume();return AC}
+function noiseSrc(){const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;s.loop=true;return s}
+function startSnd(k){const nodes=[],out=AC.createGain();out.gain.value=0;out.connect(master);nodes.push(out);
+ if(k==="rain"){const n=noiseSrc(),bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1400;bp.Q.value=.4;const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=7000;n.connect(bp);bp.connect(lp);lp.connect(out);n.start();nodes.push(n);out.gain.linearRampToValueAtTime(.5,AC.currentTime+1.5)}
+ else if(k==="purr"){const n=noiseSrc(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=170;const g=AC.createGain();g.gain.value=.55;const lfo=AC.createOscillator();lfo.frequency.value=24;const lg=AC.createGain();lg.gain.value=.45;lfo.connect(lg);lg.connect(g.gain);n.connect(lp);lp.connect(g);g.connect(out);n.start();lfo.start();nodes.push(n,lfo);out.gain.linearRampToValueAtTime(1.6,AC.currentTime+1.5)}
+ else{[220,277.18,329.63,440,554.37].forEach((fr,i)=>{const o=AC.createOscillator();o.type="sine";o.frequency.value=fr;const g=AC.createGain();g.gain.value=.05;const l=AC.createOscillator();l.frequency.value=.07+i*.03;const lg=AC.createGain();lg.gain.value=.035;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(out);o.start();l.start();nodes.push(o,l)});out.gain.linearRampToValueAtTime(1,AC.currentTime+2)}
+ return()=>{try{out.gain.cancelScheduledValues(AC.currentTime);out.gain.setValueAtTime(out.gain.value,AC.currentTime);out.gain.linearRampToValueAtTime(0,AC.currentTime+.6)}catch(e){}setTimeout(()=>{nodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}})},800)}}
+function sndOff(){Object.keys(snd).forEach(k=>{try{snd[k]()}catch(e){}delete snd[k]});clearTimeout(sndT)}
+let recapOff=0;
+function recapHtml(){const st=new Date();st.setDate(1);st.setHours(0,0,0,0);st.setMonth(st.getMonth()-recapOff);const en=new Date(st);en.setMonth(en.getMonth()+1);
+ const inR=ts=>ts>=st.getTime()&&ts<en.getTime(),rd=S.readings.filter(r=>inR(r.ts)),mo=S.moonlog.filter(x=>inR(x.ts)),dr=S.dreams.filter(x=>inR(x.ts)),ct=(S.catches||[]).filter(x=>inR(x.ts));
+ const days=new Set(rd.map(r=>dkey(new Date(r.ts))).concat(mo.map(x=>x.id)).concat(dr.map(x=>dkey(new Date(x.ts))))).size;
+ const cnt={};let rv=0,n=0;rd.forEach(r=>r.cards.forEach(c=>{cnt[c.id]=(cnt[c.id]||0)+1;n++;if(c.rev)rv++}));
+ const tk=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+ const mv=mo.filter(x=>x.mood),avg=mv.length?mv.reduce((s,x)=>s+x.mood,0)/mv.length:0;
+ const fc={};dr.forEach(x=>{if(x.feel)fc[x.feel]=(fc[x.feel]||0)+1});const tf=Object.keys(fc).sort((a,b)=>fc[b]-fc[a])[0];
+ const nm=S.cat?S.cat.name:"your cat",label=st.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ const rows=[["Days you checked in",days],["Readings",rd.length],["Top card",tk?byId(tk).name+" ("+cnt[tk]+")":"none yet"],["Cards reversed",n?Math.round(rv/n*100)+"%":"none yet"],["Average mood",mv.length?MOODS[Math.min(4,Math.max(0,Math.round(avg)-1))]+" ("+avg.toFixed(1)+" of 5)":"no moods yet"],["Dreams",dr.length+(tf?", mostly "+tf.toLowerCase():"")],["Fishing casts",ct.length]];
+ const line=days>=15?"We hung out almost every day. I am so happy.":days>=7?"A good month. I liked every visit.":days>=1?"Quiet month, but I was here the whole time.":"Nothing logged yet. I will wait by the pond.";
+ return `<section class="panel"><h2 style="font-size:20px">Your month with ${E(nm)}</h2><div class="chips" role="group" aria-label="Month">${[[0,"This month"],[1,"Last month"]].map(o=>`<button class="chip" data-act="recap" data-k="${o[0]}" aria-pressed="${recapOff===o[0]}">${o[1]}</button>`).join("")}</div><p class="mute" style="margin:0 0 6px">${E(label)}</p><ul class="facts">${rows.map(r=>`<li><b>${E(r[0])}</b> ${E(String(r[1]))}</li>`).join("")}</ul>${S.cat?`<div class="bubble" style="margin-top:10px"><b style="color:var(--gold);font-weight:500">${E(nm)} says:</b> ${E(line)}</div>`:""}</section>`}
+function entryText(r){return r.cards.map(x=>(x.pos?x.pos+": ":"")+byId(x.id).name+(x.rev?" (reversed)":"")).join(", ")}
+function list(){const box=$("#list");if(!box)return;if(jv==="dream")return dreamList(box);const q=search.trim().toLowerCase();
+ const rows=S.readings.slice().sort((a,b)=>b.ts-a.ts).filter(r=>!q||(entryText(r)+" "+(r.q||"")+" "+(r.note||"")).toLowerCase().includes(q));
+ box.innerHTML=rows.length?rows.map(r=>`<article class="entry"><div class="eh"><span>${E(new Date(r.ts).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}))}</span><span class="tag">${E(r.spread==="daily"?"Daily card":r.spread==="weekly"?"Card of the week":SPREADS[r.spread]?SPREADS[r.spread].n:"Reading")}</span></div>
+  ${r.q?`<div class="q">${E(r.q)}</div>`:""}<div class="cards">${r.cards.map(x=>{const c=byId(x.id);return `<span class="cc">${x.pos?`<b>${E(x.pos)}</b> `:""}${E(c.name)}${x.rev?" (rev.)":""}</span>`}).join("")}</div>
+  ${r.outcome?`<div class="mute" style="font-size:14px">Looking back: <b style="color:var(--gold);font-weight:500">${E(OUT[r.outcome.r]||"")}</b></div>`:r.due?`<div class="mute" style="font-size:14px">Look back ${r.due<=Date.now()?"now":"on "+E(dshort(r.due))}</div>`:""}<textarea data-note="${E(r.id)}" aria-label="Notes" placeholder="Add a note">${E(r.note||"")}</textarea><div class="row"><span></span><button class="btn ghost small" data-act="del" data-id="${E(r.id)}">Delete</button></div></article>`).join(""):`<p class="mute">${S.readings.length?"Nothing matches that.":"No readings yet. Pull a card on the Today tab or draw a spread."}</p>`}
+
+function viewCrystals(){
+ const own=Object.values(S.crystals).filter(c=>c.status==="own").length;
+ let h=`<header class="hd"><div><p class="eyebrow">${own} in your collection</p><h1>Crystals</h1></div></header><div class="chips" role="group" aria-label="Filter">`;
+ [["all","All"],["own","Mine"],["wish","Wishlist"]].forEach(f=>h+=`<button class="chip" data-act="filter" data-k="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]}</button>`);
+ h+=`</div><div class="grid">`;
+ allCrystals().forEach(c=>{const st=(S.crystals[c.key]||{}).status;if(filter!=="all"&&st!==filter)return;
+  h+=`<button class="tile${st==="own"?" own":""}${st?"":" dim"}" data-act="crystal" data-k="${E(c.key)}">${st?`<i>${st==="own"?"Mine":"Wish"}</i>`:""}${gem(c.color)}<span>${E(c.name)}</span></button>`});
+ h+=`<button class="tile dim" data-act="addcrystal"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 20v40M20 40h40" stroke="#dcbd72" stroke-width="4" stroke-linecap="round"/></svg><span>Add your own</span></button></div>`;
+ if(filter!=="all"&&!Object.values(S.crystals).some(c=>c.status===filter))h+=`<p class="mute">Nothing here yet. Tap a crystal and mark it.</p>`;
+ return h}
+function openSheet(html){const b=$("#sheetbox");b.innerHTML=html;$("#sheet").hidden=false;const f=b.querySelector("button");if(f)f.focus()}
+function closeSheet(){$("#sheet").hidden=true}
+function crystalSheet(k){const c=crystalBy(k),s=S.crystals[k]||{};
+ openSheet(`<div class="big">${gem(c.color)}<div><h2>${E(c.name)}</h2><span class="mute">${E(cap(c.tag||""))}</span></div></div>
+ <ul class="facts">${c.el?`<li><b>Element</b> ${E(c.el)}</li>`:""}${c.use?`<li><b>Try this</b> ${E(c.use)}</li>`:""}</ul>
+ <div class="btns"><button class="btn small" data-act="mark" data-k="${E(k)}" data-v="own">${s.status==="own"?"In my collection":"I have this"}</button><button class="btn ghost small" data-act="mark" data-k="${E(k)}" data-v="wish">${s.status==="wish"?"On my wishlist":"Add to wishlist"}</button>${s.status?`<button class="btn ghost small" data-act="mark" data-k="${E(k)}" data-v="">Remove</button>`:""}</div>
+ <label for="cnote">My notes (where I got it, how it feels)</label><textarea id="cnote" data-ck="${E(k)}">${E(s.note||"")}</textarea>
+ <div class="btns"><button class="btn ghost small" data-act="close">Close</button>${c.custom?`<button class="btn ghost small" data-act="delcustom" data-k="${E(k)}">Delete this crystal</button>`:""}</div>`)}
+function addSheet(){openSheet(`<h2>Add your own crystal</h2><label for="cn">Name</label><input type="text" id="cn" maxlength="40" placeholder="Rainbow fluorite"><label for="cc">Color</label><input type="color" id="cc" value="#9b6bd1"><label for="cm">What it is for</label><input type="text" id="cm" maxlength="80" placeholder="Calm, focus, luck"><div class="btns"><button class="btn small" data-act="savecustom">Add it</button><button class="btn ghost small" data-act="close">Cancel</button></div>`)}
+
+/* ---------- render ---------- */
+function renderNav(){$("#nav").innerHTML=TABS.map(t=>`<button data-act="tab" data-k="${t[0]}" ${t[0]===tab?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join("")}
+function render(){
+ $("#view").innerHTML=({today:viewToday,draw:viewDraw,journal:viewJournal,crystals:viewCrystals,moon:viewMoon})[tab]();
+ renderNav();
+ if(tab==="journal")list();
+ if(tab==="draw")readout();
+ if(tab==="today"&&justPulled){const el=$("#dailyCard");if(el)setTimeout(()=>{el.classList.add("on");el.setAttribute("aria-label",byId(S.readings.find(x=>x.id==="d-"+dkey()).cards[0].id).name)},80);justPulled=false}
+}
+function go(t){tab=t;try{history.replaceState(null,"","#"+t)}catch(e){}render();window.scrollTo(0,0)}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)}
+function draw(n){const pool=DECK.slice(),out=[];for(let i=0;i<n;i++){const j=Math.floor(Math.random()*pool.length);out.push({id:pool.splice(j,1)[0].id,rev:!S.noRev&&Math.random()<.3,on:false})}return out}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-act]");if(!t){if(e.target.id==="sheet")closeSheet();return}
+ const a=t.dataset.act,k=t.dataset.k;
+ if(a==="tab")go(k);
+ else if(a==="name"){const v=$("#nameIn").value.trim();if(v){S.name=v;save();render()}}
+ else if(a==="pull"){const c=DECK[Math.floor(Math.random()*DECK.length)];S.readings.push({id:"d-"+dkey(),ts:Date.now(),spread:"daily",q:"",note:"",cards:[{id:c.id,rev:!S.noRev&&Math.random()<.3}]});save();justPulled=true;render()}
+ else if(a==="spread"){D={spread:k,cards:null,q:$("#q").value,note:""};render()}
+ else if(a==="draw"){D.q=$("#q").value;D.note="";D.cards=draw(SPREADS[D.spread].pos.length);render()}
+ else if(a==="flipcard"){const x=D.cards[+t.dataset.i];x.on=true;t.classList.add("on");t.setAttribute("aria-label",byId(x.id).name+(x.rev?", reversed":""));readout()}
+ else if(a==="saveread"){const sp=SPREADS[D.spread];S.readings.push({id:"r-"+Date.now(),ts:Date.now(),spread:D.spread,due:(D.chk===undefined?7:D.chk)?Date.now()+(D.chk===undefined?7:D.chk)*DAY:0,q:D.q.trim(),note:$("#dnote").value.trim(),cards:D.cards.map((x,i)=>({id:x.id,rev:x.rev,pos:sp.pos[i]}))});save();D={spread:D.spread,cards:null,q:"",note:""};toast("Saved to your journal");go("journal")}
+ else if(a==="del"){if(t.dataset.arm){S.readings=S.readings.filter(r=>r.id!==t.dataset.id);save();render()}else{t.dataset.arm=1;t.textContent="Tap again to delete";setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent="Delete"}},3000)}}
+ else if(a==="copyall"){const txt=S.readings.slice().sort((a,b)=>a.ts-b.ts).map(r=>new Date(r.ts).toLocaleDateString()+"\n"+entryText(r)+(r.q?"\nQuestion: "+r.q:"")+(r.note?"\nNotes: "+r.note:"")).join("\n\n")||"No readings yet.";
+  const show=()=>{$("#copybox").innerHTML=`<label for="cb">Select all and copy</label><textarea id="cb" readonly>${E(txt)}</textarea>`;const cb=$("#cb");cb.focus();cb.select()};
+  try{navigator.clipboard.writeText(txt).then(()=>toast("Copied"),show)}catch(err){show()}}
+ else if(a==="rename"){S.name="";save();go("today")}
+ else if(a==="filter"){filter=k;render()}
+ else if(a==="crystal")crystalSheet(k);
+ else if(a==="addcrystal")addSheet();
+ else if(a==="close")closeSheet();
+ else if(a==="mood"){setMoon({mood:+t.dataset.v});render()}
+ else if(a==="ritual"){const e=S.moonlog.find(x=>x.id===dkey());setMoon({done:!(e&&e.done)});render()}
+ else if(a==="chk"){D.chk=+k;render()}
+ else if(a==="lookback"){const r=S.readings.find(x=>x.id===t.dataset.id);if(r){r.due=Date.now()+7*DAY;save();toast("I will remind you in a week");render()}}
+ else if(a==="out"){const r=S.readings.find(x=>x.id===t.dataset.id);if(r){r.outcome={r:t.dataset.v,ts:Date.now()};save();render();toast("Added to your journal")}}
+ else if(a==="norev"){S.noRev=!S.noRev;save();render()}
+ else if(a==="another"){catRoll++;const rr=S.readings.find(x=>x.id==="d-"+dkey());const b=$("#catbub"),w=$("#catwis");if(b)b.textContent=catSay(rr);if(w)w.textContent=pk(WISDOM,"wis")}
+ else if(a==="deck"){deckPick=false;deckSheet()}
+ else if(a==="deckf"){deckF=k;deckSheet()}
+ else if(a==="cardinfo"){if(deckPick){deckPick=false;addB({kind:"card",ref:t.dataset.id,rev:false})}else cardSheet(t.dataset.id)}
+ else if(a==="jv"){jv=k;render()}
+ else if(a==="dfeel"){DR.feel=DR.feel===k?"":k;render()}
+ else if(a==="dcard"){DR.card=!DR.card;render()}
+ else if(a==="savedream"){if(!DR.title.trim()&&!DR.text.trim()){toast("Write a little first");return}const m=moon(),cd=DR.card?{id:DECK[Math.floor(Math.random()*DECK.length)].id,rev:!S.noRev&&Math.random()<.3}:null;S.dreams.push({id:"x-"+Date.now(),ts:Date.now(),title:DR.title.trim(),text:DR.text.trim(),feel:DR.feel,phase:m.i,card:cd});const pl=DREAMCAT[DR.feel];dreamMsg=S.cat&&pl?S.cat.name+" says: "+pl[Math.floor(Math.random()*pl.length)]:"Saved to your dream journal.";DR={title:"",text:"",feel:"",card:DR.card};save();render();toast("Dream saved")}
+ else if(a==="deldream"){if(t.dataset.arm){S.dreams=S.dreams.filter(x=>x.id!==t.dataset.id);save();render()}else{t.dataset.arm=1;t.textContent="Tap again to delete";setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent="Delete"}},3000)}}
+ else if(a==="weekpull"){if(!S.readings.some(x=>x.id===wkKey())){const c=DECK[Math.floor(Math.random()*DECK.length)];S.readings.push({id:wkKey(),ts:Date.now(),spread:"weekly",q:"",note:"",days:[],cards:[{id:c.id,rev:!S.noRev&&Math.random()<.3}]});save();render();toast("Your card for the week")}}
+ else if(a==="weekday"){const r=S.readings.find(x=>x.id===wkKey());if(r){r.days=r.days||[];const i=r.days.indexOf(t.dataset.d);if(i<0)r.days.push(t.dataset.d);else r.days.splice(i,1);save();render()}}
+ else if(a==="wardrobe")wardrobeSheet();
+ else if(a==="gofish"){go("moon");setTimeout(()=>{const el=$("#cozy");if(el)el.scrollIntoView({behavior:"smooth"})},80)}
+ else if(a==="cast"){if(fishBusy||fishLeft()<1)return;fishBusy=true;const pd=$("#pond");if(pd)pd.classList.add("cast");t.disabled=true;setTimeout(()=>{fishBusy=false;fishRes=rollFish();render();const el=$("#cozy");if(el)el.scrollIntoView({block:"center"})},1300)}
+ else if(a==="stkbook")stickerSheet(false)
+ else if(a==="stkinfo"){}
+ else if(a==="bstickmenu")stickerSheet(true)
+ else if(a==="bsticker")addB({kind:"sticker",ref:k})
+ else if(a==="recap"){recapOff=+k;render()}
+ else if(a==="snd"){if(!audio()){toast("Sound is not available here");return}if(snd[k]){snd[k]();delete snd[k]}else snd[k]=startSnd(k);clearTimeout(sndT);if(Object.keys(snd).length)sndT=setTimeout(()=>{sndOff();render()},30*60*1000);render()}
+ else if(a==="sndoff"){sndOff();render()}
+ else if(a==="wear"){S.outfit=k;save();render();wardrobeSheet()}
+ else if(a==="bbg"){S.board.bg=k;save();render()}
+ else if(a==="bcrystalmenu")openSheet(`<h2>Add a crystal</h2><div class="grid">${allCrystals().map(c=>`<button class="tile" data-act="bcrystal" data-k="${E(c.key)}">${gem(c.color)}<span>${E(c.name)}</span></button>`).join("")}</div><div class="btns"><button class="btn ghost small" data-act="close">Cancel</button></div>`)
+ else if(a==="bcrystal")addB({kind:"crystal",ref:k})
+ else if(a==="bcardmenu")openSheet(`<h2>Add a card</h2><div class="btns"><button class="btn small" data-act="bcardrand">Pull one for me</button><button class="btn ghost small" data-act="bdeck">Choose from the deck</button><button class="btn ghost small" data-act="close">Cancel</button></div>`)
+ else if(a==="bcardrand")addB({kind:"card",ref:DECK[Math.floor(Math.random()*DECK.length)].id,rev:false})
+ else if(a==="bdeck"){deckPick=true;deckSheet()}
+ else if(a==="bwordmenu"){openSheet(`<h2>Add words</h2><label for="bword" style="margin-top:0">A word or short phrase</label><input type="text" id="bword" maxlength="40" placeholder="Brave. Calm. I can do this."><div class="btns"><button class="btn small" data-act="bwordadd">Add it</button><button class="btn ghost small" data-act="close">Cancel</button></div>`);$("#bword").focus()}
+ else if(a==="bwordadd"){const v=$("#bword").value.trim();if(v)addB({kind:"word",ref:v.slice(0,40)});else $("#bword").focus()}
+ else if(a==="bcolormenu")openSheet(`<h2>Add a color</h2><div class="chips">${SWATCH.map(c=>`<button class="sw" data-act="bcolor" data-v="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join("")}</div><div class="btns"><button class="btn ghost small" data-act="close">Cancel</button></div>`)
+ else if(a==="bcolor")addB({kind:"color",ref:t.dataset.v})
+ else if(a==="bcat")addB({kind:"cat",ref:"cat"})
+ else if(a==="bitem"){const i=+t.dataset.i,x=S.board.items[i];if(x)openSheet(`<h2>${E(bDesc(x))}</h2><div class="btns"><button class="btn ghost small" data-act="bmove" data-i="${i}" data-d="-1">Move earlier</button><button class="btn ghost small" data-act="bmove" data-i="${i}" data-d="1">Move later</button><button class="btn small" data-act="bdel" data-i="${i}">Remove</button><button class="btn ghost small" data-act="close">Close</button></div>`)}
+ else if(a==="bmove"){const i=+t.dataset.i,j=i+ +t.dataset.d,it=S.board.items;if(j>=0&&j<it.length){const x=it[i];it[i]=it[j];it[j]=x;save();closeSheet();render()}else toast("Already there")}
+ else if(a==="bdel"){S.board.items.splice(+t.dataset.i,1);save();closeSheet();render()}
+ else if(a==="bcopy"){const B=S.board,txt=B.title+"\n"+B.items.map(bDesc).join("\n");$("#bbox").innerHTML=`<label for="bt2">Select all and copy</label><textarea id="bt2" readonly>${E(txt)}</textarea>`;const b2=$("#bt2");try{navigator.clipboard.writeText(txt).then(()=>toast("Copied"),()=>{b2.focus();b2.select()})}catch(err){b2.focus();b2.select()}}
+ else if(a==="catcolor"){catNameTmp=$("#catName").value;catPick=k;render()}
+ else if(a==="catedit"){catEdit=true;catNameTmp=null;catPick=null;render()}
+ else if(a==="catcancel"){catEdit=false;catNameTmp=null;catPick=null;render()}
+ else if(a==="adopt"){const nm=$("#catName").value.trim().slice(0,20)||"Luna";S.cat={name:nm,color:catPick||(S.cat&&S.cat.color)||"night"};catEdit=false;catNameTmp=null;catPick=null;save();render();toast(nm+" is yours")}
+ else if(a==="pet"){S.pets=(S.pets||0)+1;save();t.classList.add("happy");const hr=document.createElement("span");hr.className="heart";hr.textContent="♥";t.appendChild(hr);setTimeout(()=>hr.remove(),1200);const lv=catLevel(),pl=PETL[lv==="new friends"?0:lv==="good friends"?1:2],b=$("#catbub");if(b)b.textContent=S.pets%25===0?"That was pet number "+S.pets+". You are officially my person.":pl[Math.floor(Math.random()*pl.length)];const pc=$("#petc");if(pc)pc.textContent=S.pets;clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove("happy");const b2=$("#catbub");if(b2){const rr=S.readings.find(x=>x.id==="d-"+dkey());b2.textContent=catSay(rr)}},2400)}
+ else if(a==="gift"){const g=giftToday();if(!g.taken){g.taken=true;S.treas=S.treas||{};const f0=Object.keys(S.treas).length;S.treas[g.idx]=(S.treas[g.idx]||0)+1;save();const tr=TREAS[g.idx],nf=Object.keys(S.treas).length,nu=nf>f0?OUTFITS.find(o=>o.need===nf):null;openSheet(`<h2>${E(S.cat.name)} dropped something at your feet</h2><p style="font-size:18px;margin:8px 0"><b style="color:var(--gold);font-weight:500">${E(cap(tr[0]))}</b></p><p>${E(tr[1])}</p><p class="mute">Added to your treasure box.</p>${nu?`<p style="color:var(--gold)">New outfit unlocked: ${E(nu.n)}! Open the wardrobe to try it on.</p>`:""}<div class="btns"><button class="btn small" data-act="close">Thanks</button></div>`);render()}}
+ else if(a==="box"){const tt=S.treas||{};openSheet(`<h2>Treasure box</h2><p class="mute" style="margin:0">${Object.keys(tt).length} of ${TREAS.length} found. ${E(S.cat?S.cat.name:"Your cat")} brings one thing on each day you visit.</p><ul class="facts">${TREAS.map((x,i)=>tt[i]?`<li><b>Found</b> ${E(cap(x[0]))}${tt[i]>1?" (x"+tt[i]+")":""}</li>`:`<li class="mute">Not found yet</li>`).join("")}</ul><div class="btns"><button class="btn ghost small" data-act="close">Close</button></div>`)}
+ else if(a==="backup"){S.lastBackup=Date.now();save();const txt=JSON.stringify({app:"tcj",v:1,saved:Date.now(),data:S});$("#bkbox").innerHTML=`<label for="bk">Select all and copy this, then paste it somewhere safe</label><textarea id="bk" readonly>${E(txt)}</textarea>`;const bk=$("#bk");try{navigator.clipboard.writeText(txt).then(()=>toast("Backup copied"),()=>{bk.focus();bk.select()})}catch(err){bk.focus();bk.select()}}
+ else if(a==="restoreopen"){$("#bkbox").innerHTML=`<label for="rs">Paste your backup here</label><textarea id="rs" placeholder="Paste it here"></textarea><div class="btns"><button class="btn small" data-act="restore">Restore</button></div><p class="mute" style="font-size:13px">This adds anything missing. It will not delete what you already have.</p>`;$("#rs").focus()}
+ else if(a==="restore"){try{const o=JSON.parse($("#rs").value.trim());if(!o||o.app!=="tcj"||!o.data)throw 0;const d=o.data;let n=0;const add=(arr,key,ok)=>{const have=new Set(arr.map(x=>x[key]));(Array.isArray(d[arr===S.readings?"readings":arr===S.moonlog?"moonlog":"custom"])?d[arr===S.readings?"readings":arr===S.moonlog?"moonlog":"custom"]:[]).forEach(x=>{if(x&&x[key]&&!have.has(x[key])&&ok(x)){arr.push(x);n++}})};add(S.readings,"id",x=>Array.isArray(x.cards)&&x.cards.every(c=>byId(c.id)));add(S.moonlog,"id",x=>typeof x.phase==="number");add(S.custom,"key",x=>typeof x.name==="string"&&typeof x.color==="string");for(const ck in (d.crystals||{})){if(!S.crystals[ck]&&d.crystals[ck]&&typeof d.crystals[ck]==="object"){S.crystals[ck]=d.crystals[ck];n++}}if(Array.isArray(d.dreams)){const hv=new Set(S.dreams.map(x=>x.id));d.dreams.forEach(x=>{if(x&&x.id&&!hv.has(x.id)&&typeof x.ts==="number"){S.dreams.push({id:String(x.id),ts:x.ts,title:String(x.title||"").slice(0,60),text:String(x.text||"").slice(0,5000),feel:FEELS.includes(x.feel)?x.feel:"",phase:(x.phase|0)%8,card:x.card&&byId(x.card.id)?{id:x.card.id,rev:!!x.card.rev}:null});n++}})}if(d.board&&Array.isArray(d.board.items)&&!S.board.items.length){S.board.title=String(d.board.title||S.board.title).slice(0,50);S.board.bg=BGS[d.board.bg]?d.board.bg:"night";d.board.items.slice(0,24).forEach(x=>{if(!x||typeof x.ref!=="string")return;const ok=x.kind==="card"?!!byId(x.ref):x.kind==="crystal"?!!crystalBy(x.ref):x.kind==="word"?true:x.kind==="color"?/^#[0-9a-f]{6}$/i.test(x.ref):x.kind==="cat"||(x.kind==="sticker"&&STK.some(s=>s.k===x.ref));if(ok){S.board.items.push({kind:x.kind,ref:x.ref.slice(0,40),rev:!!x.rev});n++}})}if(S.outfit==="auto"&&OUTFITS.some(o=>o.k===d.outfit))S.outfit=d.outfit;if(d.stickers&&typeof d.stickers==="object")for(const sk in d.stickers)if(STK.some(s=>s.k===sk))S.stickers[sk]=1;if(!S.name&&typeof d.name==="string")S.name=d.name.slice(0,30);if(!S.cat&&d.cat&&typeof d.cat==="object"&&typeof d.cat.name==="string")S.cat={name:d.cat.name.slice(0,20),color:CATS.some(c=>c.k===d.cat.color)?d.cat.color:"night"};if(d.treas&&typeof d.treas==="object"){S.treas=S.treas||{};for(const ti in d.treas){const cn=+d.treas[ti];if(TREAS[ti]&&cn>0)S.treas[ti]=Math.max(S.treas[ti]||0,Math.min(cn,99))}}if((d.pets|0)>(S.pets|0))S.pets=d.pets|0;save();render();toast(n?"Restored "+n+" things":"Nothing new to restore")}catch(err){toast("That does not look like a backup")}}
+ else if(a==="mark"){const cur=S.crystals[k]||{};if(!t.dataset.v)delete S.crystals[k];else S.crystals[k]={status:t.dataset.v,note:cur.note||"",added:cur.added||Date.now()};save();render();if(t.dataset.v)crystalSheet(k);else closeSheet()}
+ else if(a==="savecustom"){const n=$("#cn").value.trim();if(!n){$("#cn").focus();return}const key="c"+Date.now();S.custom.push({key,name:n,color:$("#cc").value,tag:$("#cm").value.trim(),custom:true});S.crystals[key]={status:"own",note:"",added:Date.now()};save();closeSheet();render();toast(n+" added")}
+ else if(a==="delcustom"){S.custom=S.custom.filter(c=>c.key!==k);delete S.crystals[k];save();closeSheet();render()}
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeSheet();
+ if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("fc")){e.preventDefault();e.target.click()}
+});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id==="q")D.q=t.value;
+ else if(t.id==="dnote")D.note=t.value;
+ else if(t.id==="mnote")setMoon({note:t.value});
+ else if(t.id==="vol"){if(master)master.gain.value=t.value/100}
+ else if(t.id==="btitle"){S.board.title=t.value.slice(0,50);save()}
+ else if(t.id==="dtitle")DR.title=t.value;
+ else if(t.id==="dtext")DR.text=t.value;
+ else if(t.id==="search"){search=t.value;list()}
+ else if(t.id==="weekNote"){const r=S.readings.find(x=>x.id===wkKey());if(r){r.note=t.value;save()}}
+ else if(t.id==="dailyNote"){const r=S.readings.find(x=>x.id==="d-"+dkey());if(r){r.note=t.value;save()}}
+ else if(t.dataset&&t.dataset.note){const r=S.readings.find(x=>x.id===t.dataset.note);if(r){r.note=t.value;save()}}
+ else if(t.dataset&&t.dataset.ck){const c=S.crystals[t.dataset.ck];if(c){c.note=t.value;save()}else{S.crystals[t.dataset.ck]={status:"",note:t.value};save()}}
+});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==tab){tab=h;render()}});
+render();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // Offline read access: cache app shell and the last good GET responses; never cache or replay writes.
-const V='dd-v25';
+const V='dd-v26';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['/','/app.js?v=19','/manifest.webmanifest','/icon.svg'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k))))));
 self.addEventListener('fetch',e=>{

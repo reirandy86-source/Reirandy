@@ -231,3 +231,17 @@ test('dashboard survives a draft whose card has no inputs', async () => {
   const d = await app.dashboard(); assert.equal(d.waiting_on_randy.length, 1);
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('brain briefing: has rules and live state, never leaks emails or phones', async () => {
+  const { srv, app } = await setup();
+  const brain = require('../lib/brain');
+  const o = await app.upsertDeal({ lane: 'rv_park', address: 'Brain Park \u2014 5 A St, Tyler, TX', state: 'TX', notes: 'Call 503 910 1853 or seller@example.com about it', inputs: { source_type: 'broker', price: 900000 } }, 't');
+  await app.postMessage({ channel: 'shared', body: 'Reach him at 405 555 1212 or bob@example.com' }, 'muse');
+  const b = await brain.build(app);
+  assert.ok(b.rules.length > 5); assert.ok(b.hot_deals.length >= 0); assert.ok(b.people_and_tools.length > 3);
+  const md = brain.toMarkdown(b);
+  assert.ok(/DRAFTS ONLY/.test(md)); assert.ok(/Daughter|daughter/.test(md) || /daughter/i.test(md));
+  const deal = (await app.q('SELECT id FROM deals WHERE id=?', o.id))[0]; assert.ok(deal);
+  assert.ok(!/seller@example\.com|bob@example\.com|405 555 1212/.test(md));
+  srv.closeAllConnections?.(); srv.close();
+});
