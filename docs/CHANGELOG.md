@@ -103,3 +103,4 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - More tab: 'Copy the brain' button puts that text on the clipboard to paste into any Claude chat or a Claude Project. Cache v26.
 - NEW: CLAUDE.md at the repo root so any Claude Code session starts with the hard lines and where the brain is.
 - NEW: apps/tarot-journal backup of Randy's daughter's app (private, separate from the Deal Desk).
+- NEW: docs/PROJECT_SETUP.md, steps and instruction text for the Wholesaling project in the Claude app.
