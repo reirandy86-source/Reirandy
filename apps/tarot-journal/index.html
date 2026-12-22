@@ -1122,7 +1122,7 @@ function streakPanel(){
  const today=new Date();today.setHours(0,0,0,0);
  const dow=(today.getDay()+6)%7;const start=new Date(today);start.setDate(today.getDate()-dow-28);
  let cells="";["M","T","W","T","F","S","S"].forEach(d=>cells+=`<div class="wd">${d}</div>`);
- for(let i=0;i<35;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=dkey(d),r=S.readings.find(x=>x.id==="d-"+k),ml=(S.moonlog||[]).find(x=>x.id===k),mc=ml?MC[Math.max(0,Math.min(4,ml.mood|0))]:null;
+ for(let i=0;i<35;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=dkey(d),r=S.readings.find(x=>x.id==="d-"+k),ml=(S.moonlog||[]).find(x=>x.id===k),mc=ml&&ml.mood>0?MC[Math.max(0,Math.min(4,ml.mood-1))]:null;
   const fut=d>today,cl=["d"];if(r)cl.push("has");if(+d===+today)cl.push("today");if(fut)cl.push("fut");
   cells+=`<div class="${cl.join(" ")}" style="--i:${i}${mc&&r?`;--mc:${mc[0]};--mc2:${mc[1]}`:""}" ${r?`data-act="calday" data-id="${E(r.id)}"`:""} ${r?`role="button" tabindex="0" aria-label="${E(dshort(d.getTime()))}: ${E(byId(r.cards[0].id).name)}"`:""}>${d.getDate()}</div>`}
  return `<section class="panel"><div class="streakpanel">${FLAME.replace('class="flame"','class="flame'+(n?'':' off')+'"')}<div style="flex:1;min-width:0"><div class="sbig">${n} day${n===1?"":"s"}</div><div class="mute" style="font-size:13px">${n?"in a row. Keep it glowing.":"Pull today's card to light your flame."} Best: ${best}.</div></div></div>
@@ -1150,6 +1150,158 @@ function deco(){
 const _r5=render;render=function(){_r5();deco()};
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="q"){const h=document.querySelector(".deckhero");if(h)h.classList.toggle("think",!!e.target.value)}});
 document.addEventListener("click",function(ev){const t=ev.target.closest&&ev.target.closest('[data-act="calday"]');if(!t)return;const r=S.readings.find(x=>x.id===t.dataset.id);if(r){const c=byId(r.cards[0].id);toast(dshort(r.ts)+": "+c.name+(r.cards[0].rev?" (reversed)":""));buzz(10)}},true);
+})();
+
+/* ---------- patch6: dreams, board, settings, spreads, PIN, moon ---------- */
+(function(){
+const st=document.createElement("style");st.id="p6css";st.textContent=`
+.dorb{width:34px;height:34px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff,var(--oc) 55%,transparent 75%);box-shadow:0 0 18px var(--oc);animation:p6orb 4s ease-in-out infinite}
+@keyframes p6orb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.1)}}
+.dhead{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.dhead .dm{width:26px;height:26px;margin-left:auto;flex:none}
+.dhead .dm svg{width:100%;height:100%}
+.entry.dr{border-left-color:var(--oc,var(--gold))}
+.dform{position:relative;overflow:hidden}
+.dform .cloud{position:absolute;right:-20px;top:10px;width:90px;height:34px;border-radius:30px;background:rgba(255,255,255,.07);filter:blur(1px);animation:p6cl 14s linear infinite;pointer-events:none}
+.dform .cloud.b{top:70px;width:70px;height:26px;animation-duration:19s;animation-delay:-8s;opacity:.7}
+@keyframes p6cl{from{transform:translateX(0)}to{transform:translateX(-480px)}}
+.dform .moonz{position:absolute;right:14px;top:12px;font-size:20px;color:var(--gold);opacity:.8;animation:p6z 3s ease-in-out infinite;pointer-events:none}
+@keyframes p6z{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-8px);opacity:1}}
+.chip.fl::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--oc);box-shadow:0 0 8px var(--oc)}
+.board{position:relative;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 8px 30px rgba(0,0,0,.35)}
+.board::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 70% 20%,#fff8,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff8,transparent),radial-gradient(2px 2px at 85% 70%,#fff8,transparent);animation:p6bs 4s ease-in-out infinite}
+@keyframes p6bs{0%,100%{opacity:.3}50%{opacity:1}}
+.board .bt{animation:p6fl 5s ease-in-out infinite;transition:transform .2s}
+.board .bt:nth-child(2n){animation-delay:-1.3s;animation-duration:6s}.board .bt:nth-child(3n){animation-delay:-2.6s;animation-duration:4.5s}
+@keyframes p6fl{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+.board .bt:active{transform:scale(1.12) rotate(3deg);animation:none}
+.board .bt.dropin{animation:p6drop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes p6drop{from{opacity:0;transform:translateY(-70px) scale(1.5) rotate(-12deg)}to{opacity:1;transform:none}}
+.board .bt svg{filter:drop-shadow(0 0 8px var(--gc,rgba(220,189,114,.4)))}
+.chip:disabled{position:relative;opacity:.75;background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);background-size:250% 100%;animation:p5lock 3.2s linear infinite}
+.chip:disabled::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--mute);clip-path:polygon(20% 40%,20% 28%,50% 0,80% 28%,80% 40%,100% 40%,100% 100%,0 100%,0 40%)}
+.sheet .box h2{background:linear-gradient(100deg,#f4f1fa 30%,#dcbd72 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spprev{display:flex;gap:6px;justify-content:center;min-height:92px;margin:10px 0 4px;align-items:flex-end}
+.spprev .pc{width:54px;text-align:center;font-size:10px;color:var(--gold);animation:p5tile .4s cubic-bezier(.3,1.6,.5,1) both}
+.spprev .pc div{width:54px;aspect-ratio:2/3;border-radius:7px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 6px 14px rgba(0,0,0,.45);margin-bottom:3px}
+.spprev .pc svg{display:block;width:100%;height:100%}
+.spprev .pc span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spprev p{margin:auto;color:var(--mute);font-size:13px}
+.lockico{display:block;margin:6px auto 4px;width:76px;filter:drop-shadow(0 0 16px rgba(220,189,114,.6));animation:p6bob 3s ease-in-out infinite}
+@keyframes p6bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.lockico .shk{transform-box:fill-box;transform-origin:50% 100%;animation:p6sh 3s ease-in-out infinite}
+@keyframes p6sh{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-6deg)}84%{transform:rotate(6deg)}92%{transform:rotate(-3deg)}}
+.pindots{display:flex;gap:14px;justify-content:center;margin:12px 0}
+.pindots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);transition:background .15s,transform .15s,box-shadow .15s}
+.pindots i.on{background:var(--gold);transform:scale(1.2);box-shadow:0 0 12px var(--gold)}
+.lockbox.shake{animation:p6shake .5s}
+@keyframes p6shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
+.moonhero{position:relative;height:170px;display:flex;align-items:center;justify-content:center;margin:0 0 6px}
+.moonhero>svg{width:132px;height:132px;overflow:visible;animation:p4moon 6s ease-in-out infinite;filter:drop-shadow(0 0 26px rgba(243,230,196,.55))}
+.moonhero i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2px;border-radius:50%;background:#f3e6c4;box-shadow:0 0 8px #f3e6c4;animation:p5orb 8s linear infinite}
+.moonhero i:nth-of-type(2){animation-duration:11s;animation-delay:-4s;background:#e89ab6;box-shadow:0 0 8px #e89ab6}
+.moonhero i:nth-of-type(3){animation-duration:14s;animation-delay:-9s;background:#7fe3d0;box-shadow:0 0 8px #7fe3d0}
+.moonhero i{--rad:92px}
+.chip[data-act="mood"][aria-pressed="true"]{background:var(--mc);color:#241a05;border-color:transparent;box-shadow:0 0 16px var(--mc)}
+.mdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--mc);box-shadow:0 0 8px var(--mc)}
+.mph{display:inline-block;width:20px;height:20px;vertical-align:middle;margin-right:7px}.mph svg{width:100%;height:100%}
+.shield{display:inline-block;width:22px;height:24px;vertical-align:-5px;margin-right:8px;filter:drop-shadow(0 0 8px rgba(127,227,208,.7));animation:p6bob 3.4s ease-in-out infinite}
+.cwand .opt,.cats .opt{transition:transform .2s}
+`;
+document.head.appendChild(st);
+
+const FEEL={Peaceful:"#7fe3d0",Happy:"#ffd36b",Weird:"#e88bd8",Confusing:"#b9a6e8",Sad:"#7aa2e8",Scary:"#ff6f7f"};
+const MCOL=["#9fb0d8","#cdbfe8","#a8e6d8","#fbe6a8","#ffd1e1"];
+
+function deco6(){
+ if(tab==="journal"){
+  if(jv==="dream"){
+   const f=document.querySelector(".panel");if(f&&/Log a dream/.test(f.textContent)&&!f.classList.contains("dform")){f.classList.add("dform");f.insertAdjacentHTML("afterbegin",'<i class="cloud"></i><i class="cloud b"></i><span class="moonz" aria-hidden="true">z</span>')}
+   document.querySelectorAll(".chip").forEach(c=>{const col=FEEL[c.textContent.trim()];if(col&&c.dataset.act&&!c.classList.contains("fl")){c.classList.add("fl");c.style.setProperty("--oc",col)}});
+   const dl=S.dreams.slice().sort((a,b)=>b.ts-a.ts);
+   document.querySelectorAll("#list .entry").forEach((a,i)=>{if(a.classList.contains("dr"))return;const x=dl.find(d=>a.textContent.indexOf(d.title||"Untitled dream")>=0&&true)||dl[i];const col=FEEL[(x&&x.feel)||""]||"#b9a6e8";a.classList.add("dr");a.style.setProperty("--oc",col);
+    const eh=a.querySelector(".eh");if(eh){const h=document.createElement("div");h.className="dhead";h.innerHTML=`<i class="dorb" style="--oc:${col}"></i><span class="mute" style="font-size:13px">${x&&x.feel?E(x.feel)+" dream":"A dream"}</span><span class="dm">${x&&x.phase!=null?moonSvg({p:(x.phase|0)/8}):""}</span>`;eh.parentNode.insertBefore(h,eh)}})}
+  const sh=[...document.querySelectorAll("h2")].find(h=>/Keep your journal safe/.test(h.textContent));if(sh&&!sh.querySelector(".shield"))sh.insertAdjacentHTML("afterbegin",'<svg class="shield" viewBox="0 0 22 24" aria-hidden="true"><path d="M11 1L2 4.5V12C2 17.5 6 21.5 11 23C16 21.5 20 17.5 20 12V4.5Z" fill="#7fe3d0" fill-opacity=".25" stroke="#7fe3d0" stroke-width="1.6"/><path d="M6.5 12L10 15.5L16 8.5" stroke="#7fe3d0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
+  if(document.querySelector(".lockbox")&&!document.querySelector(".lockico")){const lb=document.querySelector(".lockbox"),inp=lb.querySelector("#pinin");lb.insertAdjacentHTML("afterbegin",'<svg class="lockico" viewBox="0 0 76 88" aria-hidden="true"><g class="shk"><path d="M20 38V26C20 14 28 7 38 7C48 7 56 14 56 26V38" fill="none" stroke="#dcbd72" stroke-width="7" stroke-linecap="round"/></g><rect x="10" y="36" width="56" height="46" rx="10" fill="#dcbd72"/><rect x="10" y="36" width="56" height="16" rx="8" fill="#fff" opacity=".25"/><circle cx="38" cy="56" r="6" fill="#241a05"/><rect x="35.5" y="58" width="5" height="12" rx="2.5" fill="#241a05"/></svg>');
+   if(inp){inp.insertAdjacentHTML("afterend",'<div class="pindots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');inp.style.cssText+=";opacity:.01;height:44px;position:relative"}}
+ if(tab==="moon"){
+  const m=moon(),fi=document.querySelector("#view .panel");
+  if(fi&&!document.querySelector(".moonhero")){fi.insertAdjacentHTML("beforebegin",`<div class="moonhero" aria-hidden="true">${moonSvg(m)}<i></i><i></i><i></i></div>`)}
+  document.querySelectorAll('[data-act="mood"]').forEach(c=>c.style.setProperty("--mc",MCOL[(+c.dataset.v||1)-1]));
+  const tm=[...document.querySelectorAll("h2")].find(h=>/mood by moon phase/.test(h.textContent));
+  if(tm){const sec=tm.parentNode;sec.querySelectorAll(".eh>span:first-child").forEach(sp=>{if(sp.querySelector(".mph"))return;const i=PHASES.findIndex(p=>p.n===sp.textContent.trim());if(i>=0)sp.insertAdjacentHTML("afterbegin",`<span class="mph">${moonSvg({p:i/8})}</span>`)});
+   sec.querySelectorAll(".bar i").forEach(b=>{const v=parseFloat(b.style.width)/100*5;const c=MCOL[Math.max(0,Math.min(4,Math.round(v)-1))];b.style.background=c;b.style.boxShadow="0 0 10px "+c})}
+  document.querySelectorAll("article.entry").forEach(a=>{if(a.querySelector(".mdot"))return;const cc=a.querySelector(".cc");const mt=/Mood\s+(Low|Meh|Okay|Good|Glowing)/.exec(a.textContent);if(mt&&cc){const i=MOODS.indexOf(mt[1]);cc.insertAdjacentHTML("afterbegin",`<i class="mdot" style="--mc:${MCOL[i]}"></i>`)}})}
+ if(tab==="journal"&&jv==="board"){const n=S.board.items.length,bts=document.querySelectorAll(".board .bt");if(window.__bn!=null&&n>window.__bn&&bts.length){const l=bts[bts.length-1];l.classList.add("dropin");const r=l.getBoundingClientRect();setTimeout(()=>{burst6(l)},350)}window.__bn=n}
+ else if(tab!=="journal"||jv!=="board"){window.__bn=null}
+}
+function burst6(host){const c=document.createElement("div");c.style.cssText="position:absolute;inset:0;pointer-events:none";host.style.position="relative";host.appendChild(c);for(let i=0;i<10;i++){const s=document.createElement("i"),a=Math.random()*6.28,d=30+Math.random()*30;s.className="spk";s.style.setProperty("--dx",(Math.cos(a)*d).toFixed(0)+"px");s.style.setProperty("--dy",(Math.sin(a)*d).toFixed(0)+"px");c.appendChild(s)}setTimeout(()=>c.remove(),1600)}
+const _r6=render;render=function(){_r6();deco6()};
+
+/* spread builder live preview */
+const _ss=spreadSheet;spreadSheet=function(){_ss();const b=$("#sheetbox");if(!b)return;const h=b.querySelector("h2");const pv=document.createElement("div");pv.className="spprev";pv.innerHTML='<p>Name a position to see your spread.</p>';h.insertAdjacentElement("afterend",pv);
+ const upd=()=>{const ps=[...b.querySelectorAll(".sp")].map(i=>i.value.trim()).filter(Boolean);pv.innerHTML=ps.length?ps.map((p,i)=>`<div class="pc" style="animation-delay:${i*40}ms"><div>${BACK}</div><span>${E(p)}</span></div>`).join(""):"<p>Name a position to see your spread.</p>"};
+ b.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("sp")){const last=pv.dataset.n|0;upd();const n=pv.querySelectorAll(".pc").length;if(n>last){chime(false);buzz(8)}pv.dataset.n=n}})};
+
+/* PIN dots + shake, ritual and mood feedback, dream saved */
+let pinLen=0;
+document.addEventListener("input",function(e){const t=e.target;if(t&&t.id==="pinin"){const n=t.value.length;document.querySelectorAll(".pindots i").forEach((d,i)=>d.classList.toggle("on",i<n));if(n===0&&pinLen>=4){const lb=document.querySelector(".lockbox");if(lb){lb.classList.remove("shake");void lb.offsetWidth;lb.classList.add("shake")}}pinLen=n}});
+document.addEventListener("click",function(ev){const t=ev.target.closest&&ev.target.closest("[data-act]");if(!t)return;const a=t.getAttribute("data-act");
+ if(a==="mood"){chime(false);buzz(10)}
+ else if(a==="ritual"){const e=S.moonlog.find(x=>x.id===dkey());if(!(e&&e.done)){confetti(26);chime(true);buzz([15,30,15])}}
+ else if(a==="savedream"){if(DR.title.trim()||DR.text.trim()){confetti(22);chime(true);buzz(15)}}
+},true);
+})();
+
+/* ---------- patch7: accurate moon, day rollover, speed, storage safety ---------- */
+(function(){
+/* accurate moon phase from the sun and moon positions, works offline from the phone's clock */
+function elong(ms){const jd=ms/864e5+2440587.5,T=(jd-2451545)/36525,r=Math.PI/180;
+ const Lp=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.2720950+483202.0175233*T;
+ const lon=Lp+6.289*Math.sin(Mp*r)+1.274*Math.sin((2*D-Mp)*r)+0.658*Math.sin(2*D*r)+0.214*Math.sin(2*Mp*r)-0.186*Math.sin(M*r)-0.114*Math.sin(2*F*r)+0.059*Math.sin((2*D-2*Mp)*r)+0.057*Math.sin((2*D-M-Mp)*r)+0.053*Math.sin((2*D+Mp)*r)+0.046*Math.sin((2*D-M)*r)+0.041*Math.sin((Mp-M)*r)-0.035*Math.sin(D*r)-0.031*Math.sin((Mp+M)*r);
+ const sun=280.46646+36000.76983*T+1.914602*Math.sin(M*r)+0.019993*Math.sin(2*M*r);
+ return (((lon-sun)%360)+360)%360}
+function nextCross(target,from){let t=from,prev=(elong(t)-target+540)%360-180;for(let i=0;i<24*32;i++){const n=t+36e5,cur=(elong(n)-target+540)%360-180;if(prev<0&&cur>=0){let lo=t,hi=n;for(let k=0;k<25;k++){const mid=(lo+hi)/2;if((elong(mid)-target+540)%360-180<0)lo=mid;else hi=mid}return (lo+hi)/2}t=n;prev=cur}return from+29.53*864e5}
+function dayDiff(a,b){const x=new Date(a),y=new Date(b);x.setHours(0,0,0,0);y.setHours(0,0,0,0);return Math.round((y-x)/864e5)}
+let mc=null;
+moon=function(){const now=Date.now();if(mc&&Math.abs(now-mc.at)<6e4)return mc.v;
+ const e=elong(now),p=e/360,names=["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"];
+ const near=(a)=>Math.abs(((e-a+540)%360)-180)<=12;let i;
+ if(near(0)||near(360))i=0;else if(near(90))i=2;else if(near(180))i=4;else if(near(270))i=6;else i=e<90?1:e<180?3:e<270?5:7;
+ const nf=nextCross(180,now-12*36e5),nn=nextCross(0,now-12*36e5);
+ const v={p,i,name:names[i],lit:Math.round((1-Math.cos(e*Math.PI/180))/2*100),toFull:Math.max(0,dayDiff(now,nf)),toNew:Math.max(0,dayDiff(now,nn))};
+ mc={at:now,v};return v};
+
+/* roll over to the new day by itself if the app stays open */
+let lastDay=dkey();
+function dayCheck(){const k=dkey();if(k!==lastDay){lastDay=k;mc=null;try{render()}catch(e){}}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayCheck()});window.addEventListener("focus",dayCheck);setInterval(dayCheck,60000);
+
+/* speed: remember streak results until the readings change */
+const _streak=streak,_best=bestStreak;let sc=null,bc=null;
+const sig=()=>S.readings.length+"|"+dkey();
+streak=function(){const s=sig();if(sc&&sc.s===s)return sc.v;const v=_streak();sc={s,v};return v};
+bestStreak=function(){const s=sig();if(bc&&bc.s===s)return bc.v;const v=_best();bc={s,v};return v};
+
+/* long journals: show the newest 30 and let her load more */
+let LIM=30;
+const _list2=list;list=function(){const q=(typeof search==="string"?search:"").trim();
+ if(jv==="read"&&!q&&S.readings.length>LIM){const full=S.readings;S.readings=full.slice().sort((a,b)=>b.ts-a.ts).slice(0,LIM);try{_list2()}finally{S.readings=full}
+  const box=$("#list");if(box)box.insertAdjacentHTML("beforeend",`<div class="btns" style="justify-content:center"><button class="btn ghost small" data-act="moreread">Show older readings (${full.length-LIM} more)</button></div>`)}
+ else _list2()};
+document.addEventListener("click",function(ev){const t=ev.target.closest&&ev.target.closest('[data-act="moreread"]');if(!t)return;ev.stopPropagation();LIM+=30;list()},true);
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="search")LIM=30});
+
+/* warn instead of silently losing data if the phone's storage is full */
+let warned=false;const _save=save;
+save=function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;try{toast("Storage is full on this phone. Open Journal and tap Copy backup so nothing is lost.")}catch(x){}}}};
+
+/* storage meter in settings */
+const _set=settingsSheet;settingsSheet=function(){_set();const b=$("#sheetbox");if(!b)return;let kb=0;try{kb=Math.round((localStorage.getItem(KEY)||"").length*2/1024)}catch(e){}const mb=(kb/1024).toFixed(1),pct=Math.min(100,Math.round(kb/5120*100));
+ const lab=[...b.querySelectorAll("label")].find(l=>/PIN/.test(l.textContent));const html=`<label>Journal space</label><p class="mute" style="font-size:13px;margin:0">Using about ${mb} MB of roughly 5 MB. That is years and years of daily cards.</p><div class="pbar"><i style="width:${Math.max(2,pct)}%"></i></div>`;if(lab)lab.insertAdjacentHTML("beforebegin",html)};
+
+/* PIN shake also when the fourth digit is wrong */
+document.addEventListener("input",function(e){const t=e.target;if(t&&t.id==="pinin"&&t.value.length===0){const lb=document.querySelector(".lockbox");if(lb&&!lb.classList.contains("shake")){lb.classList.add("shake");setTimeout(()=>lb.classList.remove("shake"),600)}}});
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
