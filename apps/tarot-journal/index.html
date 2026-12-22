@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tarot and crystal journal</title>
-<meta name="claude:search" content="A phone-friendly tarot and crystal journal. Pull a daily card, draw one or three card spreads, log readings with notes, and keep a collection of crystals with meanings. Deep midnight purple with antique gold, old-book type, flip-over cards. A fishing game for fortunes, stickers and treasures, cozy rain and purring sounds, a monthly recap. A vision board, stats about the cards you pull and a cat wardrobe. A card of the week to carry with daily questions. A dream journal logs dreams with feelings, the moon phase and a card. A cat companion with a new daily activity, messages and a gift each day reacts to the daily card and mood. A moon journal tracks the moon phase, a small ritual and daily mood, and a look-back reminder shows if a reading came true. Backup and restore by copy and paste. Also called a tarot diary or witchy app.">
+<meta name="claude:search" content="A phone-friendly tarot and crystal journal. Pull a daily card, draw one or three card spreads, log readings with notes, and keep a collection of crystals with meanings. Deep midnight purple with antique gold, old-book type, flip-over cards. A fishing game for fortunes, stickers and treasures, cozy rain and purring sounds, a monthly recap. A vision board, stats about the cards you pull and a cat wardrobe. A card of the week to carry with daily questions. A dream journal logs dreams with feelings, the moon phase and a card. A cat companion with a new daily activity, messages and a gift each day reacts to the daily card and mood. A moon journal tracks the moon phase, a small ritual and daily mood, and a look-back reminder shows if a reading came true. Backup and restore by copy and paste. Also called a tarot diary or witchy app. Fanned-card picker with a shuffle animation and soft chime, hand drawn Major Arcana art, a picture of your reading to share, custom spreads, rose and forest themes and cozy rooms that unlock with daily streaks, an optional PIN for the journal, and backup files you can download and restore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: one phone-width column, bottom tab bar, cards as the hero. Single dark world by choice. */
-:root{--ink:#130f2a;--panel:#1d1740;--panel2:#271f55;--line:#3d3373;--gold:#dcbd72;--rose:#e89ab6;--text:#f1ebff;--mute:#a79fd0;--display:'IM Fell English',Georgia,serif;--body:'Figtree',system-ui,sans-serif;color-scheme:dark}
+:root{--ink:#130f2a;--panel:#1d1740;--panel2:#271f55;--line:#3d3373;--gold:#dcbd72;--rose:#e89ab6;--text:#f1ebff;--mute:#a79fd0;--glow:#2c2160;--display:'IM Fell English',Georgia,serif;--body:'Figtree',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
-body{background:radial-gradient(120% 60% at 50% -10%,#2c2160 0%,var(--ink) 60%) fixed var(--ink)}
+body{background:radial-gradient(120% 60% at 50% -10%,var(--glow) 0%,var(--ink) 60%) fixed var(--ink)}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -35,7 +35,7 @@ h2{font-size:24px;margin-bottom:6px}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.small{padding:8px 14px;min-height:36px;font-size:14px}
 .btn:active{transform:scale(.98)}
-input[type=text],textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+input[type=text],input[type=password],input[type=file],textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
 textarea{min-height:92px;resize:vertical}
 label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
@@ -152,6 +152,33 @@ label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 input[type=color]{width:48px;height:40px;border:1px solid var(--line);background:var(--ink);border-radius:10px;padding:2px}
 </style>
+<style>
+body[data-theme=rose]{--ink:#2a1626;--panel:#3d2236;--panel2:#4e2e45;--line:#7a4a68;--gold:#f0c987;--rose:#ffb3c8;--text:#fff1f4;--mute:#d9b3c4;--glow:#7a3c63}
+body[data-theme=forest]{--ink:#0c1f1a;--panel:#143229;--panel2:#1c4236;--line:#2f6652;--gold:#d9c27a;--rose:#9fd8b8;--text:#eaf7ef;--mute:#9cc4b0;--glow:#1f5a46}
+.fan{position:relative;height:190px;margin:12px 0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:8px 6px 0}
+.fan .pk{display:inline-block;width:72px;height:108px;margin-right:-34px;border:0;padding:0;background:none;cursor:pointer;transition:transform .25s;vertical-align:top;transform:rotate(var(--r,0deg)) translateY(var(--y,0));transform-origin:50% 120%}
+.fan .pk .fb{position:static;display:block;width:100%;height:100%;border-radius:8px;border:2px solid var(--gold);background:linear-gradient(160deg,#35276f,#1a1340);overflow:hidden}
+.fan .pk:hover,.fan .pk:focus-visible{transform:rotate(var(--r,0deg)) translateY(-14px)}
+.fan .pk.gone{visibility:hidden}
+.shuf{position:relative;height:150px;margin:14px auto;width:120px}
+.shuf i{position:absolute;left:24px;top:10px;width:72px;height:108px;border:2px solid var(--gold);border-radius:8px;background:linear-gradient(160deg,#35276f,#1a1340);animation:shf 1s ease-in-out infinite}
+.shuf i:nth-child(2){animation-delay:.12s}.shuf i:nth-child(3){animation-delay:.24s}.shuf i:nth-child(4){animation-delay:.36s}
+@keyframes shf{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-46px) rotate(-8deg)}60%{transform:translateX(46px) rotate(8deg)}}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.nt{position:absolute;top:6px;left:8px;font-size:11px;color:var(--rose)}
+.room{border-radius:16px;position:relative;overflow:hidden}
+.pin{letter-spacing:.5em;text-align:center;font-size:24px}
+.sharepic{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.th{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:6px;border:1px solid var(--line)}
+.room{height:84px;margin:0 0 12px;border:1px solid var(--line)}
+.room svg{position:absolute;inset:0;width:100%;height:100%}
+.lockbox{text-align:center;margin-top:40px}
+.lockbox .pin{max-width:180px;margin:14px auto}
+.lk{opacity:.5}
+.setrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fan .pk.gone{visibility:hidden}
+.wait{text-align:center;color:var(--gold);font-family:var(--display);font-size:20px;margin:6px 0}
+</style>
 <div id="app"><main id="view"></main></div>
 <nav class="nav" aria-label="Main"><div id="nav"></div></nav>
 <div id="sheet" class="sheet" hidden><div class="box" id="sheetbox" role="dialog" aria-modal="true"></div></div>
@@ -183,7 +210,11 @@ const MAJORS=[
 ["Judgement","an awakening, a calling and forgiveness","self-doubt, ignoring the call"],
 ["The World","completion, wholeness and a finished chapter","almost there, a loose end to tie up"]];
 const RANKS=["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
-const RANKREV=["a delayed or missed start","imbalance, indecision","setbacks, weak teamwork","restlessness, security shifting","tension easing, time to move on","stalled progress, ego in the way","doubt, giving in too soon","hesitation, feeling stuck","burnout, running on empty","release, or being overwhelmed","immaturity, a wobbly start","recklessness, or stalling","insecurity, drained energy","misused power, stubbornness"];
+const REVS={
+wands:["a delayed start, creative block","poor planning, playing it too safe","delays, plans that stall","a canceled party, tension at home","avoiding a fight, scattered ideas","pride, a fall from favor","giving up ground, feeling overwhelmed","slow news, scattered energy","exhaustion, stubborn defensiveness","burdened by too much, time to delegate","a bad idea, lack of direction","impatience, all fire and no plan","jealousy, a temper, low confidence","a controlling streak, big plans with no follow through"],
+cups:["a blocked heart, an emotional drought","a broken connection, a quarrel","gossip, overdoing the party","apathy, finally noticing what is offered","moving on from grief, finding acceptance","stuck in the past, unrealistic memories","too many choices, a reality check","aimless wandering, fear of leaving","greed, an unfulfilled wish","family strain, a bubble that burst","a creative block, emotional immaturity","moodiness, unrealistic romance","emotional overload, being too sensitive","emotional manipulation, bottled up feelings"],
+swords:["confusion, a cloudy mind","indecision, avoiding the truth","healing from heartache, letting pain go","burnout, rest that is overdue","wanting to make peace, lingering resentment","stuck in rough water, resisting a change","coming clean, a sneaky plan backfires","freeing yourself, seeing the way out","hope on the horizon, worries easing","slow recovery, refusing to let the pain end","gossip, too many words before thinking","scattered thoughts, an angry outburst","cold words, an unkind tongue","harsh judgment, misusing authority"],
+pentacles:["a missed chance, a poor plan","poor balance, overwhelmed by the to do list","working alone, sloppy effort","greed, clutching too hard","recovery, finding help at last","unfair giving, debts or strings attached","impatience, poor return on effort","rushing the work, cutting corners","overspending, relying on others","family money fights, short term thinking","lack of focus, procrastination","laziness, feeling stuck in a rut","self doubt about money, smothering","stubbornness about money, wasteful habits"]};
 const SUITS=[
 {k:"wands",n:"Wands",el:"fire",u:["a spark of inspiration","planning your next move","plans taking off","celebration and a happy home","friendly competition, clashing ideas","victory and recognition","standing up for your position","fast movement, news arriving","resilience when you are nearly there","carrying too much","curiosity and a new idea","bold action, a little impatience","warm confidence and charisma","a visionary leader"]},
 {k:"cups",n:"Cups",el:"water",u:["a new feeling, an open heart","a real connection","friends and celebration","boredom, missing an offer","grief, focusing on what is lost","nostalgia and kindness","lots of options, lots of daydreams","walking away to find more","a wish granted, contentment","emotional fulfillment, family","a message of feeling, creativity","following your heart","compassion and intuition","calm, balanced emotions"]},
@@ -191,7 +222,7 @@ const SUITS=[
 {k:"pentacles",n:"Pentacles",el:"earth",u:["a new opportunity, a seed planted","juggling priorities","teamwork and craft","holding on tight to what is safe","hard times, asking for help","giving and receiving fairly","patience while things grow","practice and mastering a skill","independence and earned comfort","lasting stability, family","studying, a practical new goal","steady, reliable, slow progress","nurturing and generous","abundance and dependable success"]}];
 const DECK=[];
 MAJORS.forEach((m,i)=>DECK.push({id:"m"+i,kind:"major",n:i,name:m[0],up:m[1],rev:m[2]}));
-SUITS.forEach(s=>RANKS.forEach((r,i)=>DECK.push({id:s.k[0]+i,kind:"minor",suit:s.k,n:i,rank:r.length>4&&i<9?r:(i<9?r:r),name:r+" of "+s.n,up:s.u[i],rev:RANKREV[i]})));
+SUITS.forEach(s=>RANKS.forEach((r,i)=>DECK.push({id:s.k[0]+i,kind:"minor",suit:s.k,n:i,rank:r.length>4&&i<9?r:(i<9?r:r),name:r+" of "+s.n,up:s.u[i],rev:REVS[s.k][i]})));
 DECK.forEach(c=>{if(c.kind==="minor")c.rank=c.n<10?String(c.n+1==1?"A":c.n+1):RANKS[c.n]});
 const byId=id=>DECK.find(c=>c.id===id);
 
@@ -222,10 +253,12 @@ sca:{n:"Situation, challenge, advice",pos:["Situation","Challenge","Advice"]},mb
 
 /* ---------- state ---------- */
 const KEY="tcj1";
-const defState=()=>({name:"",readings:[],crystals:{},custom:[],moonlog:[],noRev:false,lastBackup:0,cat:null,pets:0,gift:null,treas:{},dreams:[],outfit:"auto",board:{title:"My vision board",bg:"night",items:[]},fish:{day:"",casts:0,golden:0,total:0},stickers:{},catches:[]});
+const defState=()=>({name:"",readings:[],crystals:{},custom:[],moonlog:[],noRev:false,lastBackup:0,cat:null,pets:0,gift:null,treas:{},dreams:[],outfit:"auto",board:{title:"My vision board",bg:"night",items:[]},fish:{day:"",casts:0,golden:0,total:0},stickers:{},catches:[],fx:true,theme:"purple",room:"none",pin:"",spreads:[]});
 let S=defState();
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=Object.assign(defState(),r)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!Array.isArray(S.spreads))S.spreads=[];
+S.spreads.forEach(s=>{if(s&&s.id&&Array.isArray(s.pos)&&s.pos.length)SPREADS[s.id]={n:s.n,pos:s.pos,custom:true}});
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dkey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const fmtDate=d=>d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
@@ -236,6 +269,7 @@ const ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XI
 /* ---------- drawing ---------- */
 function gem(c){return `<svg viewBox="0 0 80 80" aria-hidden="true"><polygon points="40,6 68,28 58,70 22,70 12,28" fill="${E(c)}"/><polygon points="40,6 68,28 40,38 12,28" fill="#fff" opacity=".38"/><polygon points="40,38 68,28 58,70" fill="#000" opacity=".2"/><polygon points="40,38 12,28 22,70" fill="#fff" opacity=".1"/><path d="M12 28L40 38L68 28M40 38L40 70" stroke="#fff" stroke-opacity=".35" fill="none"/></svg>`}
 function sigil(c){
+ if(c.kind==="major")return majorArt(c);
  const st='fill="none" stroke="#3a2a63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
  let g="";
  if(c.kind==="major"){const n=6+(c.n%8);let r="";for(let i=0;i<n;i++){const a=i*2*Math.PI/n;r+=`M${(40+20*Math.cos(a)).toFixed(1)} ${(50+20*Math.sin(a)).toFixed(1)}L${(40+32*Math.cos(a)).toFixed(1)} ${(50+32*Math.sin(a)).toFixed(1)}`}
@@ -246,22 +280,63 @@ function sigil(c){
  else{let p=[];for(let i=0;i<5;i++){const a=(-90+i*144)*Math.PI/180;p.push((40+20*Math.cos(a)).toFixed(1)+" "+(50+20*Math.sin(a)).toFixed(1))}
   g=`<circle cx="40" cy="50" r="27" ${st}/><path d="M${p.join("L")}Z" ${st}/>`}
  return `<svg viewBox="0 0 80 100" aria-hidden="true">${g}</svg>`}
+
+function majorArt(c){
+ const st='fill="none" stroke="#3a2a63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"',F='fill="#3a2a63"';
+ const ray=(cx,cy,r1,r2,n,o)=>{let p="";for(let i=0;i<n;i++){const a=i*2*Math.PI/n+(o||0);p+=`M${(cx+r1*Math.cos(a)).toFixed(1)} ${(cy+r1*Math.sin(a)).toFixed(1)}L${(cx+r2*Math.cos(a)).toFixed(1)} ${(cy+r2*Math.sin(a)).toFixed(1)}`}return p};
+ const star=(cx,cy,ro,ri,n)=>{let p=[];for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,r=i%2?ri:ro;p.push((cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1))}return "M"+p.join("L")+"Z"};
+ const pent=(cx,cy,r)=>{let p=[];for(let i=0;i<5;i++){const a=Math.PI/2+i*144*Math.PI/180;p.push((cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1))}return "M"+p.join("L")+"Z"};
+ const P=d=>`<path d="${d}" ${st}/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" ${f?F:st}/>`;
+ const A=[
+ /*0 Fool*/()=>C(62,20,7)+P(ray(62,20,10,15,8))+P("M4 80H46L52 94")+C(28,38,5)+P("M28 44V62M28 50L20 58M28 50L40 44M28 62L22 76M28 62L36 74M40 44L46 34")+C(46,32,3)+P("M56 82H68M58 82V88M66 82V88M68 78L72 74"),
+ /*1 Magician*/()=>P("M40 18C46 8 56 10 56 18C56 26 46 26 40 18C34 10 24 10 24 18C24 26 34 26 40 18Z")+C(40,36,5)+P("M40 42L28 74H52Z M52 48L60 28")+P("M14 80H66M20 80V94M60 80V94")+C(30,75,2.4,1)+C(40,75,2.4,1)+C(50,75,2.4,1),
+ /*2 Priestess*/()=>P("M12 14V94M24 14V94M56 14V94M68 14V94M10 14H26M54 14H70")+P("M45 24A8 8 0 1 1 36 24A6 6 0 1 0 45 24Z")+C(40,40,5)+P("M40 46L30 90H50Z M34 64L46 64"),
+ /*3 Empress*/()=>P(ray(40,26,10,15,12))+C(40,26,8)+C(40,50,9)+P("M40 59V80M32 70H48")+P("M14 94V62M14 70L9 65M14 78L19 73M66 94V62M66 70L61 65M66 78L71 73"),
+ /*4 Emperor*/()=>P("M18 24H62V94H18Z")+P("M16 30Q8 20 18 14M64 30Q72 20 62 14")+C(40,42,6)+P("M32 52H48V80H32Z M54 40V72")+C(54,36,3),
+ /*5 Hierophant*/()=>P("M12 22V94M68 22V94")+P("M56 8V72M48 16H64M50 24H62M52 32H60")+C(34,42,5)+P("M34 48L22 90H46Z")+P("M22 92H34M50 92H62"),
+ /*6 Lovers*/()=>C(40,16,5)+P("M40 22L16 40M40 22L64 40")+P(ray(40,16,9,13,8))+C(24,56,5)+P("M24 62V88M24 70L40 66L56 70")+C(56,56,5)+P("M56 62V88"),
+ /*7 Chariot*/()=>P("M20 14H60L56 26H24Z")+C(30,20,1.6,1)+C(40,20,1.6,1)+C(50,20,1.6,1)+C(40,38,5)+P("M40 44V54M24 54H56V76H24Z")+C(32,80,9)+P(ray(32,80,2,9,6))+C(50,84,5)+P("M10 76q4-8 8 0M62 76q4-8 8 0"),
+ /*8 Strength*/()=>P("M22 14C26 8 34 10 34 14C34 18 26 20 22 14C18 8 10 10 10 14C10 18 18 20 22 14Z")+C(24,34,5)+P("M24 40V78M24 52L46 62")+C(54,66,10)+P(ray(54,66,11,16,12))+C(51,64,1.4,1)+C(57,64,1.4,1)+P("M51 70Q54 73 57 70"),
+ /*9 Hermit*/()=>P("M8 94L26 72L44 94")+P("M34 22L22 92H50Z")+C(36,16,5)+P("M60 28V92M44 54L58 44")+P("M54 28H66V44H54Z")+P(star(60,36,4,1.6,4)),
+ /*10 Wheel*/()=>C(40,52,30)+C(40,52,20)+C(40,52,5)+P(ray(40,52,5,20,8))+P(ray(40,52,30,36,8,Math.PI/8)),
+ /*11 Justice*/()=>C(40,14,4)+P("M40 18V88M16 32H64M16 32V46M10 46H22M64 32V46M58 46H70M28 92H52"),
+ /*12 Hanged*/()=>P("M10 12H70M18 12V28M62 12V28")+P("M40 12V30M40 30V70M40 42L28 54M40 42L52 54")+C(40,76,6)+C(40,76,10),
+ /*13 Death*/()=>C(40,36,16)+C(34,34,3.5,1)+C(46,34,3.5,1)+P("M40 40L37 47H43ZM30 50V56M35 52V58M40 52V58M45 52V58M50 50V56")+P("M6 92H74M16 92V76M64 92V76M28 92A12 12 0 0 1 52 92"),
+ /*14 Temperance*/()=>C(40,16,5)+P("M40 22L14 38M40 22L66 38")+P("M14 54H30L28 66H16ZM50 72H66L64 84H52Z")+P("M29 56C40 52 40 66 54 72"),
+ /*15 Devil*/()=>P("M26 22Q20 8 30 10M54 22Q60 8 50 10")+C(40,42,20)+P(pent(40,42,13))+P("M28 76H52M22 76Q22 86 30 88M58 76Q58 86 50 88")+C(22,70,3)+C(58,70,3),
+ /*16 Tower*/()=>P("M28 30H52V92H28Z M26 30H54L50 18H30Z")+P("M36 44H44V52H36Z M36 64H44V72H36Z")+P("M64 10L54 34H62L52 56")+C(66,70,3)+C(14,64,3)+P("M60 86Q64 78 68 86M10 84Q14 76 18 84"),
+ /*17 Star*/()=>P(star(40,32,22,9,8))+P(star(14,16,5,2,4)+star(66,14,5,2,4)+star(10,50,4,1.6,4)+star(70,46,4,1.6,4))+P("M8 74Q16 68 24 74T40 74T56 74T72 74M8 86Q16 80 24 86T40 86T56 86T72 86"),
+ /*18 Moon*/()=>C(40,28,16)+P("M44 16A12 12 0 1 0 44 40A9 9 0 1 1 44 16Z")+P("M8 94V66H22V94M58 94V66H72V94M40 94L36 78L44 68L40 56")+P("M10 66V62H14V66M16 66V62H20V66M60 66V62H64V66M66 66V62H70V66"),
+ /*19 Sun*/()=>C(40,40,15)+P(ray(40,40,19,30,14))+C(34,38,1.6,1)+C(46,38,1.6,1)+P("M33 45Q40 51 47 45")+P("M6 88H74M6 80H74")+C(18,70,4)+C(62,70,4),
+ /*20 Judgement*/()=>C(40,16,5)+P("M40 22L16 34M40 22L64 34")+P("M46 20L70 12M70 8V20")+P("M8 50Q14 42 22 50Q30 42 38 50Q46 42 54 50Q62 42 72 50")+C(16,74,4)+P("M16 80V94M10 78L16 74")+C(40,78,4)+P("M40 84V94")+C(64,74,4)+P("M64 80V94M70 78L64 74"),
+ /*21 World*/()=>P("M40 8C12 8 10 92 40 92C70 92 68 8 40 8Z")+P("M40 16C20 16 20 84 40 84C60 84 60 16 40 16Z")+C(40,34,4)+P("M40 38V60M40 46L30 40M40 46L50 52M40 60L32 74M40 60L50 70")+C(8,8,3)+C(72,8,3)+C(8,92,3)+C(72,92,3)
+ ];
+ return `<svg viewBox="0 0 80 100" aria-hidden="true">${(A[c.n]||A[0])()}</svg>`}
 const BACK=`<svg viewBox="0 0 80 120" aria-hidden="true"><rect x="6" y="6" width="68" height="108" rx="6" fill="none" stroke="#dcbd72" stroke-opacity=".5"/><circle cx="40" cy="60" r="22" fill="none" stroke="#dcbd72" stroke-opacity=".7"/><path d="M40 30l5 24 24 6-24 6-5 24-5-24-24-6 24-6z" fill="#dcbd72" fill-opacity=".85"/></svg>`;
 function face(c,rev){return `<div class="face${rev?" rev":""}"><div class="in"><div class="top">${c.kind==="major"?ROM[c.n]:E(c.rank)}</div>${sigil(c)}<div class="nm">${E(c.name)}</div></div></div>`}
 function flip(c,rev,on,extra){return `<div class="fc${on?" on":""}" role="button" tabindex="0" aria-label="${on?E(c.name+(rev?", reversed":"")):"Face-down card, tap to flip"}" ${extra||""}><div class="fi"><div class="fb">${BACK}</div><div class="ff">${face(c,rev)}</div></div></div>`}
 function moon(){const syn=29.530588853,d=(Date.now()-Date.UTC(2000,0,6,18,14))/864e5,p=(((d%syn)+syn)%syn)/syn;
  const names=["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"];
  const i=Math.floor(p*8+.5)%8;return{p,i,name:names[i],lit:Math.round((1-Math.cos(2*Math.PI*p))/2*100),toNew:Math.round((1-p)*syn),toFull:Math.round((p<.5?.5-p:1.5-p)*syn)}}
+function moonWhen(n,w){return n<=0?w+" moon tonight.":n===1?w+" moon tomorrow.":w+" moon in "+n+" days."}
 function moonSvg(m){const r=15,k=Math.cos(2*Math.PI*m.p),rx=(r*Math.abs(k)).toFixed(1),wax=m.p<.5;
  const s1=wax?1:0,s2=wax?(k>0?0:1):(k>0?1:0);
  return `<svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="${r}" fill="#2a2257" stroke="#dcbd72" stroke-opacity=".5"/><path d="M19 ${19-r}A${r} ${r} 0 0 ${s1} 19 ${19+r}A${rx} ${r} 0 0 ${s2} 19 ${19-r}Z" fill="#f3e6c4"/></svg>`}
-function crystalFor(c){const o=S.crystals;let k;if(c.kind==="major")k=CRYSTALS[(c.n*5)%CRYSTALS.length].key;else k=SUITGEM[c.suit][c.n%2];return crystalBy(k)}
+const MAJGEM=["clear","citrine","moonstone","rose","garnet","lapis","rose","tigers","tigers","obsidian","aventurine","fluorite","labradorite","smoky","amazonite","tourmaline","obsidian","selenite","moonstone","citrine","amethyst","clear"];
+const MINGEM={wands:["carnelian","citrine","fluorite","tigers","garnet","citrine","tigers","carnelian","tourmaline","smoky","carnelian","garnet","citrine","tigers"],
+cups:["rose","rose","amazonite","smoky","moonstone","rose","amethyst","labradorite","citrine","rose","moonstone","amazonite","amethyst","lapis"],
+swords:["clear","fluorite","obsidian","selenite","tourmaline","amazonite","labradorite","clear","smoky","obsidian","fluorite","clear","lapis","lapis"],
+pentacles:["aventurine","fluorite","tigers","tourmaline","smoky","aventurine","amazonite","fluorite","citrine","aventurine","fluorite","tourmaline","aventurine","citrine"]};
+function crystalFor(c){const k=c.kind==="major"?MAJGEM[c.n]:MINGEM[c.suit][c.n];return crystalBy(k)||CRYSTALS[0]}
 function say(c,rev){return rev?c.rev:c.up}
 
 /* ---------- views ---------- */
 const TABS=[["today","Today",'<path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3.1L7 19l1.4-5.8L4 9.3l5.8-.7z"/>'],["draw","Draw",'<rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M12 8v6M9 11h6"/>'],["journal","Journal",'<path d="M6 4h12v16H6zM9 8h6M9 12h6"/>'],["crystals","Crystals",'<path d="M12 3l7 6-3 12H8L5 9z"/><path d="M5 9h14M12 3l-2 6 2 12 2-12z"/>'],["moon","Moon",'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>']];
 let tab=(location.hash||"").slice(1);if(!TABS.some(t=>t[0]===tab))tab="today";
-let D={spread:"one",cards:null,q:"",note:""};
+let D={spread:"one",cards:null,q:"",note:"",stage:"ask",picks:[]};
+const DRAFTKEY="tcj1_draft";
+try{const dr=JSON.parse(localStorage.getItem(DRAFTKEY)||"null");if(dr&&dr.cards&&Array.isArray(dr.cards)&&dr.cards.length&&dr.cards.every(x=>x&&x.id))D={spread:SPREADS[dr.spread]?dr.spread:"one",cards:dr.cards,q:dr.q||"",note:dr.note||"",chk:dr.chk,stage:"read",picks:[]}}catch(e){}
+function saveDraft(){try{if(D.cards&&D.cards.length)localStorage.setItem(DRAFTKEY,JSON.stringify({spread:D.spread,cards:D.cards,q:D.q,note:D.note,chk:D.chk}));else localStorage.removeItem(DRAFTKEY)}catch(e){}}
 let justPulled=false,filter="all",search="";
 const $=s=>document.querySelector(s);
 function greet(){const h=new Date().getHours();return h<5?"Late night":h<12?"Good morning":h<18?"Good afternoon":"Good evening"}
@@ -288,7 +363,7 @@ function setMoon(patch){const m=moon(),k=dkey();let e=S.moonlog.find(x=>x.id===k
 function viewMoon(){
  const m=moon(),ph=PHASES[m.i],cr=crystalBy(ph.g),e=S.moonlog.find(x=>x.id===dkey())||{};
  let h=`<header class="hd"><div><p class="eyebrow">${E(fmtDate(new Date()))}</p><h1>Moon journal</h1></div><div class="moon">${moonSvg(m)}<span>${m.name}</span></div></header>
- <section class="panel"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)">${m.name}, ${m.lit}% lit</div><h2 style="margin-top:4px">${E(ph.t)}</h2><p style="margin:0">${E(ph.x)}</p><div class="pair">${gem(cr.color)}<p><b>${E(cr.name)}</b> pairs well with tonight, ${E(cr.tag)}.</p></div><p class="mute" style="margin:10px 0 0;font-size:14px">Full moon in ${m.toFull} day${m.toFull===1?"":"s"}. New moon in ${m.toNew} day${m.toNew===1?"":"s"}.</p></section>
+ <section class="panel"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)">${m.name}, ${m.lit}% lit</div><h2 style="margin-top:4px">${E(ph.t)}</h2><p style="margin:0">${E(ph.x)}</p><div class="pair">${gem(cr.color)}<p><b>${E(cr.name)}</b> pairs well with tonight, ${E(cr.tag)}.</p></div><p class="mute" style="margin:10px 0 0;font-size:14px">${moonWhen(m.toFull,"Full")} ${moonWhen(m.toNew,"New")}</p></section>
  <h2 style="font-size:20px;margin-top:20px">How are you today?</h2><div class="chips" role="group" aria-label="Mood">${MOODS.map((n,i)=>`<button class="chip" data-act="mood" data-v="${i+1}" aria-pressed="${e.mood===i+1}">${n}</button>`).join("")}</div>
  <div class="chips"><button class="chip" data-act="ritual" aria-pressed="${!!e.done}">${e.done?"Ritual done":"I did tonight's ritual"}</button></div>
  <label for="mnote">A few words about today</label><textarea id="mnote" placeholder="What is on your mind? What did you notice?">${E(e.note||"")}</textarea>`;
@@ -349,7 +424,7 @@ const OPEN=["Mrrp.","Okay, look.","Ooh.","Hm, interesting.","Ears up.","Paws on 
 const CLOSE=["Just my opinion, but I am a cat.","Trust your gut. Mine is usually full of treats.","Drink some water.","I will be on the windowsill if you need me.","That is all. Back to napping.","Do one kind thing for yourself today.","I believe in you, and also in snacks.","Maybe write it in your journal."];
 const SUIT={wands:["Fire energy today. Go make something.","Wands are about sparks. Chase one, like a laser dot.","Busy, bold energy. Pick one project and pounce."],cups:["It is a feelings day. Be kind to yours.","Cups are about the heart. Say the true thing, softly.","Water energy. Let yourself feel it, then shake it off."],swords:["A thinking day. Work it out, then nap.","Swords are sharp and clear. Be honest, but gentle.","Brain day. Write the thoughts down so they stop circling."],pentacles:["A steady day. Small steps count.","Pentacles are about the real world. Tidy one thing.","Slow and sturdy wins. Think of a cat sitting on a warm rock."]};
 const MAJOR=["That is a big card, so pay attention today.","Major cards are the loud ones. Something here matters.","A major card! These are the ones the whole deck leans on."];
-const REVS=["It came up reversed, which just means slow down and check in with yourself.","Reversed, so it is a gentle warning, not a bad omen.","Upside down means look at the inside version of this."];
+const REVSAY=["It came up reversed, which just means slow down and check in with yourself.","Reversed, so it is a gentle warning, not a bad omen.","Upside down means look at the inside version of this."];
 const SPEC={m13:["Death is not scary. It just means something is ending so something new can start.","Death card! Do not panic. It is about endings that make room."],m16:["The Tower is a big shake-up, but it clears space. I will stay close.","The Tower. Rough, but it only knocks down what was not holding."],m15:["The Devil is about feeling stuck. You can always take your power back."],m17:["The Star! Hope and healing. Good sign."],m19:["The Sun! A plain happy card. Go enjoy it."],m0:["The Fool! A fresh start. Be brave and a little silly."],m2:["The High Priestess. Be quiet and listen. Cats are experts."],m18:["The Moon. Things look strange in the dark, so wait for the light."]};
 const MOODL={1:["Rough day? I am right here. Pet me as long as you like.","Low day. You do not have to fix it. Just sit with me.","Hard days end. Until then, blanket, cat, tea."],2:["Meh days happen. Maybe do the small ritual on the Moon tab, then come back and I will sit on your lap.","A so-so day. Try one tiny thing that feels nice.","Not great, not terrible. I am here either way."]};
 const TIMEL={m:["Good morning. Pull your card and I will tell you what I think.","Early bird? I prefer second breakfast. Pull a card?","Morning! The day is a blank page. Card first?"],d:["Hi. Pull your card and I will tell you what I think.","Afternoon stretch time. Then a card, maybe.","I saved you a sunny spot. Pull a card when you are ready."],e:["Good evening. Pull a card and let us see how the day lands.","Evening is the best time for cards. Cozy lights, quiet.","Welcome back. Tell me how it went, with a card."],n:["You are up late. Pull a card, then get some sleep.","Quiet night. Good time for a card, and then bed.","The night shift cats are out. One card, then rest."]};
@@ -377,7 +452,7 @@ function catSay(r){
   const spc=SPEC[c.id];
   s+=spc?pk(spc,"sp"+sd):"You pulled "+c.name+", "+say(c,rev)+".";
   if(!spc){if(c.kind==="major")s+=" "+pk(MAJOR,"mj"+sd);else s+=" "+pk(SUIT[c.suit],"su"+sd)}
-  if(rev)s+=" "+pk(REVS,"rv"+sd);
+  if(rev)s+=" "+pk(REVSAY,"rv"+sd);
   if(sp)s+=" "+sp;
   if(e&&e.mood>=4)s+=" I can tell it is a good day.";
   s+=" "+pk(CLOSE,"cl"+sd,1)}
@@ -407,16 +482,25 @@ function viewToday(){
  return h}
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
+
+function chime(big){try{if(!S.fx)return;const c=audio();if(!c)return;const t=c.currentTime,notes=big?[523,659,784]:[660];notes.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t+i*.12);g.gain.exponentialRampToValueAtTime(.12,t+i*.12+.03);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+.6);o.connect(g);g.connect(master);o.start(t+i*.12);o.stop(t+i*.12+.65)})}catch(e){}}
+function buzz(ms){try{if(S.fx&&navigator.vibrate)navigator.vibrate(ms||15)}catch(e){}}
+function stg(){return D.stage||(D.cards?"read":"ask")}
+function allOn(){return !!(D.cards&&D.cards.length&&D.cards.every(x=>x.on))}
 function viewDraw(){
- const sp=SPREADS[D.spread];
+ const sp=SPREADS[D.spread]||SPREADS.one,st=stg(),n=sp.pos.length;
  let h=`<header class="hd"><div><p class="eyebrow">Ask the cards</p><h1>Draw a spread</h1></div></header><div class="chips" role="group" aria-label="Spread">`;
- for(const k in SPREADS)h+=`<button class="chip" data-act="spread" data-k="${k}" aria-pressed="${D.spread===k}">${SPREADS[k].n}</button>`;
- h+=`</div><div class="btns" style="margin:4px 0 0"><button class="btn ghost small" data-act="deck">Browse the deck (${Object.keys(pulledCounts()).length} of ${DECK.length} pulled)</button></div><label for="q">Your question (optional)</label><input type="text" id="q" maxlength="140" placeholder="What do I need to know about..." value="${E(D.q)}">
- <div class="btns"><button class="btn" data-act="draw">${D.cards?"Shuffle again":"Shuffle and draw"}</button></div>`;
- if(D.cards){h+=`<div class="slots n${D.cards.length}" style="grid-template-columns:repeat(${D.cards.length},1fr)">`;
+ for(const k in SPREADS)h+=`<button class="chip" data-act="spread" data-k="${k}" aria-pressed="${D.spread===k}">${E(SPREADS[k].n)}</button>`;
+ h+=`<button class="chip" data-act="mkspread">+ Make a spread</button></div><div class="btns" style="margin:4px 0 0"><button class="btn ghost small" data-act="deck">Browse the deck (${Object.keys(pulledCounts()).length} of ${DECK.length} pulled)</button></div><label for="q">Your question (optional)</label><input type="text" id="q" maxlength="140" placeholder="What do I need to know about..." value="${E(D.q)}">`;
+ if(st==="ask")h+=`<div class="btns"><button class="btn" data-act="draw">Shuffle and draw</button></div><p class="tap">Think of your question, then shuffle.</p>`;
+ else if(st==="shuf")h+=`<div class="shuf"><i></i><i></i><i></i><i></i></div><p class="wait">Shuffling...</p>`;
+ else if(st==="pick"){const left=n-(D.picks||[]).length;h+=`<p class="tap" id="pickmsg">Tap ${left} card${left===1?"":"s"} that call to you.</p><div class="fan" id="fan">`;
+  for(let i=0;i<21;i++){const gone=(D.picks||[]).includes(i);h+=`<button class="pk${gone?" gone":""}" data-act="pick" data-i="${i}" aria-label="Face-down card ${i+1}" style="--r:${((i-10)*3).toFixed(1)}deg;--y:${(Math.abs(i-10)*1.2).toFixed(1)}px"><span class="fb">${BACK}</span></button>`}
+  h+=`</div>`}
+ else{h+=`<div class="slots n${D.cards.length}" style="grid-template-columns:repeat(${D.cards.length},1fr)">`;
   D.cards.forEach((x,i)=>{const c=byId(x.id);h+=`<div class="slot">${E(sp.pos[i])}${flip(c,x.rev,x.on,'data-act="flipcard" data-i="'+i+'"')}</div>`});
-  h+=`</div><div id="readout"></div><label for="dnote">Notes</label><textarea id="dnote" placeholder="What stands out? How does it fit your question?">${E(D.note)}</textarea><label style="margin-top:14px">Remind me to look back at this</label><div class="chips" role="group" aria-label="Look back">${[[0,"No thanks"],[1,"Tomorrow"],[7,"In a week"],[30,"In a month"]].map(o=>`<button class="chip" data-act="chk" data-k="${o[0]}" aria-pressed="${(D.chk===undefined?7:D.chk)===o[0]}">${o[1]}</button>`).join("")}</div><div class="btns"><button class="btn" data-act="saveread">Save to journal</button></div>`}
- else h+=`<p class="tap">Think of your question, then shuffle.</p>`;
+  const ready=allOn();
+  h+=`</div><p class="tap" id="flipmsg">${ready?"":"Tap each card to turn it over."}</p><div id="readout"></div><label for="dnote">Notes</label><textarea id="dnote" placeholder="What stands out? How does it fit your question?">${E(D.note)}</textarea><label style="margin-top:14px">Remind me to look back at this</label><div class="chips" role="group" aria-label="Look back">${[[0,"No thanks"],[1,"Tomorrow"],[7,"In a week"],[30,"In a month"]].map(o=>`<button class="chip" data-act="chk" data-k="${o[0]}" aria-pressed="${(D.chk===undefined?7:D.chk)===o[0]}">${o[1]}</button>`).join("")}</div><div class="btns"><button class="btn" id="svbtn" data-act="saveread" ${ready?"":"disabled"}>Save to journal</button><button class="btn ghost" id="shbtn" data-act="sharepic" ${ready?"":"disabled"}>Make a picture to share</button><button class="btn ghost small" data-act="draw">Shuffle again</button></div>`}
  return h}
 function readout(){const sp=SPREADS[D.spread];const box=$("#readout");if(!box||!D.cards)return;
  box.innerHTML=D.cards.map((x,i)=>{if(!x.on)return"";const c=byId(x.id);return `<div class="panel meaning" style="margin:10px 0"><div class="o">${E(sp.pos[i])}, ${x.rev?"reversed":"upright"}</div><h3 style="font-size:22px">${E(c.name)}</h3><p style="margin:4px 0 0">${E(cap(say(c,x.rev)))}.</p></div>`}).join("")+catRead()}
@@ -444,7 +528,7 @@ function viewJournal(){
  ${segHtml()}${jv==="dream"?dreamForm():""}
  ${jv==="board"?boardHtml():jv==="stats"?statsHtml():`<label for="search" style="margin-top:0">Search</label><input type="text" id="search" placeholder="A card, a question, a word from your notes" value="${E(search)}"><div id="list"></div>`}
  <section class="panel"><h2 style="font-size:20px">Keep your journal safe</h2><p class="mute" style="margin:0 0 8px">Your journal lives only on this phone. Copy a backup and paste it somewhere safe, like Notes or a message to yourself. ${S.lastBackup?"Last backup: "+E(dshort(S.lastBackup))+".":"No backup yet."}</p><div class="btns"><button class="btn small" data-act="backup">Copy backup</button><button class="btn ghost small" data-act="restoreopen">Restore from backup</button></div><div id="bkbox"></div></section>
- <div class="btns" style="margin-top:20px"><button class="btn ghost small" data-act="copyall">Copy my journal</button><button class="btn ghost small" data-act="norev">Reversed cards: ${S.noRev?"off":"on"}</button><button class="btn ghost small" data-act="rename">Change my name</button></div><div id="copybox"></div>`;
+ <div class="btns" style="margin-top:20px"><button class="btn ghost small" data-act="copyall">Copy my journal</button><button class="btn ghost small" data-act="norev">Reversed cards: ${S.noRev?"off":"on"}</button><button class="btn ghost small" data-act="rename">Change my name</button><button class="btn ghost small" data-act="settings">Settings</button></div><div id="copybox"></div>`;
  return h}
 let jv="read",DR={title:"",text:"",feel:"",card:true},dreamMsg="";
 const FEELS=["Peaceful","Happy","Weird","Confusing","Sad","Scary"];
@@ -584,7 +668,7 @@ function viewCrystals(){
  [["all","All"],["own","Mine"],["wish","Wishlist"]].forEach(f=>h+=`<button class="chip" data-act="filter" data-k="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]}</button>`);
  h+=`</div><div class="grid">`;
  allCrystals().forEach(c=>{const st=(S.crystals[c.key]||{}).status;if(filter!=="all"&&st!==filter)return;
-  h+=`<button class="tile${st==="own"?" own":""}${st?"":" dim"}" data-act="crystal" data-k="${E(c.key)}">${st?`<i>${st==="own"?"Mine":"Wish"}</i>`:""}${gem(c.color)}<span>${E(c.name)}</span></button>`});
+  h+=`<button class="tile${st==="own"?" own":""}${st?"":" dim"}" data-act="crystal" data-k="${E(c.key)}">${st?`<i>${st==="own"?"Mine":"Wish"}</i>`:""}${(S.crystals[c.key]||{}).note?`<b class="nt" aria-label="Has a note">&#9998;</b>`:""}${gem(c.color)}<span>${E(c.name)}</span></button>`});
  h+=`<button class="tile dim" data-act="addcrystal"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 20v40M20 40h40" stroke="#dcbd72" stroke-width="4" stroke-linecap="round"/></svg><span>Add your own</span></button></div>`;
  if(filter!=="all"&&!Object.values(S.crystals).some(c=>c.status===filter))h+=`<p class="mute">Nothing here yet. Tap a crystal and mark it.</p>`;
  return h}
@@ -611,6 +695,94 @@ function go(t){tab=t;try{history.replaceState(null,"","#"+t)}catch(e){}render();
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)}
 function draw(n){const pool=DECK.slice(),out=[];for(let i=0;i<n;i++){const j=Math.floor(Math.random()*pool.length);out.push({id:pool.splice(j,1)[0].id,rev:!S.noRev&&Math.random()<.3,on:false})}return out}
 
+
+/* ---------- share picture ---------- */
+let SHAREBLOB=null;
+function wrapText(ctx,txt,x,y,w,lh){const words=String(txt).split(/\s+/);let line="";for(const wd of words){const t=line?line+" "+wd:wd;if(ctx.measureText(t).width>w&&line){ctx.fillText(line,x,y);line=wd;y+=lh}else line=t}if(line){ctx.fillText(line,x,y);y+=lh}return y}
+function svgImg(svg,color){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ').replace(/#3a2a63/g,color))})}
+async function sharePicture(){
+ if(!allOn())return;const sp=SPREADS[D.spread]||SPREADS.one,n=D.cards.length;
+ const per0=n>3?3:n,cw0=n===1?420:n===2?340:290,rows0=Math.ceil(n/per0),cv=document.createElement("canvas");cv.width=1080;cv.height=240+((D.q&&D.q.trim())?140:0)+rows0*(Math.round(cw0*1.5)+110)+70;const x=cv.getContext("2d"),css=getComputedStyle(document.body);
+ const ink=(css.getPropertyValue("--ink")||"#16102e").trim(),gold=(css.getPropertyValue("--gold")||"#dcbd72").trim(),glow=(css.getPropertyValue("--glow")||"#4a2f8f").trim(),txt=(css.getPropertyValue("--text")||"#f1ebff").trim(),mute=(css.getPropertyValue("--mute")||"#b9acd9").trim();
+ const g=x.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,glow);g.addColorStop(1,ink);x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);
+ x.textAlign="center";x.fillStyle=gold;x.font="italic 64px Georgia, serif";x.fillText("My tarot reading",540,120);
+ x.fillStyle=mute;x.font="30px Georgia, serif";x.fillText(new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}),540,170);
+ let y=230;if(D.q&&D.q.trim()){x.fillStyle=txt;x.font="italic 36px Georgia, serif";y=wrapText(x,"\u201C"+D.q.trim()+"\u201D",540,y,880,46)+10}
+ const per=n>3?3:n,cw=n===1?420:n===2?340:290,ch=Math.round(cw*1.5),gap=40,rows=Math.ceil(n/per);
+ for(let r=0;r<rows;r++){const inRow=Math.min(per,n-r*per),tw=inRow*cw+(inRow-1)*gap;let cx=(1080-tw)/2;const cy=y+r*(ch+110);
+  for(let j=0;j<inRow;j++){const i=r*per+j,card=D.cards[i],c=byId(card.id);
+   x.fillStyle="#f4ead2";x.strokeStyle=gold;x.lineWidth=6;x.beginPath();x.roundRect?x.roundRect(cx,cy,cw,ch,22):x.rect(cx,cy,cw,ch);x.fill();x.stroke();
+   const im=await svgImg(sigil(c),"#3a2a63");x.save();x.translate(cx+cw/2,cy+ch*.47);if(card.rev)x.rotate(Math.PI);if(im)x.drawImage(im,-cw*.3,-ch*.3,cw*.6,ch*.6);x.restore();
+   x.fillStyle="#3a2a63";x.font="bold "+Math.round(cw*.09)+"px Georgia, serif";x.textAlign="center";x.fillText(c.kind==="major"?ROM[c.n]:c.rank,cx+cw/2,cy+ch*.09);
+   x.font=Math.round(cw*.085)+"px Georgia, serif";x.fillText(c.name+(card.rev?" (reversed)":""),cx+cw/2,cy+ch*.94,cw-24);
+   x.fillStyle=gold;x.font="28px Georgia, serif";x.fillText(sp.pos[i],cx+cw/2,cy+ch+40);
+   x.fillStyle=txt;x.font="24px Georgia, serif";x.fillText(card.rev?"reversed":"upright",cx+cw/2,cy+ch+74);
+   cx+=cw+gap}}
+ x.fillStyle=mute;x.font="italic 26px Georgia, serif";x.textAlign="center";x.fillText("Tarot and crystal journal",540,cv.height-40);
+ const url=cv.toDataURL("image/png");SHAREBLOB=null;
+ try{await new Promise(r=>cv.toBlob(b=>{SHAREBLOB=b;r()},"image/png"))}catch(e){}
+ openSheet(`<h2>Your reading</h2><img class="sharepic" src="${url}" alt="Picture of your tarot reading"><p class="mute" style="font-size:13px">If a button does nothing on your phone, press and hold the picture to save or share it.</p><div class="btns"><button class="btn small" data-act="sharego">Share</button><button class="btn ghost small" data-act="sharecopy">Copy picture</button><button class="btn ghost small" data-act="close">Close</button></div>`)}
+async function shareGo(){try{if(!SHAREBLOB)throw 0;const f=new File([SHAREBLOB],"my-reading.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"My tarot reading"});return}throw 0}catch(e){if(e&&e.name==="AbortError")return;toast("Press and hold the picture to save it")}}
+async function shareCopy(){try{if(!SHAREBLOB)throw 0;await navigator.clipboard.write([new ClipboardItem({"image/png":SHAREBLOB})]);toast("Picture copied")}catch(e){toast("Press and hold the picture to save it")}}
+
+/* ---------- themes, rooms, unlocks ---------- */
+function bestStreak(){const ks=[...new Set(S.readings.filter(r=>/^d-\d{4}-\d{2}-\d{2}$/.test(r.id)).map(r=>r.id.slice(2)))].sort();let best=0,run=0,prev=null;ks.forEach(k=>{const [y,m,d]=k.split("-").map(Number),t=Date.UTC(y,m-1,d)/864e5;run=(prev!==null&&t-prev===1)?run+1:1;prev=t;if(run>best)best=run});return best}
+const THEMES=[["purple","Midnight purple",0,"#5b3fb0"],["rose","Rose",3,"#ffb3c8"],["forest","Forest",7,"#9fd8b8"]];
+const ROOMS=[["none","No room",0],["stars","Starry night",5],["garden","Moon garden",10],["library","Cozy library",21]];
+function applyTheme(){const b=bestStreak(),t=THEMES.find(x=>x[0]===S.theme);document.body.dataset.theme=(t&&b>=t[2]&&t[0]!=="purple")?t[0]:""}
+function roomHtml(){const r=ROOMS.find(x=>x[0]===S.room);if(!r||r[0]==="none"||bestStreak()<r[2])return"";
+ if(r[0]==="stars"){let d="";for(let i=0;i<30;i++)d+=`<circle cx="${(hsh("sx"+i)%300)}" cy="${(hsh("sy"+i)%70)+4}" r="${(i%4)?0.9:1.6}" fill="#f3e6c4"/>`;
+  return `<div class="room" style="background:linear-gradient(#150f3a,#33266e)"><svg viewBox="0 0 300 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}<path d="M240 14A14 14 0 1 0 240 42A11 11 0 1 1 240 14Z" fill="#f3e6c4"/><path d="M0 84Q60 60 120 76T300 66V84Z" fill="#0c0825"/></svg></div>`}
+ if(r[0]==="garden"){let f="";[[30,60],[70,68],[110,58],[170,66],[210,60],[260,68]].forEach((p,i)=>f+=`<path d="M${p[0]} 84V${p[1]}" stroke="#4f8a5b" stroke-width="2"/><circle cx="${p[0]}" cy="${p[1]-3}" r="6" fill="${["#ffb3c8","#dcbd72","#c7a6ff"][i%3]}"/>`);
+  return `<div class="room" style="background:linear-gradient(#1b2a4a,#2d5a4a)"><svg viewBox="0 0 300 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="236" cy="22" r="12" fill="#f3e6c4"/>${f}</svg></div>`}
+ let b="";for(let i=0;i<14;i++)b+=`<rect x="${10+i*20}" y="${14+(i%3)*4}" width="14" height="${50-(i%3)*4}" fill="${["#8a5a44","#5a3a2a","#a9774f","#6b4a5c"][i%4]}"/>`;
+ return `<div class="room" style="background:linear-gradient(#2a1a12,#4a2e20)"><svg viewBox="0 0 300 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" y="66" width="300" height="18" fill="#2a1a12"/>${b}<circle cx="270" cy="30" r="8" fill="#f0c987" opacity=".8"/></svg></div>`}
+const _viewToday=viewToday;viewToday=function(){return roomHtml()+_viewToday()};
+function settingsSheet(){const b=bestStreak();
+ openSheet(`<h2>Settings</h2><p class="mute" style="margin:0">Your best run of daily cards is <b style="color:var(--gold)">${b}</b> day${b===1?"":"s"} in a row. Keep pulling a card each day to unlock more.</p>
+ <label>Theme</label><div class="chips" role="group" aria-label="Theme">${THEMES.map(t=>b>=t[2]?`<button class="chip" data-act="theme" data-k="${t[0]}" aria-pressed="${S.theme===t[0]}"><span class="th" style="background:${t[3]}"></span>${t[1]}</button>`:`<button class="chip lk" disabled><span class="th" style="background:${t[3]}"></span>${t[1]}, ${t[2]} days</button>`).join("")}</div>
+ <label>Room on the Today screen</label><div class="chips" role="group" aria-label="Room">${ROOMS.map(r=>b>=r[2]?`<button class="chip" data-act="room" data-k="${r[0]}" aria-pressed="${S.room===r[0]}">${r[1]}</button>`:`<button class="chip lk" disabled>${r[1]}, ${r[2]} days</button>`).join("")}</div>
+ <label>Sounds and buzzing</label><div class="chips"><button class="chip" data-act="fx" aria-pressed="${!!S.fx}">${S.fx?"On":"Off"}</button></div>
+ <label>PIN for your journal</label><p class="mute" style="font-size:13px;margin:0 0 6px">${S.pin?"A PIN is on.":"No PIN yet."} It keeps curious people out. It is not secret code.</p>
+ <div style="display:flex;gap:8px"><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="pinnew" class="pin" placeholder="0000" autocomplete="off"><button class="btn small" data-act="setpin">${S.pin?"Change":"Set PIN"}</button></div>${S.pin?`<div class="btns"><button class="btn ghost small" data-act="nopin">Turn PIN off</button></div>`:""}
+ <div class="btns"><button class="btn ghost small" data-act="close">Close</button></div>`)}
+
+/* ---------- custom spreads ---------- */
+function spreadSheet(){
+ openSheet(`<h2>Make your own spread</h2><label for="sn">Name</label><input type="text" id="sn" maxlength="30" placeholder="My Monday spread"><p class="mute" style="font-size:13px;margin:8px 0 0">Name each card position. Leave extras blank. You can use up to six.</p>${[1,2,3,4,5,6].map(i=>`<input type="text" class="sp" maxlength="24" placeholder="Card ${i}${i===1?" (for example, Today)":""}" style="margin-top:6px">`).join("")}
+ <div class="btns"><button class="btn small" data-act="savespread">Add it</button><button class="btn ghost small" data-act="close">Cancel</button></div>
+ ${S.spreads.length?`<label>Your spreads</label>${S.spreads.map(x=>`<div class="setrow"><span style="flex:1">${E(x.n)} (${x.pos.length})</span><button class="btn ghost small" data-act="delspread" data-k="${E(x.id)}">Delete</button></div>`).join("")}`:""}`)}
+
+/* ---------- PIN lock ---------- */
+let UNLOCK=false;const pinHash=p=>hsh("tcj-pin-"+p);
+const _viewJournal=viewJournal;viewJournal=function(){if(S.pin&&!UNLOCK)return `<header class="hd"><div><p class="eyebrow">Private</p><h1>Journal</h1></div></header><div class="lockbox"><p class="mute">Enter your 4 digit PIN.</p><input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" id="pinin" class="pin" autocomplete="off" placeholder="0000"><div class="btns" style="justify-content:center"><button class="btn ghost small" data-act="forgotpin">I forgot my PIN</button></div></div>`;return _viewJournal()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.pin)UNLOCK=false});
+
+/* ---------- backup and restore ---------- */
+function backupText(){S.lastBackup=Date.now();save();return JSON.stringify({app:"tcj",v:1,saved:Date.now(),data:S})}
+function doRestore(text){try{const o=JSON.parse(String(text).trim());if(!o||o.app!=="tcj"||!o.data||typeof o.data!=="object")throw 0;const d=o.data;let n=0;
+ const arr=k=>Array.isArray(d[k])?d[k]:[];
+ const have=new Map(S.readings.map(r=>[r.id,r]));
+ arr("readings").forEach(x=>{if(!x||!x.id||!Array.isArray(x.cards)||!x.cards.every(c=>c&&byId(c.id)))return;const mine=have.get(x.id);
+  if(!mine){S.readings.push(x);have.set(x.id,x);n++}
+  else if(x.note&&String(x.note).trim()&&x.note!==mine.note){const a=String(mine.note||"").trim();if(!a)mine.note=x.note;else if(!a.includes(String(x.note).trim())){mine.note=a+"\n\nFrom my backup: "+String(x.note).trim();}n++}});
+ const hm=new Set(S.moonlog.map(x=>x.id));arr("moonlog").forEach(x=>{if(x&&x.id&&!hm.has(x.id)&&typeof x.phase==="number"){S.moonlog.push(x);n++}});
+ const hc=new Set(S.custom.map(x=>x.key));arr("custom").forEach(x=>{if(x&&x.key&&!hc.has(x.key)&&typeof x.name==="string"&&typeof x.color==="string"){S.custom.push(x);n++}});
+ for(const ck in (d.crystals||{})){const v=d.crystals[ck];if(!v||typeof v!=="object")continue;const mine=S.crystals[ck];if(!mine){S.crystals[ck]=v;n++}else if(v.note&&!mine.note){mine.note=v.note;n++}}
+ const hd=new Set(S.dreams.map(x=>x.id));arr("dreams").forEach(x=>{if(x&&x.id&&!hd.has(String(x.id))&&typeof x.ts==="number"){S.dreams.push({id:String(x.id),ts:x.ts,title:String(x.title||"").slice(0,60),text:String(x.text||"").slice(0,5000),feel:FEELS.includes(x.feel)?x.feel:"",phase:(x.phase|0)%8,card:x.card&&byId(x.card.id)?{id:x.card.id,rev:!!x.card.rev}:null});n++}});
+ if(d.board&&Array.isArray(d.board.items)&&!S.board.items.length){S.board.title=String(d.board.title||S.board.title).slice(0,50);S.board.bg=BGS[d.board.bg]?d.board.bg:"night";d.board.items.slice(0,24).forEach(x=>{if(!x||typeof x.ref!=="string")return;const ok=x.kind==="card"?!!byId(x.ref):x.kind==="crystal"?!!crystalBy(x.ref):x.kind==="word"?true:x.kind==="color"?/^#[0-9a-f]{6}$/i.test(x.ref):x.kind==="cat"||(x.kind==="sticker"&&STK.some(s=>s.k===x.ref));if(ok){S.board.items.push({kind:x.kind,ref:x.ref.slice(0,40),rev:!!x.rev});n++}})}
+ if(S.outfit==="auto"&&OUTFITS.some(o=>o.k===d.outfit))S.outfit=d.outfit;
+ if(d.stickers&&typeof d.stickers==="object")for(const sk in d.stickers)if(STK.some(s=>s.k===sk)&&!S.stickers[sk]){S.stickers[sk]=1;n++}
+ if(!S.name&&typeof d.name==="string")S.name=d.name.slice(0,30);
+ if(!S.cat&&d.cat&&typeof d.cat==="object"&&typeof d.cat.name==="string")S.cat={name:d.cat.name.slice(0,20),color:CATS.some(c=>c.k===d.cat.color)?d.cat.color:"night"};
+ if(d.treas&&typeof d.treas==="object"){S.treas=S.treas||{};for(const ti in d.treas){const cn=+d.treas[ti];if(TREAS[ti]&&cn>0)S.treas[ti]=Math.max(S.treas[ti]||0,Math.min(cn,99))}}
+ if((d.pets|0)>(S.pets|0))S.pets=d.pets|0;
+ if(d.fish&&typeof d.fish==="object"){S.fish=S.fish||{day:"",casts:0,golden:0,total:0};S.fish.total=Math.max(S.fish.total|0,Math.min(d.fish.total|0,9999));S.fish.golden=Math.max(S.fish.golden|0,Math.min(d.fish.golden|0,9999))}
+ if(Array.isArray(d.catches)){S.catches=S.catches||[];const hk=new Set(S.catches.map(c=>c.ts+"|"+c.k));d.catches.forEach(c=>{if(c&&typeof c.ts==="number"&&typeof c.k==="string"&&!hk.has(c.ts+"|"+c.k)){S.catches.push({ts:c.ts,k:c.k.slice(0,30)});n++}});S.catches.sort((a,b)=>b.ts-a.ts);if(S.catches.length>60)S.catches.length=60}
+ if(!S.gift&&d.gift&&typeof d.gift==="object"&&typeof d.gift.day==="string")S.gift={day:d.gift.day.slice(0,12),idx:d.gift.idx|0};
+ const hs=new Set(S.spreads.map(x=>x.id));arr("spreads").forEach(x=>{if(x&&typeof x.id==="string"&&!hs.has(x.id)&&typeof x.n==="string"&&Array.isArray(x.pos)&&x.pos.length&&x.pos.length<=6){const sp={id:x.id.slice(0,24),n:x.n.slice(0,30),pos:x.pos.map(p=>String(p).slice(0,24))};S.spreads.push(sp);SPREADS[sp.id]={n:sp.n,pos:sp.pos,custom:true};n++}});
+ save();applyTheme();render();toast(n?"Restored "+n+" things":"Nothing new to restore")}catch(err){toast("That does not look like a backup")}}
+
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-act]");if(!t){if(e.target.id==="sheet")closeSheet();return}
@@ -618,10 +790,13 @@ document.addEventListener("click",e=>{
  if(a==="tab")go(k);
  else if(a==="name"){const v=$("#nameIn").value.trim();if(v){S.name=v;save();render()}}
  else if(a==="pull"){const c=DECK[Math.floor(Math.random()*DECK.length)];S.readings.push({id:"d-"+dkey(),ts:Date.now(),spread:"daily",q:"",note:"",cards:[{id:c.id,rev:!S.noRev&&Math.random()<.3}]});save();justPulled=true;render()}
- else if(a==="spread"){D={spread:k,cards:null,q:$("#q").value,note:""};render()}
- else if(a==="draw"){D.q=$("#q").value;D.note="";D.cards=draw(SPREADS[D.spread].pos.length);render()}
- else if(a==="flipcard"){const x=D.cards[+t.dataset.i];x.on=true;t.classList.add("on");t.setAttribute("aria-label",byId(x.id).name+(x.rev?", reversed":""));readout()}
- else if(a==="saveread"){const sp=SPREADS[D.spread];S.readings.push({id:"r-"+Date.now(),ts:Date.now(),spread:D.spread,due:(D.chk===undefined?7:D.chk)?Date.now()+(D.chk===undefined?7:D.chk)*DAY:0,q:D.q.trim(),note:$("#dnote").value.trim(),cards:D.cards.map((x,i)=>({id:x.id,rev:x.rev,pos:sp.pos[i]}))});save();D={spread:D.spread,cards:null,q:"",note:""};toast("Saved to your journal");go("journal")}
+ else if(a==="spread"){D={spread:k,cards:null,q:$("#q").value,note:"",stage:"ask",picks:[]};saveDraft();render()}
+ else if(a==="draw"){const q=$("#q")?$("#q").value:D.q;D.q=q;D.note="";D.cards=null;D.picks=[];D.deck=draw(DECK.length);D.stage="shuf";saveDraft();chime(false);buzz([20,40,20]);render();setTimeout(()=>{if(D.stage==="shuf"){D.stage="pick";if(tab==="draw")render()}},1700)}
+ else if(a==="pick"){const i=+t.dataset.i;if(!D.picks)D.picks=[];if(D.picks.includes(i))return;const n=SPREADS[D.spread].pos.length;D.picks.push(i);t.classList.add("gone");chime(false);buzz(12);
+  if(D.picks.length>=n){D.cards=D.picks.map((_,j)=>D.deck[j]);D.picks=[];D.stage="read";saveDraft();render()}else{const m=$("#pickmsg"),left=n-D.picks.length;if(m)m.textContent="Tap "+left+" card"+(left===1?"":"s")+" that call to you."}}
+ else if(a==="flipcard"){const x=D.cards[+t.dataset.i];if(!x.on){chime(false);buzz(10)}x.on=true;t.classList.add("on");t.setAttribute("aria-label",byId(x.id).name+(x.rev?", reversed":""));readout();saveDraft();
+  if(allOn()){const sb=$("#svbtn"),hb=$("#shbtn"),fm=$("#flipmsg");if(sb)sb.disabled=false;if(hb)hb.disabled=false;if(fm)fm.textContent="";chime(true);buzz([15,30,15])}}
+ else if(a==="saveread"){if(!allOn()){toast("Turn over every card first");return}const sp=SPREADS[D.spread];S.readings.push({id:"r-"+Date.now(),ts:Date.now(),spread:D.spread,due:(D.chk===undefined?7:D.chk)?Date.now()+(D.chk===undefined?7:D.chk)*DAY:0,q:D.q.trim(),note:$("#dnote").value.trim(),cards:D.cards.map((x,i)=>({id:x.id,rev:x.rev,pos:sp.pos[i]}))});save();D={spread:D.spread,cards:null,q:"",note:"",stage:"ask",picks:[]};saveDraft();toast("Saved to your journal");go("journal")}
  else if(a==="del"){if(t.dataset.arm){S.readings=S.readings.filter(r=>r.id!==t.dataset.id);save();render()}else{t.dataset.arm=1;t.textContent="Tap again to delete";setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent="Delete"}},3000)}}
  else if(a==="copyall"){const txt=S.readings.slice().sort((a,b)=>a.ts-b.ts).map(r=>new Date(r.ts).toLocaleDateString()+"\n"+entryText(r)+(r.q?"\nQuestion: "+r.q:"")+(r.note?"\nNotes: "+r.note:"")).join("\n\n")||"No readings yet.";
   const show=()=>{$("#copybox").innerHTML=`<label for="cb">Select all and copy</label><textarea id="cb" readonly>${E(txt)}</textarea>`;const cb=$("#cb");cb.focus();cb.select()};
@@ -633,7 +808,7 @@ document.addEventListener("click",e=>{
  else if(a==="close")closeSheet();
  else if(a==="mood"){setMoon({mood:+t.dataset.v});render()}
  else if(a==="ritual"){const e=S.moonlog.find(x=>x.id===dkey());setMoon({done:!(e&&e.done)});render()}
- else if(a==="chk"){D.chk=+k;render()}
+ else if(a==="chk"){D.chk=+k;saveDraft();render()}
  else if(a==="lookback"){const r=S.readings.find(x=>x.id===t.dataset.id);if(r){r.due=Date.now()+7*DAY;save();toast("I will remind you in a week");render()}}
  else if(a==="out"){const r=S.readings.find(x=>x.id===t.dataset.id);if(r){r.outcome={r:t.dataset.v,ts:Date.now()};save();render();toast("Added to your journal")}}
  else if(a==="norev"){S.noRev=!S.noRev;save();render()}
@@ -681,10 +856,24 @@ document.addEventListener("click",e=>{
  else if(a==="pet"){S.pets=(S.pets||0)+1;save();t.classList.add("happy");const hr=document.createElement("span");hr.className="heart";hr.textContent="♥";t.appendChild(hr);setTimeout(()=>hr.remove(),1200);const lv=catLevel(),pl=PETL[lv==="new friends"?0:lv==="good friends"?1:2],b=$("#catbub");if(b)b.textContent=S.pets%25===0?"That was pet number "+S.pets+". You are officially my person.":pl[Math.floor(Math.random()*pl.length)];const pc=$("#petc");if(pc)pc.textContent=S.pets;clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove("happy");const b2=$("#catbub");if(b2){const rr=S.readings.find(x=>x.id==="d-"+dkey());b2.textContent=catSay(rr)}},2400)}
  else if(a==="gift"){const g=giftToday();if(!g.taken){g.taken=true;S.treas=S.treas||{};const f0=Object.keys(S.treas).length;S.treas[g.idx]=(S.treas[g.idx]||0)+1;save();const tr=TREAS[g.idx],nf=Object.keys(S.treas).length,nu=nf>f0?OUTFITS.find(o=>o.need===nf):null;openSheet(`<h2>${E(S.cat.name)} dropped something at your feet</h2><p style="font-size:18px;margin:8px 0"><b style="color:var(--gold);font-weight:500">${E(cap(tr[0]))}</b></p><p>${E(tr[1])}</p><p class="mute">Added to your treasure box.</p>${nu?`<p style="color:var(--gold)">New outfit unlocked: ${E(nu.n)}! Open the wardrobe to try it on.</p>`:""}<div class="btns"><button class="btn small" data-act="close">Thanks</button></div>`);render()}}
  else if(a==="box"){const tt=S.treas||{};openSheet(`<h2>Treasure box</h2><p class="mute" style="margin:0">${Object.keys(tt).length} of ${TREAS.length} found. ${E(S.cat?S.cat.name:"Your cat")} brings one thing on each day you visit.</p><ul class="facts">${TREAS.map((x,i)=>tt[i]?`<li><b>Found</b> ${E(cap(x[0]))}${tt[i]>1?" (x"+tt[i]+")":""}</li>`:`<li class="mute">Not found yet</li>`).join("")}</ul><div class="btns"><button class="btn ghost small" data-act="close">Close</button></div>`)}
- else if(a==="backup"){S.lastBackup=Date.now();save();const txt=JSON.stringify({app:"tcj",v:1,saved:Date.now(),data:S});$("#bkbox").innerHTML=`<label for="bk">Select all and copy this, then paste it somewhere safe</label><textarea id="bk" readonly>${E(txt)}</textarea>`;const bk=$("#bk");try{navigator.clipboard.writeText(txt).then(()=>toast("Backup copied"),()=>{bk.focus();bk.select()})}catch(err){bk.focus();bk.select()}}
- else if(a==="restoreopen"){$("#bkbox").innerHTML=`<label for="rs">Paste your backup here</label><textarea id="rs" placeholder="Paste it here"></textarea><div class="btns"><button class="btn small" data-act="restore">Restore</button></div><p class="mute" style="font-size:13px">This adds anything missing. It will not delete what you already have.</p>`;$("#rs").focus()}
- else if(a==="restore"){try{const o=JSON.parse($("#rs").value.trim());if(!o||o.app!=="tcj"||!o.data)throw 0;const d=o.data;let n=0;const add=(arr,key,ok)=>{const have=new Set(arr.map(x=>x[key]));(Array.isArray(d[arr===S.readings?"readings":arr===S.moonlog?"moonlog":"custom"])?d[arr===S.readings?"readings":arr===S.moonlog?"moonlog":"custom"]:[]).forEach(x=>{if(x&&x[key]&&!have.has(x[key])&&ok(x)){arr.push(x);n++}})};add(S.readings,"id",x=>Array.isArray(x.cards)&&x.cards.every(c=>byId(c.id)));add(S.moonlog,"id",x=>typeof x.phase==="number");add(S.custom,"key",x=>typeof x.name==="string"&&typeof x.color==="string");for(const ck in (d.crystals||{})){if(!S.crystals[ck]&&d.crystals[ck]&&typeof d.crystals[ck]==="object"){S.crystals[ck]=d.crystals[ck];n++}}if(Array.isArray(d.dreams)){const hv=new Set(S.dreams.map(x=>x.id));d.dreams.forEach(x=>{if(x&&x.id&&!hv.has(x.id)&&typeof x.ts==="number"){S.dreams.push({id:String(x.id),ts:x.ts,title:String(x.title||"").slice(0,60),text:String(x.text||"").slice(0,5000),feel:FEELS.includes(x.feel)?x.feel:"",phase:(x.phase|0)%8,card:x.card&&byId(x.card.id)?{id:x.card.id,rev:!!x.card.rev}:null});n++}})}if(d.board&&Array.isArray(d.board.items)&&!S.board.items.length){S.board.title=String(d.board.title||S.board.title).slice(0,50);S.board.bg=BGS[d.board.bg]?d.board.bg:"night";d.board.items.slice(0,24).forEach(x=>{if(!x||typeof x.ref!=="string")return;const ok=x.kind==="card"?!!byId(x.ref):x.kind==="crystal"?!!crystalBy(x.ref):x.kind==="word"?true:x.kind==="color"?/^#[0-9a-f]{6}$/i.test(x.ref):x.kind==="cat"||(x.kind==="sticker"&&STK.some(s=>s.k===x.ref));if(ok){S.board.items.push({kind:x.kind,ref:x.ref.slice(0,40),rev:!!x.rev});n++}})}if(S.outfit==="auto"&&OUTFITS.some(o=>o.k===d.outfit))S.outfit=d.outfit;if(d.stickers&&typeof d.stickers==="object")for(const sk in d.stickers)if(STK.some(s=>s.k===sk))S.stickers[sk]=1;if(!S.name&&typeof d.name==="string")S.name=d.name.slice(0,30);if(!S.cat&&d.cat&&typeof d.cat==="object"&&typeof d.cat.name==="string")S.cat={name:d.cat.name.slice(0,20),color:CATS.some(c=>c.k===d.cat.color)?d.cat.color:"night"};if(d.treas&&typeof d.treas==="object"){S.treas=S.treas||{};for(const ti in d.treas){const cn=+d.treas[ti];if(TREAS[ti]&&cn>0)S.treas[ti]=Math.max(S.treas[ti]||0,Math.min(cn,99))}}if((d.pets|0)>(S.pets|0))S.pets=d.pets|0;save();render();toast(n?"Restored "+n+" things":"Nothing new to restore")}catch(err){toast("That does not look like a backup")}}
- else if(a==="mark"){const cur=S.crystals[k]||{};if(!t.dataset.v)delete S.crystals[k];else S.crystals[k]={status:t.dataset.v,note:cur.note||"",added:cur.added||Date.now()};save();render();if(t.dataset.v)crystalSheet(k);else closeSheet()}
+ else if(a==="backup"){const txt=backupText();$("#bkbox").innerHTML=`<label for="bk">Select all and copy this, then paste it somewhere safe</label><textarea id="bk" readonly>${E(txt)}</textarea>`;const bk=$("#bk");try{navigator.clipboard.writeText(txt).then(()=>toast("Backup copied"),()=>{bk.focus();bk.select()})}catch(err){bk.focus();bk.select()}}
+ else if(a==="restoreopen"){$("#bkbox").innerHTML=`<label for="rs">Paste your backup here</label><textarea id="rs" placeholder="Paste it here"></textarea><div class="btns"><button class="btn small" data-act="restore">Restore</button></div><label for="rsfile">Or choose a backup file</label><input type="file" id="rsfile" accept=".json,.txt,application/json,text/plain"><p class="mute" style="font-size:13px">This adds anything missing. It will not delete what you already have.</p>`;$("#rs").focus()}
+ else if(a==="restore"){doRestore($("#rs").value)}
+ else if(a==="dlbackup"){const txt=backupText();try{const b=new Blob([txt],{type:"application/json"}),u=URL.createObjectURL(b),el=document.createElement("a");el.href=u;el.download="tarot-journal-backup.json";document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Backup file saved. If nothing downloaded, use Copy backup.")}catch(err){toast("Downloads are blocked here. Use Copy backup.")}}
+ else if(a==="sharepic")sharePicture();
+ else if(a==="sharego")shareGo();
+ else if(a==="sharecopy")shareCopy();
+ else if(a==="settings")settingsSheet();
+ else if(a==="theme"){S.theme=k;save();applyTheme();settingsSheet()}
+ else if(a==="room"){S.room=k;save();settingsSheet();render()}
+ else if(a==="fx"){S.fx=!S.fx;save();if(S.fx){chime(false);buzz(20)}settingsSheet()}
+ else if(a==="setpin"){const v=($("#pinnew").value||"").trim();if(!/^\d{4}$/.test(v)){toast("Use exactly 4 numbers");return}S.pin=pinHash(v);UNLOCK=true;save();toast("PIN saved");settingsSheet()}
+ else if(a==="nopin"){S.pin="";save();toast("PIN is off");settingsSheet()}
+ else if(a==="forgotpin"){const w=S.name?S.name:"RESET";const v=prompt("Type your name as saved in the app to remove the PIN. Your journal stays.","");if(v!==null&&v.trim().toLowerCase()===w.toLowerCase()){S.pin="";save();UNLOCK=true;render();toast("PIN removed")}else if(v!==null)toast("That is not it")}
+ else if(a==="mkspread")spreadSheet();
+ else if(a==="savespread"){const nm=$("#sn").value.trim(),pos=[...document.querySelectorAll("#sheetbox .sp")].map(i=>i.value.trim()).filter(Boolean);if(!nm){$("#sn").focus();return}if(!pos.length){toast("Name at least one card");return}const id="u"+Date.now();S.spreads.push({id,n:nm,pos});SPREADS[id]={n:nm,pos,custom:true};save();D={spread:id,cards:null,q:D.q,note:"",stage:"ask",picks:[]};saveDraft();closeSheet();render();toast(nm+" added")}
+ else if(a==="delspread"){S.spreads=S.spreads.filter(x=>x.id!==k);delete SPREADS[k];if(D.spread===k){D={spread:"one",cards:null,q:"",note:"",stage:"ask",picks:[]};saveDraft()}save();spreadSheet();render()}
+ else if(a==="mark"){const cur=S.crystals[k]||{};if(!t.dataset.v){if(cur.note)S.crystals[k]={status:"",note:cur.note,added:cur.added||Date.now()};else delete S.crystals[k]}else S.crystals[k]={status:t.dataset.v,note:cur.note||"",added:cur.added||Date.now()};save();render();if(t.dataset.v)crystalSheet(k);else closeSheet()}
  else if(a==="savecustom"){const n=$("#cn").value.trim();if(!n){$("#cn").focus();return}const key="c"+Date.now();S.custom.push({key,name:n,color:$("#cc").value,tag:$("#cm").value.trim(),custom:true});S.crystals[key]={status:"own",note:"",added:Date.now()};save();closeSheet();render();toast(n+" added")}
  else if(a==="delcustom"){S.custom=S.custom.filter(c=>c.key!==k);delete S.crystals[k];save();closeSheet();render()}
 });
@@ -692,9 +881,11 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeSheet();
  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("fc")){e.preventDefault();e.target.click()}
 });
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="rsfile"&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>doRestore(fr.result);fr.onerror=()=>toast("Could not read that file");fr.readAsText(t.files[0])}});
 document.addEventListener("input",e=>{const t=e.target;
- if(t.id==="q")D.q=t.value;
- else if(t.id==="dnote")D.note=t.value;
+ if(t.id==="pinin"){if(t.value.length>=4){if(pinHash(t.value.slice(0,4))===S.pin){UNLOCK=true;render()}else{t.value="";toast("Not that one");buzz(40)}}return}
+ if(t.id==="q"){D.q=t.value;saveDraft()}
+ else if(t.id==="dnote"){D.note=t.value;saveDraft()}
  else if(t.id==="mnote")setMoon({note:t.value});
  else if(t.id==="vol"){if(master)master.gain.value=t.value/100}
  else if(t.id==="btitle"){S.board.title=t.value.slice(0,50);save()}
@@ -707,6 +898,7 @@ document.addEventListener("input",e=>{const t=e.target;
  else if(t.dataset&&t.dataset.ck){const c=S.crystals[t.dataset.ck];if(c){c.note=t.value;save()}else{S.crystals[t.dataset.ck]={status:"",note:t.value};save()}}
 });
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==tab){tab=h;render()}});
+applyTheme();
 render();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
