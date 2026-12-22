@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Researched out-of-state houses may get outreach
+- Randy lifted the Oregon-only rule for out-of-state single family cards we already researched. lib/legal.js opens the gate only when a card has inputs.sfr_outside_ok true; everything else outside Oregon stays blocked. Brain and CLAUDE.md updated. Messages still need Randy's approval, and state law is still checked. Test added.
+
 ## 2026-12-21 Log sends right away
 - markSent now accepts a pending draft when a sender bot passes randy_ok:true plus a note (at least 10 characters) naming where Randy's go-ahead came from. It marks the draft approved and sent, keeps it out of the outbox, and writes deal.contacted on the card history. It never sends anything and bots still cannot approve. Test added.
 - Brain standing order and CLAUDE.md: log sends in the same turn; check history, drafts and Gmail before saying no contact; Grok cross-checks each deal draft before it goes to Randy.

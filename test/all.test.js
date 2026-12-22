@@ -257,3 +257,11 @@ test('bookkeeping: a pending draft Randy okayed in chat can be logged as sent wi
   assert.equal((await app.outbox()).length, 0);
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('out-of-state single family stays blocked unless Randy-flagged as researched (sfr_outside_ok)', async () => {
+  const legal = require('../lib/legal');
+  assert.equal(legal.outreachGate('sfr', 'FL', {}).allowed, false);
+  assert.equal(legal.outreachGate('sfr', 'FL', { sfr_outside_ok: true }).allowed, true);
+  assert.equal(legal.outreachGate('sfr', 'FL', { sfr_outside_ok: 'yes' }).allowed, false);
+  assert.equal(legal.outreachGate('sfr', 'OR', {}).allowed, true);
+});
