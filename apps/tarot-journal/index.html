@@ -1309,6 +1309,25 @@ document.addEventListener("input",function(e){const t=e.target;if(t&&t.id==="pin
 document.addEventListener("click",function(ev){const lb=ev.target.closest&&ev.target.closest(".lockbox");if(lb&&!ev.target.closest("button")){const i=lb.querySelector("#pinin");if(i)i.focus()}});
 try{render()}catch(e){}
 })();
+
+/* ---------- patch9: one Save backup button (share sheet, copy as fallback) ---------- */
+(function(){
+function stampName(){const d=new Date();return "tarot-journal-backup-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+".txt"}
+function copyFallback(txt){const box=$("#bkbox");if(!box)return;box.innerHTML=`<label for="bk">Select all and copy this, then paste it somewhere safe</label><textarea id="bk" readonly>${E(txt)}</textarea>`;const bk=$("#bk");try{navigator.clipboard.writeText(txt).then(()=>toast("Backup copied. Paste it into Notes."),()=>{bk.focus();bk.select()})}catch(err){bk.focus();bk.select()}}
+function fixLabels(){const b=document.querySelector('button[data-act="backup"]');if(b&&b.textContent!=="Save backup")b.textContent="Save backup";
+ document.querySelectorAll("section.panel p.mute").forEach(p=>{if(/Copy a backup and paste it somewhere safe/.test(p.textContent)&&!p.dataset.p9){p.dataset.p9=1;p.innerHTML=p.innerHTML.replace(/Copy a backup and paste it somewhere safe, like Notes or a message to yourself\./,"Tap Save backup and send it to Files, Notes or a message to yourself.")}})}
+const _r9=render;render=function(){_r9();fixLabels()};
+document.addEventListener("click",function(ev){const t=ev.target.closest&&ev.target.closest('[data-act="backup"]');if(!t)return;
+ let can=false,file=null;const prev=S.lastBackup;
+ try{if(navigator.share&&navigator.canShare){const probe=new File(["x"],"a.txt",{type:"text/plain"});can=navigator.canShare({files:[probe]})}}catch(e){can=false}
+ if(!can)return;
+ ev.stopPropagation();ev.preventDefault();
+ const txt=backupText();
+ try{file=new File([txt],stampName(),{type:"text/plain"})}catch(e){copyFallback(txt);return}
+ navigator.share({files:[file],title:"My tarot journal backup"}).then(()=>{toast("Backup saved");buzz(10);if(typeof render==="function")render()},err=>{if(err&&err.name==="AbortError"){S.lastBackup=prev;save();toast("No problem. Nothing was saved.")}else copyFallback(txt)})
+},true);
+fixLabels();
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
