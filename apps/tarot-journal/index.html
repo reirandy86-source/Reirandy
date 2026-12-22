@@ -1032,7 +1032,7 @@ render=function(){const jp=justPulled&&tab==="today";_render();
  },520)}};
 
 /* tab change rise */
-const _go=go;go=function(t){_go(t);const v=$("#view");v.classList.remove("rise");void v.offsetWidth;v.classList.add("rise")};
+const _go=go;go=function(t){_go(t);const v=$("#view");v.classList.remove("rise");void v.offsetWidth;v.classList.add("rise");clearTimeout(go.rt);go.rt=setTimeout(()=>v.classList.remove("rise"),900)};
 
 /* petting: hearts and a purr; gift: opening box */
 function purr(){try{if(!S.fx)return;const c=audio();if(!c)return;const t=c.currentTime,o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain();o.type="sawtooth";o.frequency.value=48;l.frequency.value=24;lg.gain.value=.04;l.connect(lg);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=220;lg.connect(g.gain);o.connect(f);f.connect(g);g.connect(master);o.start(t);l.start(t);o.stop(t+1.15);l.stop(t+1.15)}catch(e){}}
@@ -1245,7 +1245,7 @@ const _ss=spreadSheet;spreadSheet=function(){_ss();const b=$("#sheetbox");if(!b)
 
 /* PIN dots + shake, ritual and mood feedback, dream saved */
 let pinLen=0;
-document.addEventListener("input",function(e){const t=e.target;if(t&&t.id==="pinin"){const n=t.value.length;document.querySelectorAll(".pindots i").forEach((d,i)=>d.classList.toggle("on",i<n));if(n===0&&pinLen>=4){const lb=document.querySelector(".lockbox");if(lb){lb.classList.remove("shake");void lb.offsetWidth;lb.classList.add("shake")}}pinLen=n}});
+document.addEventListener("input",function(e){const t=e.target;if(t&&t.id==="pinin"){const n=t.value.length;document.querySelectorAll(".pindots i").forEach((d,i)=>d.classList.toggle("on",i<n));if(n===0&&pinLen>=4&&!/^delete/.test(e.inputType||"")){const lb=document.querySelector(".lockbox");if(lb){lb.classList.remove("shake");void lb.offsetWidth;lb.classList.add("shake")}}pinLen=n}});
 document.addEventListener("click",function(ev){const t=ev.target.closest&&ev.target.closest("[data-act]");if(!t)return;const a=t.getAttribute("data-act");
  if(a==="mood"){chime(false);buzz(10)}
  else if(a==="ritual"){const e=S.moonlog.find(x=>x.id===dkey());if(!(e&&e.done)){confetti(26);chime(true);buzz([15,30,15])}}
@@ -1301,7 +1301,7 @@ const _set=settingsSheet;settingsSheet=function(){_set();const b=$("#sheetbox");
  const lab=[...b.querySelectorAll("label")].find(l=>/PIN/.test(l.textContent));const html=`<label>Journal space</label><p class="mute" style="font-size:13px;margin:0">Using about ${mb} MB of roughly 5 MB. That is years and years of daily cards.</p><div class="pbar"><i style="width:${Math.max(2,pct)}%"></i></div>`;if(lab)lab.insertAdjacentHTML("beforebegin",html)};
 
 /* PIN shake also when the fourth digit is wrong */
-document.addEventListener("input",function(e){const t=e.target;if(t&&t.id==="pinin"&&t.value.length===0){const lb=document.querySelector(".lockbox");if(lb&&!lb.classList.contains("shake")){lb.classList.add("shake");setTimeout(()=>lb.classList.remove("shake"),600)}}});
+document.addEventListener("input",function(e){const t=e.target;if(t&&t.id==="pinin"&&t.value.length===0&&!/^delete/.test(e.inputType||"")){const lb=document.querySelector(".lockbox");if(lb&&!lb.classList.contains("shake")){lb.classList.add("shake");setTimeout(()=>lb.classList.remove("shake"),600)}}});
 })();
 
 /* ---------- patch8: review fixes ---------- */
@@ -1332,6 +1332,29 @@ document.addEventListener("click",function(ev){const sb=ev.target.closest&&ev.ta
  navigator.share({files:[file],title:"My tarot journal backup"}).then(()=>{toast("Backup saved");buzz(10);if(typeof render==="function")render()},err=>{if(err&&err.name==="AbortError"){S.lastBackup=prev;save();toast("No problem. Nothing was saved.")}else copyFallback(txt)})
 },true);
 fixLabels();
+})();
+
+/* ---------- patch10: review fixes from QA ---------- */
+(function(){
+const st=document.createElement("style");st.id="p10css";st.textContent=`
+.slot .fc:not(.on){animation:p10pulse 1.8s ease-in-out infinite}
+@keyframes p10pulse{0%,100%{filter:drop-shadow(0 0 0 rgba(220,189,114,0))}50%{filter:drop-shadow(0 0 14px rgba(220,189,114,.8))}}
+.slot .fc:not(.on)::after{content:"Tap to reveal";position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:11px;letter-spacing:.06em;color:var(--gold);text-shadow:0 1px 4px #000;pointer-events:none;z-index:2}
+.slot .fc{position:relative}
+.pinmsg{text-align:center;color:#ff9aa8;font-size:15px;min-height:22px;margin:-4px 0 6px;animation:p5tile .3s both}
+`;document.head.appendChild(st);
+function dropEl(e){if(e&&e.parentNode)e.parentNode.removeChild(e)}
+function flipBtn(){if(tab!=="draw"||!document.getElementById("flipmsg"))return;const off=document.querySelectorAll(".slot .fc:not(.on)").length;let b=document.getElementById("flipall");
+ if(off>1&&!b){document.getElementById("flipmsg").insertAdjacentHTML("afterend",'<div class="btns" style="justify-content:center;margin-top:0"><button class="btn ghost small" id="flipall" data-act="flipall">Flip all cards</button></div>')}
+ if(off<=1&&b)dropEl(b.parentNode)}
+const _r10=render;render=function(){_r10();flipBtn()};
+document.addEventListener("click",function(ev){const t=ev.target.closest&&ev.target.closest("[data-act]");if(!t)return;const a=t.getAttribute("data-act");
+ if(a==="flipall"){ev.stopPropagation();const cs=[...document.querySelectorAll(".slot .fc:not(.on)")];dropEl(t.parentNode);cs.forEach((c,i)=>setTimeout(()=>c.click(),i*420))}
+ else if(a==="flipcard"){setTimeout(flipBtn,60)}
+ else if((a==="del"||a==="deldream")&&t.dataset.arm){toast("Deleted");buzz(15)}
+},true);
+document.addEventListener("input",function(e){const t=e.target;if(t&&t.id==="pinin"&&t.value.length===0&&!/^delete/.test(e.inputType||"")){const lb=document.querySelector(".lockbox");if(lb){let m=lb.querySelector(".pinmsg");if(!m){m=document.createElement("div");m.className="pinmsg";m.setAttribute("role","alert");const dots=lb.querySelector(".pindots");if(dots)dots.insertAdjacentElement("afterend",m);else lb.appendChild(m)}m.textContent="Wrong PIN, try again";clearTimeout(m.t);m.t=setTimeout(()=>dropEl(m),2600)}}});
+try{render()}catch(e){}
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
