@@ -990,7 +990,7 @@ const st=document.createElement("style");st.id="p4css";st.textContent=`
 
 /* twinkling stars behind everything */
 const sd=document.createElement("div");sd.id="stars";sd.setAttribute("aria-hidden","true");
-for(let i=0;i<46;i++){const e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.top=(Math.random()*100)+"%";e.style.animationDelay=(Math.random()*3.4).toFixed(2)+"s";e.style.animationDuration=(2.4+Math.random()*3).toFixed(1)+"s";if(Math.random()<.2){e.style.width=e.style.height="3px"}sd.appendChild(e)}
+for(let i=0;i<30;i++){const e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.top=(Math.random()*100)+"%";e.style.animationDelay=(Math.random()*3.4).toFixed(2)+"s";e.style.animationDuration=(2.4+Math.random()*3).toFixed(1)+"s";if(Math.random()<.2){e.style.width=e.style.height="3px"}sd.appendChild(e)}
 document.body.insertBefore(sd,document.body.firstChild);
 
 /* richer moon */
@@ -1045,7 +1045,7 @@ document.addEventListener("click",function(ev){const t=ev.target.closest&&ev.tar
 /* ---------- patch5: journal, draw, sheets, stats polish ---------- */
 (function(){
 const st=document.createElement("style");st.id="p5css";st.textContent=`
-h1{background:linear-gradient(100deg,#f4f1fa 30%,#dcbd72 60%,#f4f1fa 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:p5h 7s ease-in-out infinite}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){h1{background:linear-gradient(100deg,#f4f1fa 30%,#dcbd72 60%,#f4f1fa 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:p5h 7s ease-in-out infinite}}
 @keyframes p5h{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .btn:not(.ghost){background:linear-gradient(180deg,#f0d78e,#dcbd72 55%,#c9a54e);box-shadow:0 4px 16px rgba(220,189,114,.28),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .12s,box-shadow .2s}
 .btn:not(.ghost):active{transform:scale(.95);box-shadow:0 1px 6px rgba(220,189,114,.3)}
@@ -1180,7 +1180,7 @@ const st=document.createElement("style");st.id="p6css";st.textContent=`
 .board .bt svg{filter:drop-shadow(0 0 8px var(--gc,rgba(220,189,114,.4)))}
 .chip:disabled{position:relative;opacity:.75;background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);background-size:250% 100%;animation:p5lock 3.2s linear infinite}
 .chip:disabled::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--mute);clip-path:polygon(20% 40%,20% 28%,50% 0,80% 28%,80% 40%,100% 40%,100% 100%,0 100%,0 40%)}
-.sheet .box h2{background:linear-gradient(100deg,#f4f1fa 30%,#dcbd72 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.sheet .box h2{background:linear-gradient(100deg,#f4f1fa 30%,#dcbd72 70%);-webkit-background-clip:text;background-clip:text;color:transparent}}
 .spprev{display:flex;gap:6px;justify-content:center;min-height:92px;margin:10px 0 4px;align-items:flex-end}
 .spprev .pc{width:54px;text-align:center;font-size:10px;color:var(--gold);animation:p5tile .4s cubic-bezier(.3,1.6,.5,1) both}
 .spprev .pc div{width:54px;aspect-ratio:2/3;border-radius:7px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 6px 14px rgba(0,0,0,.45);margin-bottom:3px}
@@ -1302,6 +1302,12 @@ const _set=settingsSheet;settingsSheet=function(){_set();const b=$("#sheetbox");
 
 /* PIN shake also when the fourth digit is wrong */
 document.addEventListener("input",function(e){const t=e.target;if(t&&t.id==="pinin"&&t.value.length===0){const lb=document.querySelector(".lockbox");if(lb&&!lb.classList.contains("shake")){lb.classList.add("shake");setTimeout(()=>lb.classList.remove("shake"),600)}}});
+})();
+
+/* ---------- patch8: review fixes ---------- */
+(function(){
+document.addEventListener("click",function(ev){const lb=ev.target.closest&&ev.target.closest(".lockbox");if(lb&&!ev.target.closest("button")){const i=lb.querySelector("#pinin");if(i)i.focus()}});
+try{render()}catch(e){}
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
