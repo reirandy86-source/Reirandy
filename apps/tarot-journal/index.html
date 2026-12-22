@@ -1206,7 +1206,7 @@ const st=document.createElement("style");st.id="p6css";st.textContent=`
 .mdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--mc);box-shadow:0 0 8px var(--mc)}
 .mph{display:inline-block;width:20px;height:20px;vertical-align:middle;margin-right:7px}.mph svg{width:100%;height:100%}
 .shield{display:inline-block;width:22px;height:24px;vertical-align:-5px;margin-right:8px;filter:drop-shadow(0 0 8px rgba(127,227,208,.7));animation:p6bob 3.4s ease-in-out infinite}
-.cwand .opt,.cats .opt{transition:transform .2s}
+.cwand .opt,.cats .opt{transition:transform .2s}.bkok{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:rgba(127,227,208,.08);border:1px solid rgba(127,227,208,.35);border-radius:14px;padding:12px;animation:p5tile .45s cubic-bezier(.3,1.5,.5,1) both}.bkok svg{width:38px;flex:none}.bkok b{color:#7fe3d0}
 `;
 document.head.appendChild(st);
 
@@ -1313,15 +1313,20 @@ try{render()}catch(e){}
 /* ---------- patch9: one Save backup button (share sheet, copy as fallback) ---------- */
 (function(){
 function stampName(){const d=new Date();return "tarot-journal-backup-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+".txt"}
-function copyFallback(txt){const box=$("#bkbox");if(!box)return;box.innerHTML=`<label for="bk">Select all and copy this, then paste it somewhere safe</label><textarea id="bk" readonly>${E(txt)}</textarea>`;const bk=$("#bk");try{navigator.clipboard.writeText(txt).then(()=>toast("Backup copied. Paste it into Notes."),()=>{bk.focus();bk.select()})}catch(err){bk.focus();bk.select()}}
+function copyFallback(txt){const box=$("#bkbox");if(!box)return;
+ const showText=()=>{box.innerHTML=`<label for="bk">Select all and copy this, then paste it somewhere safe</label><textarea id="bk" readonly>${E(txt)}</textarea>`;const bk=$("#bk");bk.focus();bk.select()};
+ const ok=()=>{box.innerHTML=`<div class="bkok"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#7fe3d0" fill-opacity=".2" stroke="#7fe3d0" stroke-width="2"/><path d="M11 21l6 6 12-13" stroke="#7fe3d0" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Backup copied</b><p class="mute" style="margin:2px 0 0;font-size:14px">Open Notes, start a new note and paste. That is all. Keep it somewhere you can find it.</p><button class="btn ghost small" style="margin-top:8px" data-act="showbk">Show the text instead</button></div></div>`;toast("Backup copied");buzz(10);confetti(14);chime(false)};
+ box.dataset.txt="1";window.__bktxt=txt;
+ try{navigator.clipboard.writeText(txt).then(ok,showText)}catch(err){showText()}}
 function fixLabels(){const b=document.querySelector('button[data-act="backup"]');if(b&&b.textContent!=="Save backup")b.textContent="Save backup";
- document.querySelectorAll("section.panel p.mute").forEach(p=>{if(/Copy a backup and paste it somewhere safe/.test(p.textContent)&&!p.dataset.p9){p.dataset.p9=1;p.innerHTML=p.innerHTML.replace(/Copy a backup and paste it somewhere safe, like Notes or a message to yourself\./,"Tap Save backup and send it to Files, Notes or a message to yourself.")}})}
+ document.querySelectorAll("section.panel p.mute").forEach(p=>{if(/Copy a backup and paste it somewhere safe/.test(p.textContent)&&!p.dataset.p9){p.dataset.p9=1;p.innerHTML=p.innerHTML.replace(/Copy a backup and paste it somewhere safe, like Notes or a message to yourself\./,"Tap Save backup, then paste it into Notes or a message to yourself.")}})}
 const _r9=render;render=function(){_r9();fixLabels()};
-document.addEventListener("click",function(ev){const t=ev.target.closest&&ev.target.closest('[data-act="backup"]');if(!t)return;
+document.addEventListener("click",function(ev){const sb=ev.target.closest&&ev.target.closest('[data-act="showbk"]');if(sb){ev.stopPropagation();const box=$("#bkbox");box.innerHTML=`<label for="bk">Select all and copy this, then paste it somewhere safe</label><textarea id="bk" readonly>${E(window.__bktxt||"")}</textarea>`;const bk=$("#bk");bk.focus();bk.select();return}
+ const t=ev.target.closest&&ev.target.closest('[data-act="backup"]');if(!t)return;
  let can=false,file=null;const prev=S.lastBackup;
  try{if(navigator.share&&navigator.canShare){const probe=new File(["x"],"a.txt",{type:"text/plain"});can=navigator.canShare({files:[probe]})}}catch(e){can=false}
- if(!can)return;
  ev.stopPropagation();ev.preventDefault();
+ if(!can){copyFallback(backupText());return}
  const txt=backupText();
  try{file=new File([txt],stampName(),{type:"text/plain"})}catch(e){copyFallback(txt);return}
  navigator.share({files:[file],title:"My tarot journal backup"}).then(()=>{toast("Backup saved");buzz(10);if(typeof render==="function")render()},err=>{if(err&&err.name==="AbortError"){S.lastBackup=prev;save();toast("No problem. Nothing was saved.")}else copyFallback(txt)})
