@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Deal math must include vacancy, reserves and closing costs
+- Standing rule from Randy: every number given to him already includes vacancy, reserves, management, closing costs and a real down payment, with assumptions stated. Added to the brain rules and CLAUDE.md. La Veta reply 449 sent to Samy Alkaihal (no price, asks for T12 and reservations), logged on card 6.
+
 ## 2026-12-22 Drafts must sound like Randy typed them
 - Standing rule from Randy: every email, text and outreach draft is written like he typed it himself, short and casual with contractions, never stiff or AI sounding, so it can be sent as is. Added to the brain rules (lib/rules.js) and CLAUDE.md. Also: do not ask a seller if a property is still available when they just sent us the financials.
 - Card 37 (Indianapolis portfolio, May Ang) marked dead and draft 414 withdrawn (seller firm, no seller financing, Randy passed Oct 16, nothing was ever sent).

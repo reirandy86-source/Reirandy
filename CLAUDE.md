@@ -21,5 +21,6 @@ Start every session by reading the live brain: `GET /api/brain?format=md` (needs
 ## Working notes
 - Run tests with `node --test test/all.test.js` (Node 22). One async core in lib/app.js, router in lib/router.js, PWA in public/.
 - Randy's drafting voice (Randy 12/22, always, every email, text and outreach): write it like Randy typed it himself, short and casual with contractions, the way his own sent emails read, never stiff or AI sounding, so it can go out as is. Plain paragraphs, no bullets, no dashes, no parentheses, no fee numbers, never mention other buyers to a seller. Signature "Randy Nickerson, 503 910 1853". The "not a licensed agent / may be assigned" line goes only to brokers, agents and sellers.
+- Deal math (Randy 12/22, always): every price, offer or financing number given to Randy must already include vacancy, reserves, management, closing costs and a real down payment, with the assumptions stated. Never give a number that ignores them, and never tell him a caution is left out.
 - Randy is phone first, works nights, and wants simple answers.
 - Private family project kept here for backup only: apps/tarot-journal (not part of the Deal Desk).
