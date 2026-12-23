@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 First deal plan
+- Added docs/FIRST_DEAL_PLAN.md: deals closest to money (Oil Well Rd first), research notes on getting a first deal, and the next build list. Randy asked to keep Grok usage low and have Claude Code keep building.
+
 ## 2026-12-22 Check past conversations first, including Jordan's
 - Randy 12/22: before pitching a buyer or messaging a seller, bring in past conversations from Randy's Gmail, the Jordan mailbox (Muse sends as Jordan), Messenger and the old CRM. Added to the brain rules. Alex Cabello's buyer note updated from his 10/22 email: subject-to preferred, rentals need 15 percent cash on cash after everything on total cash in.
 
