@@ -9,6 +9,9 @@ Randy: do not stop at the 70 percent wholesale line. For every deal, work out wh
 4. Creative buyer (seller finance or subject to). Test the seller's terms: payment on the carried amount against real NOI, with the buyer's down payment and repairs counted. Interest only terms often work where amortizing ones do not. Subject to needs an existing loan.
 5. Income value check. Value at 8, 9 and 10 percent cap on real NOI. If the after repair value from comps is far above the income value, flag it: investor buyers will pay on income, not on house comps.
 
+## Base case for rental and BRRRR buyers (Randy 12/22)
+Price it the way a real rental or BRRRR buyer will run it: buy, do a light rent ready reno, rent every unit, and collect income on all of them. Do not underwrite the vacant unit as vacant. Show the conservative case next to it (current rents, heavier reserves) so Randy sees the range. Use the rent a unit can really get after a light reno, checked against what the unit actually did (a failed asking rent beats a web average), and a light reno budget, not a full rehab, with the assumption written down. For a BRRRR buyer also check the refinance: lenders on very small loans are scarce (most DSCR lenders have a 100K minimum loan, a few go to 50K), so the refinance may need a bank, credit union or private money, or the buyer may simply hold. Say so.
+
 ## What to report to Randy (short)
 - The most each buyer type could pay, and which one is highest.
 - The seller price against that, and the gap.

@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Rental and BRRRR buyers are underwritten rent ready with every unit rented
+- Randy 12/22: when we sell to a rental or BRRRR buyer who does light renos and rents both sides, run the numbers that way. Added to the brain rule and docs/BUYER_TYPE_CHECK.md, with the conservative current rent case shown beside it and a note that small refinances are hard to get.
+
 ## 2026-12-22 Every deal is run against every buyer type
 - Randy 12/22: do the different buyer type check on all deals, not only Keenan Ave. Added the rule to the brain and docs/BUYER_TYPE_CHECK.md: cash rental buyer, retail flipper, BRRRR, creative seller finance or subject to, and an income value check, with the Keenan Ave duplex as a worked example. Keenan recheck shows about 6,270 real net income against the older card number of about 9,550, flagged to reconcile with Grok.
 
