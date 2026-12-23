@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Questions fit the asset class
+- Randy 12/22: tailor the conversation, questions and asks to the asset (house, multifamily, RV park, mobile home park, storage, business like a restaurant or car wash, land). Added the full ask list per asset class to docs/NEGOTIATION_PLAYBOOK.md and the brain rules. Team sending now holds any message that asks for a rent roll, T12 or P and L on a single family card, or a rent roll or T12 on land. Test added.
+
 ## 2026-12-22 Agent and owner conversations are different
 - Randy 12/22: tailor every conversation to whether it is a listing agent or an off-market owner. Added to the brain rules and docs/NEGOTIATION_PLAYBOOK.md: agents get short, numbers led messages about the listing, one message per agent, disclosure line and Oregon PDF; owners get a soft, helper first conversation about their situation, plain words, numbers only after the story. Team sending now also holds any message to an owner card that asks are you the owner. Test added.
 

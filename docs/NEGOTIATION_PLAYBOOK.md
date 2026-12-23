@@ -59,6 +59,39 @@ Every draft is written for who it goes to. Check the card (source type, contact 
 ### Not sure which one it is
 - Do not guess in a message. Ask Randy, or check the card, the listing page and the email signature first.
 
+## Asset class: ask for what that asset needs (Randy 12/22)
+We go after any deal. Tailor the questions and the asks to the asset, so we never ask a single family seller for a rent roll and never skip it on a park. Ask in order, one question per message, and never ask for something already sent or promised. Where a seller or agent can send the whole package, one sentence asking for it counts as one ask. The lane on the card says which list to use.
+
+### Single family house (sfr, Oregon only unless flagged sfr_outside_ok)
+- Ask: still on the market or under contract (only if unknown), what they want to walk away with, how soon, condition and repairs, vacant or tenant in it, what they owe (balance, rate, payment, behind or not), taxes or liens, access or photos.
+- For the buyer: ARV or comps, and rent if it is a rental. No rent roll, no T12, no P and L.
+- Pre-foreclosure owners: deadline dates, how far behind, the lender, what they want. Soft and helper first. Never use the foreclosure to pressure them.
+
+### Multifamily (multifamily)
+- Ask: unit mix and rents, the rent roll, the last 12 months of income and expenses (T12), occupancy, who pays utilities, taxes, insurance, big repairs coming, the existing loan (balance, rate, assumable, balloon), whether the seller would carry terms, how long listed, any deadline.
+- Underwrite on real numbers with vacancy, reserves, management, closing costs and a real down payment.
+
+### RV park (rv_park)
+- Ask: pad count and site types, the pad by pad rent roll, occupancy by month (seasons matter), T12, who pays electric and how it is billed, water and sewer (city or well and septic), on site or outside management and what it costs, park owned units or tenant owned, the existing note and who must approve a buyer, taxes and whether they reset after a sale, insurance including wind or flood, zoning, workforce or short stay guests.
+
+### Mobile home park (mhp)
+- Ask: lot count and lot rent, who owns the homes (park owned or tenant owned), occupancy, utilities and whether submetered, city water and sewer or private, roads and lines condition, rent roll, T12, the existing loan, zoning and licenses, any park owned homes and their condition.
+
+### Storage (storage)
+- Ask: unit count and mix, total square feet, occupancy and the rent roll, climate control, T12, delinquency and lien sale history, management software, room to expand, the existing loan, any RV or boat parking income.
+
+### Business: restaurant, car wash, lodge, other (lodge_business)
+- Ask: 2 to 3 years of P and L and tax returns, what the owner takes out and what is added back, whether the real estate is included or leased and the lease terms, the equipment list and condition, licenses and permits (liquor license transfer for a restaurant, environmental and water for a car wash), staff and key people, why they are selling, how long they will train the buyer, any debts or liens, whether they would carry terms.
+- Car wash extras: type (tunnel, in bay, self serve), memberships, water and chemical and electric costs. Restaurant extras: lease length, hood and equipment, food cost, liquor license.
+- NDAs are common. Every NDA goes to Randy.
+
+### Land (land)
+- Ask: acreage, zoning and what is allowed, road access, utilities available, survey, taxes and any back taxes or liens, flood or wetlands, mineral rights, price per acre and recent comps.
+- No rent roll or T12.
+
+### Not sure which asset it is
+- Check the listing, the card lane and the property type first. If still unsure, ask Randy before asking the seller anything.
+
 ## Picking the tactic
 - First touch, unknown seller: Miner questions with a Morby helper tone.
 - Seller says what they want, creative finance possible: Morby structure.

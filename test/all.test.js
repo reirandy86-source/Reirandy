@@ -320,3 +320,13 @@ test('owner cards never get asked are you the owner by standing approval', async
   assert.match(r.auto_hold || '', /owner/);
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('standing approval holds a rent roll ask on a single family card', async () => {
+  const { srv, app } = await setup();
+  await app.setAutosend(true, 10, 'randy');
+  const o = await app.upsertDeal({ lane: 'sfr', address: '12 Oak St, Salem, OR 97301', state: 'OR', inputs: { source_type: 'broker' } }, 't');
+  const d = await app.createDraft({ deal_id: o.id, kind: 'outreach', body: 'Hey Sam, I saw your listing and I am interested. Can you send me the rent roll and the T12 on it?\n\nThanks,\nRandy Nickerson' }, 't');
+  const r = await app.setDraftTo(d.id, 'sam2@example.com', 'bot', false);
+  assert.ok(r.auto_hold, 'held for Randy');
+  srv.closeAllConnections?.(); srv.close();
+});
