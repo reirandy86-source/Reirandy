@@ -41,6 +41,24 @@ Randy wants the best quirk from each teacher built into the brain, and the team 
 - Turner: negotiate by finding what each side really wants and trade what is cheap for us and valuable to them, such as timing, a flexible closing date, or terms. Seller financing and low or no money down structures fit Randy's creative finance lane.
 - Barbaro: multifamily and bigger deals run on broker relationships, conservative underwriting and stress tested numbers, with a clean letter of intent. Treat brokers as long term partners, not one deal contacts.
 
+## Agent or off-market owner: two different conversations (Randy 12/22)
+Every draft is written for who it goes to. Check the card (source type, contact kind) before writing. Same Randy voice, different questions.
+
+### Listing agent or broker
+- They are busy, they work for the seller, and they get a lot of low offers. Be short, clear and easy to say yes to. Numbers led (Taylor), calibrated questions (Voss), not therapy.
+- Ask about the listing, not the seller's life: is it still available (only if we do not already know), how long has it been listed, is the seller open to terms or seller financing, the rent roll and the last 12 months of income and expenses, any deadline, how offers should come in. One question per message.
+- Tell them plainly we work with investors and anything Randy signs may be assigned, and he is not a licensed agent. Oregon agents get the Oregon wholesaler disclosure PDF.
+- Offers go through the agent. Never go around them to the seller. Treat them as a long term contact, one message per agent, not one per listing.
+
+### Off-market owner
+- It is personal. Soft, helper first (Morby), curious questions (Miner). No jargon, no listing talk. Never ask are you the owner, we already know. Do not drop the not a licensed agent line in a way that sounds scary, but do say it plainly.
+- Ask about their situation: what is going on with the property, what would a good outcome look like, how soon they would want to be done, what they still owe or what they would want to walk away with. One question per message, let them talk.
+- Explain creative finance in plain words if it fits and only after they have said what they want. Never pressure. Numbers come after the story, and any number is Randy's approval.
+- Calls and texts: only people who opted in or contacted Randy first. Use the call fallback if they ask for a call.
+
+### Not sure which one it is
+- Do not guess in a message. Ask Randy, or check the card, the listing page and the email signature first.
+
 ## Picking the tactic
 - First touch, unknown seller: Miner questions with a Morby helper tone.
 - Seller says what they want, creative finance possible: Morby structure.

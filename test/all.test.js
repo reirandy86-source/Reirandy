@@ -310,3 +310,13 @@ test('routine replies auto-approve only with the replies switch and all three bo
   assert.equal((await app.q1('SELECT state FROM drafts WHERE id=?', d.id)).state, 'approved');
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('owner cards never get asked are you the owner by standing approval', async () => {
+  const { srv, app } = await setup();
+  await app.setAutosend(true, 10, 'randy');
+  const o = await app.upsertDeal({ lane: 'rv_park', address: 'O Park \u2014 7 O St, Tyler, TX', state: 'TX', inputs: { source_type: 'owner' } }, 't');
+  const d = await app.createDraft({ deal_id: o.id, kind: 'outreach', body: 'Hey Pat, are you the owner of the park on O Street? I would like to chat about it when you have a minute.\n\nThanks,\nRandy' }, 't');
+  const r = await app.setDraftTo(d.id, 'pat@example.com', 'bot', false);
+  assert.match(r.auto_hold || '', /owner/);
+  srv.closeAllConnections?.(); srv.close();
+});

@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Agent and owner conversations are different
+- Randy 12/22: tailor every conversation to whether it is a listing agent or an off-market owner. Added to the brain rules and docs/NEGOTIATION_PLAYBOOK.md: agents get short, numbers led messages about the listing, one message per agent, disclosure line and Oregon PDF; owners get a soft, helper first conversation about their situation, plain words, numbers only after the story. Team sending now also holds any message to an owner card that asks are you the owner. Test added.
+
 ## 2026-12-22 Call request fallback
 - Randy 12/22: when someone asks for a call or there is only a number, the team uses a fallback instead of taking the call: he works 12 hour shifts at a steel mill, cannot have his phone out, reads and answers messages through an earbud, text or email is fastest, home around 8 in the evening. Added to the brain rules and the playbook. The team never offers or agrees to a call time. Texts still need his approval per message, and Grok reads his Google Messages.
 
