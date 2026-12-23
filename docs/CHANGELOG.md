@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 No marketing a property we do not have under contract
+- Randy 12/22: we never market or post a property we do not have under contract. Added to the brain rules. The idea of a public buyer wanted post for Keenan Ave is dropped. Buyers come from private outreach and buy box pulls.
+
 ## 2026-12-22 Keenan Ave offer sent to Jackie Powers
 - Randy approved in chat and the offer email went out as a reply in Jackie's thread (draft 471): 45,000 cash, or 55,000 with 30 percent down and a 38,500 seller note at 5 percent interest only, 7 year balloon, first position. Logged on card 322 and with POST /api/drafts/471/sent. Ohio wholesaler disclosure still goes to the record owner with the written offer.
 
