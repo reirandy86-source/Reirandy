@@ -23,11 +23,31 @@ Randy wants the best quirk from each teacher built into the brain, and the team 
 - Fits: fix and flips, cold calls, quick qualify of a house. Randy's own calls.
 - Any number said to a seller is Randy's call. Bots can prepare the number and the reason, not say it.
 
+### Chris Voss (Never Split the Difference): calibrated questions
+- Open questions that start with how or what, such as how am I supposed to do that, or what would make this work for you. They make the seller solve the problem with us instead of fighting us. Avoid why, it sounds like blame.
+- Mirror: repeat the last few words they said as a question and let them keep talking.
+- Label the feeling: it sounds like you just want this behind you. Say it, then stay quiet.
+- No oriented questions: would it be a bad idea to, instead of can we. A no feels safe and keeps them talking.
+- When they have said it all, sum it up until they say that is right. Then the structure is easy to propose.
+- Fits: any seller call or reply, tense or stuck conversations, agents who push back. Works in short written replies too.
+
+### Tom Krol, Sam Primm, Ryan Pineda (general wholesaling and investing coaches)
+- Not from Randy's own notes. These are general lessons, so correct them if they do not match what Randy learned.
+- Speed and follow up: answer fast, keep a simple follow up schedule, most deals come on the later touches. Keep scripts short and conversational, find the motivation first, talk price second.
+- Do the analysis fast and keep the numbers simple so the answer to the seller does not sit.
+
+### Brandon Turner (BiggerPockets), Gino Barbaro (Jake and Gino)
+- Also general, not from Randy's own notes.
+- Turner: negotiate by finding what each side really wants and trade what is cheap for us and valuable to them, such as timing, a flexible closing date, or terms. Seller financing and low or no money down structures fit Randy's creative finance lane.
+- Barbaro: multifamily and bigger deals run on broker relationships, conservative underwriting and stress tested numbers, with a clean letter of intent. Treat brokers as long term partners, not one deal contacts.
+
 ## Picking the tactic
 - First touch, unknown seller: Miner questions with a Morby helper tone.
 - Seller says what they want, creative finance possible: Morby structure.
 - Seller or agent anchored on a price that will not work: Taylor numbers, kindly, after they have talked.
 - Fix and flip house, or a quick read on motivation: Norton low number test on Randy's call.
+- Tense or stuck conversation, or an agent pushing back: Voss how and what questions, mirror, label the feeling.
+- Brokers and larger deals: Barbaro style relationship and clean LOI. Terms and timing swaps: Turner style.
 - Never pressure. Never claim income. Never mention buyers to a seller.
 
 ## Reading the answer

@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 More teachers in the negotiation playbook
+- Randy said add the good things from Chris Voss, Tom Krol, Sam Primm, Ryan Pineda, Brandon Turner and Gino Barbaro. Voss (calibrated how and what questions, mirror, label, no oriented questions, summarize to that is right) is detailed. The others are short general lessons marked as not from Randy's own notes, so he can correct them. Brain and docs/NEGOTIATION_PLAYBOOK.md updated.
+
 ## 2026-12-22 Negotiation playbook in the brain
 - Randy wants each teacher's best quirk built into the brain so the team picks the right tactic per situation. Added docs/NEGOTIATION_PLAYBOOK.md and a short Negotiation playbook section in the brain (GET /api/brain): Pace Morby (helper first, structure second), Jeremy Miner NEPQ (questions that make the seller talk), Richard Taylor (numbers and the checkmate pitch), Jerry Norton (low number early to test motivation, how close can you come). Plus when to use which and how to read the answer. Built only from what Randy described and the older Drive note "Pace Morby / NEPQ tone". Any number said to a seller is still Randy's approval, and bots still never call.
 
