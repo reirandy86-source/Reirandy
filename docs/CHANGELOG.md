@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Call request fallback
+- Randy 12/22: when someone asks for a call or there is only a number, the team uses a fallback instead of taking the call: he works 12 hour shifts at a steel mill, cannot have his phone out, reads and answers messages through an earbud, text or email is fastest, home around 8 in the evening. Added to the brain rules and the playbook. The team never offers or agrees to a call time. Texts still need his approval per message, and Grok reads his Google Messages.
+
 ## 2026-12-22 More teachers in the negotiation playbook
 - Randy said add the good things from Chris Voss, Tom Krol, Sam Primm, Ryan Pineda, Brandon Turner and Gino Barbaro. Voss (calibrated how and what questions, mirror, label, no oriented questions, summarize to that is right) is detailed. The others are short general lessons marked as not from Randy's own notes, so he can correct them. Brain and docs/NEGOTIATION_PLAYBOOK.md updated.
 

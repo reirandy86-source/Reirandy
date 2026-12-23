@@ -56,5 +56,12 @@ Randy wants the best quirk from each teacher built into the brain, and the team 
 - Goes quiet: soft follow up, one question, no pressure.
 - Wants a call, an NDA or says anything about an offer or contract: straight to Randy.
 
+## When someone asks for a call, or there is no email (Randy 12/22)
+- Fallback, in Randy's voice and worded fresh each time, never copied word for word: he works 12 hour shifts at a steel mill, is not allowed to have his phone out, and reads and answers messages through an earbud, so text or email is the fastest way to reach him. He is home around 8 in the evening. Randy said to use this so we do not have to take a call.
+- Push the conversation to text or email. Do not offer a call time and do not agree to one. A call time is Randy's decision, so any draft that offers one waits for him.
+- Randy's own words: use it as a fallback, so the team can keep running the conversation and he does not get stuck on a call without knowing the details.
+- Text replies still need Randy's approval for each message. Only people who opted in or texted him first get texts. Grok can read his Google Messages, so Grok watches them along with Muse watching the inbox and Messenger.
+- NDAs and anything about an offer, price or contract still go to Randy.
+
 ## Add to this
 When Randy shares a new tactic or a call goes a certain way, append one dated line here under the style it came from, and tell the board.
