@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Reverse wholesale buyer heads up allowed after the agent or owner is willing to hear an offer
+- Randy 12/22: the no marketing rule has one exception. Once we have talked to the agent or owner and know there is room to negotiate or they will hear an offer, we may privately message a fitting buyer with a short heads up (no address, MLS or property name), ask if it fits and what they would pay, and offer more info or an introduction to the agent. Drafts only, Randy approves each message.
+
 ## 2026-12-22 No marketing a property we do not have under contract
 - Randy 12/22: we never market or post a property we do not have under contract. Added to the brain rules. The idea of a public buyer wanted post for Keenan Ave is dropped. Buyers come from private outreach and buy box pulls.
 
