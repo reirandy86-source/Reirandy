@@ -293,3 +293,20 @@ test('standing approval: only Randy turns it on; eligible first contact auto-app
   x = await mk('F Park \u2014 6 F St, Tyler, TX', 'TX', good, 'f1@example.com'); assert.match(x.r.auto_hold, /cap/);
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('routine replies auto-approve only with the replies switch and all three bots agreeing', async () => {
+  const { srv, app } = await setup();
+  const o = await app.upsertDeal({ lane: 'rv_park', address: 'R Park \u2014 9 R St, Tyler, TX', state: 'TX', inputs: { source_type: 'broker' } }, 'claude_code');
+  const body = 'Hey Sam, thanks for sending that over. Is the well and septic inspection report available?\n\nThanks,\nRandy Nickerson, 503 910 1853';
+  const d = await app.createDraft({ deal_id: o.id, kind: 'reply', body, subject: 'Re: Park' }, 'claude_code');
+  await app.setDraftTo(d.id, 'sam@example.com', 'claude_code', false);
+  assert.equal(await app.maybeAutoApprove(d.id), null); // replies switch off
+  await app.setAutosend(false, 10, 'randy', true);
+  assert.match(await app.maybeAutoApprove(d.id), /grok_bot/);
+  await app.postMessage({ channel: 'shared', body: 'AGREED draft ' + d.id }, 'grok_bot');
+  assert.match(await app.maybeAutoApprove(d.id), /muse/);
+  await app.postMessage({ channel: 'shared', body: 'AGREED draft ' + d.id }, 'muse');
+  assert.equal(await app.maybeAutoApprove(d.id), true);
+  assert.equal((await app.q1('SELECT state FROM drafts WHERE id=?', d.id)).state, 'approved');
+  srv.closeAllConnections?.(); srv.close();
+});

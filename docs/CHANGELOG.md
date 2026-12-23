@@ -1,5 +1,9 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Routine replies can go out once all three bots agree (switch off until Randy taps it)
+- Randy 12/22 said yes to routine replies going out on their own once Claude Code, Grok and Muse agree. Second switch, More tab, Team sending, Replies. Only Randy's login can flip it. Default OFF.
+- How it works: a reply draft goes out only when all three bots have posted AGREED draft N on the board (the author counts as one), the replies switch is on, the draft has a recipient, the card is not a wholesaler or dead deal, and the text passes the same checks (no NDA, offer, price, dollar amount, contract, money or call talk, one question, no dashes or parentheses, signed Randy). Cap 20 a day. Logged as standing_approval in the audit log. Test added.
+
 ## 2026-12-22 Team sending for first contact (off until Randy taps it on)
 - Randy 12/22 said yes to the team sending first contact emails to listing agents and owners on its own. Built as a switch only Randy can flip: More tab, Team sending (or POST /api/autosend from his login). Bots cannot turn it on. Default is OFF.
 - When ON, the server approves a first contact email only if it passes every check: email to an agent or owner, not a wholesaler deal, not dead, not Oregon (those need the disclosure PDF, so Randy approves), state rule passes, card not contacted before, contact not messaged in 14 days, no NDA, offer, price, dollar amount, contract, money or call talk, one question at most, no dashes, parentheses or bullets, signed Randy, kill switch off, and under the daily cap (10, Randy can change it). Every auto approval is logged as standing_approval in the audit log. The sender bot then sends it like any approved draft and logs it.
