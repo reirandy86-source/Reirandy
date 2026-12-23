@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Check past conversations first, including Jordan's
+- Randy 12/22: before pitching a buyer or messaging a seller, bring in past conversations from Randy's Gmail, the Jordan mailbox (Muse sends as Jordan), Messenger and the old CRM. Added to the brain rules. Alex Cabello's buyer note updated from his 10/22 email: subject-to preferred, rentals need 15 percent cash on cash after everything on total cash in.
+
 ## 2026-12-22 Reverse wholesale buyer heads up allowed after the agent or owner is willing to hear an offer
 - Randy 12/22: the no marketing rule has one exception. Once we have talked to the agent or owner and know there is room to negotiate or they will hear an offer, we may privately message a fitting buyer with a short heads up (no address, MLS or property name), ask if it fits and what they would pay, and offer more info or an introduction to the agent. Drafts only, Randy approves each message.
 
