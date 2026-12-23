@@ -1,7 +1,13 @@
 # Changelog (for Randy)
 
+## 2026-12-22 One agent, one message, and the brain rules
+- Randy 12/22: the same agent must never get the same message on every one of their listings. Code now blocks a bot from putting a second first-contact draft (outreach or package request) to the same contact about a different card within 14 days. Combine their listings into one message. Randy can always override. Replies are exempt. Test added.
+- Rules: removed the old line that every outreach draft asks if the property is still available (Randy overrode it); added one agent one message and update the CRM on the fly (card or buyer updated the same turn for every reply, send, call, buyer box or status change).
+- Process (Randy 12/22): buyer first. Get complete buy boxes, search deals that fit them, get the facts, underwrite, check privately with a buyer, bring Randy one package with the structure, he approves, then the offer. Pre-approved message types are only a plan until Randy confirms the list. Every send still needs his approval today.
+- Fixed an earlier line below: La Veta reply 449 bounced and was not delivered.
+
 ## 2026-12-22 Deal math must include vacancy, reserves and closing costs
-- Standing rule from Randy: every number given to him already includes vacancy, reserves, management, closing costs and a real down payment, with assumptions stated. Added to the brain rules and CLAUDE.md. La Veta reply 449 sent to Samy Alkaihal (no price, asks for T12 and reservations), logged on card 6.
+- Standing rule from Randy: every number given to him already includes vacancy, reserves, management, closing costs and a real down payment, with assumptions stated. Added to the brain rules and CLAUDE.md. La Veta reply 449 to Samy Alkaihal (no price, asks for T12 and reservations) was logged as sent but it BOUNCED (address not found), so it was never delivered. Correction 12/22.
 
 ## 2026-12-22 Drafts must sound like Randy typed them
 - Standing rule from Randy: every email, text and outreach draft is written like he typed it himself, short and casual with contractions, never stiff or AI sounding, so it can be sent as is. Added to the brain rules (lib/rules.js) and CLAUDE.md. Also: do not ask a seller if a property is still available when they just sent us the financials.

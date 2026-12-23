@@ -265,3 +265,15 @@ test('out-of-state single family stays blocked unless Randy-flagged as researche
   assert.equal(legal.outreachGate('sfr', 'FL', { sfr_outside_ok: 'yes' }).allowed, false);
   assert.equal(legal.outreachGate('sfr', 'OR', {}).allowed, true);
 });
+
+test('one agent, one message: a second first-contact draft to the same contact about another card is blocked', async () => {
+  const { srv, app } = await setup();
+  const a = await app.upsertDeal({ lane: 'rv_park', address: 'A Park \u2014 1 A St, Tyler, TX', state: 'TX', inputs: { source_type: 'broker' } }, 't');
+  const b = await app.upsertDeal({ lane: 'rv_park', address: 'B Park \u2014 2 B St, Tyler, TX', state: 'TX', inputs: { source_type: 'broker' } }, 't');
+  const d1 = await app.createDraft({ deal_id: a.id, kind: 'package_request', body: 'x' }, 't');
+  const d2 = await app.createDraft({ deal_id: b.id, kind: 'package_request', body: 'x' }, 't');
+  await app.setDraftTo(d1.id, 'agent@example.com', 'bot', false);
+  await assert.rejects(() => app.setDraftTo(d2.id, 'agent@example.com', 'bot', false), /ONE message/);
+  await app.setDraftTo(d2.id, 'agent@example.com', 'randy', true); // Randy can override
+  srv.closeAllConnections?.(); srv.close();
+});
