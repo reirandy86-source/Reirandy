@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Keenan Ave offer sent to Jackie Powers
+- Randy approved in chat and the offer email went out as a reply in Jackie's thread (draft 471): 45,000 cash, or 55,000 with 30 percent down and a 38,500 seller note at 5 percent interest only, 7 year balloon, first position. Logged on card 322 and with POST /api/drafts/471/sent. Ohio wholesaler disclosure still goes to the record owner with the written offer.
+
 ## 2026-12-22 Rental and BRRRR buyers are underwritten rent ready with every unit rented
 - Randy 12/22: when we sell to a rental or BRRRR buyer who does light renos and rents both sides, run the numbers that way. Added to the brain rule and docs/BUYER_TYPE_CHECK.md, with the conservative current rent case shown beside it and a note that small refinances are hard to get.
 
