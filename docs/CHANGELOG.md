@@ -1,5 +1,10 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Team sending for first contact (off until Randy taps it on)
+- Randy 12/22 said yes to the team sending first contact emails to listing agents and owners on its own. Built as a switch only Randy can flip: More tab, Team sending (or POST /api/autosend from his login). Bots cannot turn it on. Default is OFF.
+- When ON, the server approves a first contact email only if it passes every check: email to an agent or owner, not a wholesaler deal, not dead, not Oregon (those need the disclosure PDF, so Randy approves), state rule passes, card not contacted before, contact not messaged in 14 days, no NDA, offer, price, dollar amount, contract, money or call talk, one question at most, no dashes, parentheses or bullets, signed Randy, kill switch off, and under the daily cap (10, Randy can change it). Every auto approval is logged as standing_approval in the audit log. The sender bot then sends it like any approved draft and logs it.
+- Replies in a conversation are not covered by this switch. They go through all three bots and are held for Randy unless he says otherwise. Test added.
+
 ## 2026-12-22 One agent, one message, and the brain rules
 - Randy 12/22: the same agent must never get the same message on every one of their listings. Code now blocks a bot from putting a second first-contact draft (outreach or package request) to the same contact about a different card within 14 days. Combine their listings into one message. Randy can always override. Replies are exempt. Test added.
 - Rules: removed the old line that every outreach draft asks if the property is still available (Randy overrode it); added one agent one message and update the CRM on the fly (card or buyer updated the same turn for every reply, send, call, buyer box or status change).

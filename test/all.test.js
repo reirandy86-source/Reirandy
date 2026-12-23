@@ -277,3 +277,19 @@ test('one agent, one message: a second first-contact draft to the same contact a
   await app.setDraftTo(d2.id, 'agent@example.com', 'randy', true); // Randy can override
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('standing approval: only Randy turns it on; eligible first contact auto-approves; sensitive, Oregon, repeat and cap are held', async () => {
+  const { srv, app } = await setup();
+  const mk = async (addr, st, body, to) => { const o = await app.upsertDeal({ lane: 'rv_park', address: addr, state: st, inputs: { source_type: 'broker' } }, 't');
+    const d = await app.createDraft({ deal_id: o.id, kind: 'package_request', body, subject: 'Hello' }, 't'); const r = await app.setDraftTo(d.id, to, 'bot', false); return { o, d, r }; };
+  const good = 'Hey Sam, I saw your RV park listing in Tyler and I am interested. Can you send me the rent roll and the last twelve months of income and expenses?\n\nThanks,\nRandy Nickerson, 503 910 1853';
+  let x = await mk('A Park \u2014 1 A St, Tyler, TX', 'TX', good, 'a1@example.com');
+  assert.equal(x.r.auto_approved, false); // off by default
+  await app.setAutosend(true, 2, 'randy');
+  x = await mk('B Park \u2014 2 B St, Tyler, TX', 'TX', good, 'b1@example.com'); assert.equal(x.r.auto_approved, true);
+  x = await mk('C Park \u2014 3 C St, Tyler, TX', 'TX', good + ' I can offer 500k.', 'c1@example.com'); assert.match(x.r.auto_hold, /offer|price/);
+  x = await mk('D Park \u2014 4 D St, Salem, OR', 'OR', good, 'd1@example.com'); assert.match(x.r.auto_hold || '', /Oregon|state or lane/);
+  x = await mk('E Park \u2014 5 E St, Tyler, TX', 'TX', good, 'e1@example.com'); assert.equal(x.r.auto_approved, true);
+  x = await mk('F Park \u2014 6 F St, Tyler, TX', 'TX', good, 'f1@example.com'); assert.match(x.r.auto_hold, /cap/);
+  srv.closeAllConnections?.(); srv.close();
+});
