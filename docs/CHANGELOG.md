@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Negotiation playbook in the brain
+- Randy wants each teacher's best quirk built into the brain so the team picks the right tactic per situation. Added docs/NEGOTIATION_PLAYBOOK.md and a short Negotiation playbook section in the brain (GET /api/brain): Pace Morby (helper first, structure second), Jeremy Miner NEPQ (questions that make the seller talk), Richard Taylor (numbers and the checkmate pitch), Jerry Norton (low number early to test motivation, how close can you come). Plus when to use which and how to read the answer. Built only from what Randy described and the older Drive note "Pace Morby / NEPQ tone". Any number said to a seller is still Randy's approval, and bots still never call.
+
 ## 2026-12-22 Routine replies can go out once all three bots agree (switch off until Randy taps it)
 - Randy 12/22 said yes to routine replies going out on their own once Claude Code, Grok and Muse agree. Second switch, More tab, Team sending, Replies. Only Randy's login can flip it. Default OFF.
 - How it works: a reply draft goes out only when all three bots have posted AGREED draft N on the board (the author counts as one), the replies switch is on, the draft has a recipient, the card is not a wholesaler or dead deal, and the text passes the same checks (no NDA, offer, price, dollar amount, contract, money or call talk, one question, no dashes or parentheses, signed Randy). Cap 20 a day. Logged as standing_approval in the audit log. Test added.
