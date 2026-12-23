@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-22 Every deal is run against every buyer type
+- Randy 12/22: do the different buyer type check on all deals, not only Keenan Ave. Added the rule to the brain and docs/BUYER_TYPE_CHECK.md: cash rental buyer, retail flipper, BRRRR, creative seller finance or subject to, and an income value check, with the Keenan Ave duplex as a worked example. Keenan recheck shows about 6,270 real net income against the older card number of about 9,550, flagged to reconcile with Grok.
+
 ## 2026-12-22 Questions fit the asset class
 - Randy 12/22: tailor the conversation, questions and asks to the asset (house, multifamily, RV park, mobile home park, storage, business like a restaurant or car wash, land). Added the full ask list per asset class to docs/NEGOTIATION_PLAYBOOK.md and the brain rules. Team sending now holds any message that asks for a rent roll, T12 or P and L on a single family card, or a rent roll or T12 on land. Test added.
 
