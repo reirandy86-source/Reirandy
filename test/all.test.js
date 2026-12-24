@@ -372,3 +372,20 @@ test('Connect ChatGPT: public schema, key alone logs in as chatgpt, can draft an
   assert.equal((await fetch(base + '/api/me', { headers: { authorization: 'Bearer m1' } })).status, 401);   // a plain bot secret without x-bot still does not work
   srv.closeAllConnections(); srv.close();
 });
+
+test('chatgpt key is limited to the schema calls on every route, and only failed logins count toward the limit', async () => {
+  const { srv, base, app } = await setup(); const tok = await human(base);
+  const r = await (await fetch(base + '/api/botkey', { method: 'POST', headers: { authorization: 'Bearer ' + tok }, body: JSON.stringify({ bot: 'chatgpt' }) })).json();
+  const G = { authorization: 'Bearer ' + r.key, 'content-type': 'application/json' }, X = { ...G, 'x-bot': 'chatgpt' };
+  const d = await (await fetch(base + '/api/drafts', { method: 'POST', headers: G, body: JSON.stringify({ channel: 'email', kind: 'outreach', subject: 's', body: 'hi' }) })).json();
+  for (const H of [G, X]) {   // key alone and key with x-bot both get the same limits
+    for (const [m, p] of [['POST', '/api/drafts/' + d.id + '/sent'], ['GET', '/api/outbox'], ['POST', '/api/drafts/' + d.id + '/to'], ['POST', '/api/wake'], ['PATCH', '/api/contacts/1'], ['GET', '/api/contacts'], ['GET', '/api/audit'], ['POST', '/api/deals/1/merge']])
+      assert.equal((await fetch(base + p, { method: m, headers: H, body: m === 'GET' ? undefined : JSON.stringify({ randy_ok: true, note: 'ten chars or more' }) })).status, 403, m + ' ' + p);
+  }
+  assert.equal((await app.q1("SELECT state FROM drafts WHERE id=?", d.id)).state, 'pending');
+  for (let i = 0; i < 25; i++) await fetch(base + '/api/brain', { headers: G });          // many good calls never lock it out
+  assert.equal((await fetch(base + '/api/brain', { headers: G })).status, 200);
+  for (let i = 0; i < 22; i++) await fetch(base + '/api/me', { headers: { authorization: 'Bearer dd_' + String(i).padStart(48, 'x') } });
+  assert.equal((await fetch(base + '/api/me', { headers: { authorization: 'Bearer dd_' + 'y'.repeat(48) } })).status, 429);
+  srv.closeAllConnections(); srv.close();
+});

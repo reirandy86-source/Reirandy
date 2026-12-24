@@ -227,3 +227,9 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - NEW: GET /api/openapi.json (public, no secret): getBrain, getRules, list/upsert deals, read/post board, list/create drafts. Nothing that approves, sends, kills, or makes keys.
 - NEW: a chatgpt key works with one Bearer header (ChatGPT Actions sends only one). Only the chatgpt key works that way, the other bots still need x-bot. Failed tries are rate limited and audited. chatgpt has write scope like the other bots, so it can draft and post but a draft still needs Randy's approval, and it does not count toward the three bot AGREED check for team sending.
 - Cache v27. One new test; suite passes.
+
+## 2026-12-24 ChatGPT key limited to the schema (Grok review 602)
+- FIX: the chatgpt bot can now only call the routes listed in /api/openapi.json (read brain, rules, deals, board, drafts; post deals, board, drafts). Everything else returns 403 and is audited, whether the key comes alone or with x-bot. Before this it was a normal write bot, which could have marked a draft sent.
+- FIX: only failed key-only logins count toward the 20 a minute limit. Good calls never lock it out.
+- FIX: the deal schema now requires address, state and lane and lists the lane values.
+- The button is labeled "Connect ChatGPT (testing)" and the steps say OpenAI reports Custom GPTs were retired Dec 11, so it may not work yet. Cache v28.
