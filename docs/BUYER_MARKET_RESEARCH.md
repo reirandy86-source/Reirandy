@@ -18,5 +18,11 @@ Randy 12/23: do not ask buyers right now (holidays). Use public sources. Numbers
 - Fannie cash out: 75 percent LTV one unit, 70 percent two to four units. Confirmed.
 - DSCR: some programs have no minimum or 0.75, some need no seasoning for cash out, so it is 0 to 12 months by lender. Most lenders 100K minimum loan (one confirmed), a few 50K (not verified). DSCR Direct 12/23 cash out 75 percent LTV about 6.99 percent for a 780 FICO.
 
+## Public posts, thin anecdotes only (Grok 12/23, BiggerPockets, read only)
+- Oregon: one first time Portland flip buyer penciling ARV about 400K, buy 230 to 250K, rehab 60 to 70K, 6 month hard money, ZIPs 97206, 97266, 97218. Sewer scope and oil tank sweep are musts there.
+- Ohio (Cleveland): out of state buyers mostly ask for turnkey rent ready rentals or small multifamily. One investor says typical value about 115K, Clark-Fulton about 108K, 44105 and 44108 are for cash flow and Section 8, not flips. A reply says underwrite 8 to 10 percent vacancy and 10 percent maintenance and capex.
+- Alaska: no buyer threads found. Facebook groups still to be read by Muse.
+- No stated percent of ARV, cap rate or cash on cash targets, and no real deals with price and result found. Treat as anecdotes, not market data.
+
 ## Still to do
 Mine public Facebook investor group posts and YouTube for what buyers say they want (Muse and Grok only, Claude Code cannot log in). Do not post or promote anywhere.
