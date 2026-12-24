@@ -28,6 +28,18 @@ test('underwrite: multifamily seller finance + subto + stress + balloon', () => 
   assert.ok(r.structures.subject_to.stress_25.noi < r.structures.subject_to.noi);
   assert.ok(r.flags.some(f => f.startsWith('SUBTO')));
 });
+test('underwrite: no zero opex default, no stacking, assumptions returned', () => {
+  const sfr = uw.underwrite({ lane: 'sfr', price: 150000, units: 1, monthly_rent_per_unit: 1500, vacancy_pct: 8 });
+  assert.ok(sfr.opex > 0 && sfr.assumptions.opex_mode === 'default_all_in' && sfr.assumptions.opex_pct_used === 35);
+  const it = uw.underwrite({ lane: 'sfr', price: 150000, units: 1, monthly_rent_per_unit: 1500, vacancy_pct: 8, taxes_annual: 2400, insurance_annual: 1200 });
+  assert.equal(it.assumptions.opex_mode, 'default_controllable_plus_itemized');
+  assert.equal(it.assumptions.opex_pct_used, 18);
+  assert.ok(it.opex < sfr.opex + 1 && it.opex > 0);
+  const st = uw.underwrite({ lane: 'multifamily', price: 500000, units: 4, monthly_rent_per_unit: 1500, opex_pct: 40, taxes_annual: 9000 });
+  assert.ok(st.flags.some(f => f.startsWith('OPEX_STACKED')));
+  const land = uw.underwrite({ lane: 'land', price: 100000 });
+  assert.equal(land.opex, 0);
+});
 test('commercial subto flags personal guarantee', () => {
   const r = uw.underwrite({ lane: 'mhp', price: 900000, units: 30, monthly_rent_per_unit: 450, subto: { existing_balance: 750000, rate_pct: 4, years_left: 20 } });
   assert.ok(r.structures.subject_to.risk_flags.includes('personal_guarantee_possible'));

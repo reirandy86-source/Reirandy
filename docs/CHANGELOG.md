@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-23 Underwriting: no more zero expense default
+- Grok audit (msg 467) found three bugs in lib/underwrite.js, all confirmed in the live code: single family defaulted to 0 percent expenses, a percent could stack on top of itemized taxes and insurance, and no assumptions were returned. Fixed: every lane now has a non zero default (single family 35 percent all in, or 18 percent when taxes and insurance are itemized), explicit numbers are never changed but stacking is flagged OPEX_STACKED, and every result carries an assumptions object. Land stays 0. Tests added. This follows Randy's 12/22 deal math rule.
+
 ## 2026-12-23 Etsy and Payhip Wave 1 QA
 - Reviewed Grok's three Wave 1 products from Drive: no personal data, no formula errors, apps clean. One fix to the deal analyzer dashboard (n/a for wholesale return). Polished zip on Drive. Nothing published or spent.
 
