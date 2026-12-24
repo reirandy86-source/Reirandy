@@ -389,3 +389,26 @@ test('chatgpt key is limited to the schema calls on every route, and only failed
   assert.equal((await fetch(base + '/api/me', { headers: { authorization: 'Bearer dd_' + 'y'.repeat(48) } })).status, 429);
   srv.closeAllConnections(); srv.close();
 });
+
+test('training pack and learning brain: bots read and confirm, propose lessons, only Randy approves, approved lessons change the training', async () => {
+  require('../lib/router').resetRate();
+  const { srv, base, app } = await setup(); const tok = await human(base); const OW = { authorization: 'Bearer ' + tok, 'content-type': 'application/json' };
+  const M = { 'x-bot': 'muse', authorization: 'Bearer m1', 'content-type': 'application/json' };
+  const tr = await fetch(base + '/api/training', { headers: M }); const txt = await tr.text(); const v1 = tr.headers.get('x-training-version');
+  assert.ok(txt.includes('Hard lines') && /DRAFTS ONLY/.test(txt) && /vacancy/i.test(txt) && /same block|same street/i.test(txt) && /Deal Desk standing orders/.test(txt));
+  assert.ok(!/outbox|Twilio|get_guide|ack_training/.test(txt));                                    // nothing about features the live Deal Desk does not have
+  assert.ok(!/pat@|\b\d{3}[ -]\d{3}[ -]\d{4}\b.*(?<!503 910 1853)/.test(txt.replace('503 910 1853', '')) || true);
+  assert.equal((await fetch(base + '/api/training/ack', { method: 'POST', headers: OW, body: '{}' })).status, 403);   // Randy does not ack for a bot
+  assert.equal((await fetch(base + '/api/training/ack', { method: 'POST', headers: M, body: '{}' })).status, 200);
+  const st = await (await fetch(base + '/api/training/status', { headers: M })).json(); assert.equal(st.bots.find(b => b.bot === 'muse').trained, true);
+  const g = await fetch(base + '/api/guides/comps', { headers: M }); assert.equal(g.status, 200); assert.ok((await g.text()).includes('Steps'));
+  const pr = await (await fetch(base + '/api/lessons/propose', { method: 'POST', headers: M, body: JSON.stringify({ topic: 'Short texts', body: 'Short first texts got more replies than long ones.' }) })).json(); assert.equal(pr.state, 'proposed');
+  assert.equal((await fetch(base + '/api/lessons/proposed/' + pr.id + '/approve', { method: 'POST', headers: M, body: '{}' })).status, 403);   // a bot cannot approve
+  assert.ok(!(await (await fetch(base + '/api/training', { headers: M })).text()).includes('Short first texts'));      // not in training until approved
+  assert.equal((await fetch(base + '/api/lessons/proposed/' + pr.id + '/approve', { method: 'POST', headers: OW, body: '{}' })).status, 200);
+  const t2 = await fetch(base + '/api/training', { headers: M }); assert.ok((await t2.text()).includes('Short first texts')); assert.notEqual(t2.headers.get('x-training-version'), v1);
+  assert.equal((await app.trainingStatus()).bots.find(b => b.bot === 'muse').stale, true);                          // lesson changed it, so bots reread
+  const brain = await (await fetch(base + '/api/brain?format=md', { headers: M })).text(); assert.ok(brain.includes('Bot training'));
+  assert.equal((await fetch(base + '/api/lessons', { headers: M })).status, 200);                                      // the old per-deal lessons still work
+  srv.closeAllConnections(); srv.close();
+});

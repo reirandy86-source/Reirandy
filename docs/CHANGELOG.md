@@ -233,3 +233,9 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - FIX: only failed key-only logins count toward the 20 a minute limit. Good calls never lock it out.
 - FIX: the deal schema now requires address, state and lane and lists the lane values.
 - The button is labeled "Connect ChatGPT (testing)" and the steps say OpenAI reports Custom GPTs were retired Dec 11, so it may not work yet. Cache v28.
+
+## 2026-12-24 Training pack and learning brain (moved over from the new CRM, Randy said yes; Twilio left out because he texts with Google Messages)
+- NEW: GET /api/training (markdown, x-training-version header). One pack every bot reads first: who Randy is, the hard lines (lib/rules.js), standing orders, how to work a deal, deal math with vacancy, reserves, management, closing costs and a real down payment, comping ladder, rehab from photos, rent estimate, list pulling, first touch, follow up, replies, techniques, pipeline, self check. Bots confirm with POST /api/training/ack. GET /api/training/status shows who is trained or needs to reread. GET /api/guides and /api/guides/:id.
+- NEW: learning brain. Bots POST /api/lessons/propose (max 20 waiting each). Only Randy approves or rejects (More tab, What the bots learned). Approved lessons join the training and change its version, so bots reread. Bots cannot approve. Stored in a new table `learned` created on first use (no migration needed). The old per-deal /api/lessons is unchanged.
+- The brain now shows Bot training and Lessons waiting on Randy. ChatGPT's allowed calls now include training, ack and propose lesson. db adapters also return `changes`. Cache v29. One new test; suite passes (31).
+- Not moved: Twilio and the connections hub. Randy texts through Google Messages.
