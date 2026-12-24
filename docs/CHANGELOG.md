@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-23 Deal analyzer sample deal rebuilt (Etsy and Payhip product 02)
+- Randy asked for a believable sample. One coherent deal in both the spreadsheet and the app: flip 27 percent, rental DSCR 2.27, BRRRR DSCR 1.24, one contingency only. Cover image rebuilt. New zip on Drive. Nothing published.
+
 ## 2026-12-23 Closing costs default
 - Underwriting now assumes 3 percent closing costs when none are entered (Grok cross check, Randy's 12/22 deal math rule). An explicit 0 stays 0. Shown in the assumptions block.
 
