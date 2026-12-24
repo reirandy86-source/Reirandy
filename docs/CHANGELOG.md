@@ -2,6 +2,7 @@
 
 ## 2026-12-24 Deal Desk look update, tarot app, side products (Randy typed: yes, just do not lose anything)
 - Deal Desk: the Bot Swarm look (night background, honey amber accent, hexagon mesh) added as a CSS block at the end of the style section in public/index.html, plus theme-color. LOOK ONLY. No code, data, route, rule or text change. Name stays Deal Desk. 28 tests pass. To undo, delete the block that starts with /* Swarm theme.
+- Name: the app header, page title and home screen name now read Bot Swarm instead of Deal Desk (Randy typed: both, rename and preview). The live address, bot keys, data and every route are unchanged. To undo, set the two lines back to Deal Desk in public/index.html and public/manifest.webmanifest.
 - Grit & Grid tarot app hosted free at grit-grid-tarot.pages.dev (Cloudflare Pages, built from the sellable PWA, tested by Claude Code on a real Android phone: install, offline, saves). Bundle v3 on Payhip and Gumroad at 12.99 (Randy). Journal tab got a Start your journal hint.
 - Promo: v2 app-first pack in Drive. Pinterest pins are live (Grok, Randy's yes in Grok's chat 1:03 AM PT). Grok to post a promo log on the board.
 - Bot Swarm CRM Phase 1 pushed (commit a7f5753): bot registry with revoke, brain templates plus Blank Brain, setup wizard. Waiting on Grok's independent check.
