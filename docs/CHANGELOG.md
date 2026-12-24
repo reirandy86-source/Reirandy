@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-23 Buyer market research
+- Added docs/BUYER_MARKET_RESEARCH.md: public numbers on what flip, rental and BRRRR buyers pay, checked by Grok. Oregon flip buyers look weak (Portland gross ROI 6.1 percent).
+
 ## 2026-12-23 Alex Cabello is still a buyer
 - Randy said Alex is still a buyer (wants subject-to deals, last email 10/22). Removed my warning on buyer 78 and settled conflict 1 in docs/KNOWLEDGE_INDEX.md.
 
