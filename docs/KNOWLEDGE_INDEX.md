@@ -24,7 +24,7 @@ Randy 12/22: pull everything he has already gone through (Grok, Claude, the proj
 Jordan is the outreach persona, a Zoho mailbox (jordan@randybuyshomes.com) that Muse and Grok use for first touch emails to listing agents (OR, FL, OH, TX, up to 40 a day when it ran) and hourly replies to agents (questions auto send, offers go to Randy). Those routines were paused 11/18. Jordan's conversations live in that Zoho mailbox, which Claude Code cannot read. Muse can only read it when a site approval is granted. Jordan style = chat back and forth, get the questions answered, find room, then send an offer.
 
 ## Conflicts to settle with Randy (do not guess)
-1. 12/17 hard rules say Alex Cabello is no longer a buyer and Ohio and Indiana are out. Since then Randy worked Keenan Ave in Dayton. Is Alex a buyer again, and are Ohio multifamily deals allowed?
+1. SETTLED (Randy 12/23, typed): Alex Cabello is still a buyer, the 12/17 line saying otherwise is wrong. He wants subject-to deals (last email 10/22). Ohio multifamily is allowed again (Keenan).
 2. Buyer cash on cash floor: 9 percent (Randy 10/11, growth plan) vs 8 percent hard minimum (Grok note 10/16). Alex himself wants 15 percent.
 3. Who sends offers: 12/17 says Randy from randy@randybuyshomes.com (Zoho), not Jordan and not Gmail. Randy has been sending from reirandy86 Gmail. Which one is right?
 4. Oregon: Oct growth plan said hold Oregon marketing until OREA registration, 12/17 says Randy holds his Oregon wholesaler license. Confirm.

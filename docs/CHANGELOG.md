@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-23 Alex Cabello is still a buyer
+- Randy said Alex is still a buyer (wants subject-to deals, last email 10/22). Removed my warning on buyer 78 and settled conflict 1 in docs/KNOWLEDGE_INDEX.md.
+
 ## 2026-12-22 Old notes merged into the brain (first pass)
 - Read Drive docs 15 HARD RULES (Oregon), 07 GROWTH PLAN and the 11/18 CLAUDE HANDOFF. Added flip offer math, seller finance defaults, Randy's time budget, follow up service levels and who Jordan is to the brain rules. New docs/KNOWLEDGE_INDEX.md maps every note source, what is merged, what is not, and four conflicts for Randy to settle (Alex Cabello status, 8 vs 9 percent floor, which email sends offers, Oregon license).
 
