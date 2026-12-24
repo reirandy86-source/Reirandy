@@ -205,16 +205,17 @@ async function more(m){const iv=await api('/api/investor');const k=await api('/a
   <button class="b ghost" id="lo" style="width:100%">Sign out</button>`;
   m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;cur=null;render();window.scrollTo(0,0)});
   $('#gptA').onclick=async()=>{try{if(!confirm('Make a key for ChatGPT? An older ChatGPT key stops working.'))return;const r=await api('/api/botkey','POST',{bot:'chatgpt'});
-    const steps=`Connect ChatGPT. TESTING ONLY: OpenAI says Custom GPTs were retired on Dec 11, so step 1 may not exist for you. If you cannot find Create GPT and Actions, this will not work yet. It can read the Deal Desk and write drafts. It can never approve or send.
-1. In ChatGPT make a GPT: Explore GPTs, Create, Configure.
-2. Under Actions tap Create new action.
-3. Authentication: API Key, Auth Type Bearer, paste this key (shown only once):
-${r.key}
-4. Schema: Import from URL, paste:
-${location.origin}/api/openapi.json
-5. In the GPT instructions paste: At the start of every chat call getBrain and read it. Drafts only. Randy approves every message, offer and price. Write drafts the way Randy types, short and casual. Never put phone numbers or emails in anything you post.
-6. Save.`;
-    $('#botkey').innerHTML=`<div class="bubble"><div class="mut">Copy this. The key will not be shown again.</div><textarea id="bk" rows="12" readonly>${esc(steps)}</textarea><button class="b ok" id="cp">Copy</button></div>`;
+    const addr=location.origin+'/api/mcp/'+r.key;
+    const steps=`Connect ChatGPT (testing). It can read the Deal Desk and write drafts. It can never approve or send.
+OpenAI retired Custom GPTs. Its replacement is a custom connector (MCP). OpenAI's help pages say those are for Business and Enterprise plans, and some reports say Plus and Pro with Developer mode. It may not be on Go. If you cannot find it, use the plain way at the bottom.
+1. In ChatGPT open Settings, then Apps or Connectors. Turn on Developer mode if it is there.
+2. Create or add a custom connector (custom MCP server).
+3. Address (this address holds the key, treat it like a password, it shows only once):
+${addr}
+4. Authentication: None. Save.
+5. In a chat, turn the connector on and say: Use Deal Desk. Call get_brain, then get_training and ack_training. Drafts only.
+Plain way that always works: More tab, Copy the brain, paste it into any ChatGPT chat. Drafts you copy and send yourself.`;
+    $('#botkey').innerHTML=`<div class="bubble"><div class="mut">Copy this. The key will not be shown again.</div><textarea id="bk" rows="14" readonly>${esc(steps)}</textarea><button class="b ok" id="cp">Copy</button></div>`;
     $('#cp').onclick=async()=>{const t=$('#bk');t.select();try{await navigator.clipboard.writeText(steps);$('#cp').textContent='Copied'}catch{document.execCommand('copy')}}}catch(e){alert(e.message)}};
 (async()=>{try{const ls=await api('/api/lessons/proposed');const w=ls.filter(l=>l.state==='proposed'),ok=ls.filter(l=>l.state==='approved');
     $('#lsn').innerHTML=(w.map(l=>`<div class="msg"><b>${esc(l.topic)}</b> <span class="chip">${esc(l.bot)}</span><div>${esc(l.body)}</div><button class="b ok" data-ld="${l.id}" data-a="approve">Approve</button> <button class="b ghost" data-ld="${l.id}" data-a="reject">No</button></div>`).join('')||'<span class="mut">Nothing waiting.</span>')+(ok.length?`<div class="mut" style="margin-top:8px">${ok.length} approved and in their training.</div>`:'');

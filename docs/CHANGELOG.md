@@ -244,3 +244,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - FIX: GET /api/training?format=json and GET /api/guides/:id?format=json return JSON ({version, text}) so Muse's helper can read them.
 - FIX: new section 0 "Which line wins" in the training: Randy's rules win over generic guides; the Team sending switch is the one exception to every message needing Randy; Oregon single family with the sfr_outside_ok exception; heads up vs buyer pitch are two steps; Oregon flip 70/75/80 governs over the generic 70 percent line; follow ups day 1, 3, 7 then weekly (the follow_up guide now says the same). The list-only boilerplate no longer appears in every guide.
 - Tests now check a bot gets 403 on approve, reject and retire of a lesson.
+
+## 2026-12-24 ChatGPT as a custom connector (MCP)
+- NEW: POST /api/mcp/<key> (or Authorization: Bearer on /api/mcp). A small MCP server so ChatGPT's custom connector, the replacement for Custom GPTs, can use the Deal Desk. Only the chatgpt bot's key opens it, any other bot key gets 401. Tools: get_brain, get_training, ack_training, get_rules, list_deals, upsert_deal, list_messages, post_message, list_drafts, create_draft, propose_lesson. Nothing approves, sends, kills or makes keys. Failed tries are limited and audited.
+- The Connect ChatGPT button now gives the connector steps (address with the key, Authentication None) and the plain fallback (Copy the brain). Cache v30.
+- Unconfirmed: OpenAI's help pages say custom MCP connectors are for Business and Enterprise (some reports say Plus and Pro in Developer mode). Randy is on Go and may not be able to add one.

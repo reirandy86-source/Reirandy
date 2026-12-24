@@ -412,3 +412,23 @@ test('training pack and learning brain: bots read and confirm, propose lessons, 
   assert.equal((await fetch(base + '/api/lessons', { headers: M })).status, 200);                                      // the old per-deal lessons still work
   srv.closeAllConnections(); srv.close();
 });
+
+test('MCP for ChatGPT: key in the address works, tools list and call run as chatgpt with the same limits, wrong or other-bot keys fail, nothing approves', async () => {
+  require('../lib/router').resetRate();
+  const { srv, base, app } = await setup(); const tok = await human(base);
+  const k = await (await fetch(base + '/api/botkey', { method: 'POST', headers: { authorization: 'Bearer ' + tok }, body: JSON.stringify({ bot: 'chatgpt' }) })).json();
+  const mk = await (await fetch(base + '/api/botkey', { method: 'POST', headers: { authorization: 'Bearer ' + tok }, body: JSON.stringify({ bot: 'muse' }) })).json();
+  const rpc = (key, body) => fetch(base + '/api/mcp/' + key, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const ini = await (await rpc(k.key, { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } })).json(); assert.equal(ini.result.serverInfo.name, 'deal-desk');
+  assert.equal((await rpc(k.key, { jsonrpc: '2.0', method: 'notifications/initialized' })).status, 202);
+  const tl = (await (await rpc(k.key, { jsonrpc: '2.0', id: 2, method: 'tools/list' })).json()).result.tools.map(t => t.name);
+  assert.ok(tl.includes('get_brain') && tl.includes('create_draft')); assert.ok(!tl.some(n => /approve|send|kill|key|sent/.test(n)));
+  const br = (await (await rpc(k.key, { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_brain', arguments: {} } })).json()).result; assert.equal(br.isError, false); assert.ok(br.content[0].text.includes('Deal Desk'));
+  const dr = (await (await rpc(k.key, { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'create_draft', arguments: { channel: 'email', kind: 'outreach', subject: 's', body: 'hi' } } })).json()).result; assert.equal(dr.isError, false);
+  assert.equal((await app.q1("SELECT author FROM drafts ORDER BY id DESC LIMIT 1")).author, 'chatgpt');
+  assert.equal((await (await rpc(k.key, { jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'approve_draft', arguments: {} } })).json()).error.code, -32602);
+  assert.equal((await rpc('dd_' + 'z'.repeat(48), { jsonrpc: '2.0', id: 6, method: 'tools/list' })).status, 401);
+  assert.equal((await rpc(mk.key, { jsonrpc: '2.0', id: 7, method: 'tools/list' })).status, 401);   // another bot's key does not open the ChatGPT door
+  assert.equal((await fetch(base + '/api/mcp/' + k.key)).status, 405);
+  srv.closeAllConnections(); srv.close();
+});
