@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 New Year Habit & Meal Reset Planner | Grit & Grid</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1c1e22"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Habit Meal">
+<style>
+:root{--bg:#f3f2ef;--panel:#ffffff;--panel2:#eceae5;--ink:#23262b;--mute:#5b6470;--line:#d9d6cf;--char:#23262b;--char2:#2f333a;--slate:#5b6470;--gold:#c9a24d;--goldlt:#f3e9d2;--input:#fff8e6;--good:#2e6b3a;--bad:#b23a2e;--shadow:0 6px 20px rgba(35,38,43,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header{background:linear-gradient(120deg,#1c1e22,#2f333a);color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold)}
+header h1{margin:0;font-size:22px;letter-spacing:.2px}
+header h1 span{color:var(--gold)}
+header .sub{opacity:.85;font-size:13px;margin-top:2px}
+.badge{display:inline-block;background:rgba(201,162,77,.18);border:1px solid rgba(201,162,77,.5);color:#f3e9d2;border-radius:999px;padding:3px 10px;font-size:12px;margin-right:6px}
+.htools{display:flex;gap:8px;flex-wrap:wrap}
+nav{display:flex;gap:4px;overflow-x:auto;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;color:var(--mute);padding:8px 12px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--char);color:#fff}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 60px}
+section.tab{display:none} section.tab.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:17px;border-bottom:2px solid var(--gold);padding-bottom:6px}
+.grid{display:grid;gap:14px}
+.g5{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+@media (max-width:980px){.g2{grid-template-columns:1fr}}
+.kpi{background:var(--char);color:#fff;border-radius:12px;padding:12px 14px;border-top:3px solid var(--gold)}
+.kpi .l{font-size:11px;color:var(--goldlt);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.kpi .v{font-size:26px;font-weight:700;margin-top:2px}
+.kpi .s{font-size:11px;color:#a7adb6}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.kpi .neg{color:#f2a19a}
+button.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:7px 12px;font:inherit;cursor:pointer}
+header button.btn{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}
+button.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--char);font-weight:700}
+button.btn.small{padding:3px 8px;font-size:13px}
+button.btn.danger{color:var(--bad)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+input.num{width:84px;text-align:right}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--char2);color:#fff;font-weight:600;text-align:center;padding:6px 4px;font-size:12px}
+td{border:1px solid var(--line);padding:3px 4px;text-align:center}
+td.lbl,th.lbl{text-align:left;padding-left:8px}
+td input,td select{border:1px solid transparent;background:var(--input);width:100%;padding:4px 6px;border-radius:6px}
+td input.num{width:100%}
+.scroll{overflow-x:auto}
+.hb{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--input);cursor:pointer;padding:0;font-size:13px;font-weight:700;color:var(--char)}
+.hb.on{background:var(--gold);border-color:var(--gold)}
+.hb.off{background:#e3e1dc;color:#b9b6ae;cursor:not-allowed}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;min-width:70px}
+.bar>i{display:block;height:100%;background:var(--gold)}
+.muted{color:var(--mute);font-size:13px}
+.chk{width:22px;height:22px;accent-color:var(--gold);cursor:pointer}
+.pill{display:inline-block;white-space:nowrap;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--panel2);color:var(--mute)}
+.pill.ok{background:#ddebd8;color:var(--good)}
+footer{color:var(--mute);font-size:12px;text-align:center;padding:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--char);color:#fff;padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;border:1px solid var(--gold)}
+.toast.show{opacity:1}
+@media print{header .htools,nav{display:none} section.tab{display:block} .card{box-shadow:none}}
+#tab-habits td,#tab-habits th{padding-left:2px;padding-right:2px}
+#tab-routine td input{padding:4px 5px}
+/* QA polish 2026-12-23: responsive layout fixes */
+main{max-width:1560px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+@media (min-width:981px){.g2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+@media (max-width:980px){.g2{grid-template-columns:minmax(0,1fr)}}
+textarea.gname{display:block;width:100%;min-width:0;resize:none;overflow:hidden;field-sizing:content;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.3;background:var(--input);border:1px solid transparent;border-radius:6px;padding:4px 6px;color:var(--ink)}
+textarea.gname:focus{border-color:var(--gold);outline:none}
+#goals td.lbl{min-width:150px;width:34%}
+#tab-habits .card{padding:14px 10px}
+#habitGrid{table-layout:fixed;width:100%;min-width:960px}
+#habitGrid th,#habitGrid td{padding-left:1px!important;padding-right:1px!important}
+#habitGrid .hb{width:100%;max-width:22px;height:22px}
+#habitGrid td.lbl input{min-width:0!important;font-size:13px}
+#habitGrid th:nth-child(n+4):nth-child(-n+34){font-size:11px}
+#habitGrid th:nth-last-child(-n+4){white-space:normal;line-height:1.15}
+@media (max-width:760px){header{padding:14px 14px} main{padding:14px 10px 50px} .card{padding:12px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1><span>2027</span> New Year Habit &amp; Meal Reset Planner</h1>
+    <div class="sub"><span class="badge">Grit & Grid</span><span class="badge">Works offline</span><span class="badge">Saves on this device</span> Habit streaks, weekly meals, grocery budget and routines.</div>
+  </div>
+  <div class="htools">
+    <button class="btn" id="btnExport">Export CSV</button>
+    <button class="btn" id="btnBackup">Backup (JSON)</button>
+    <button class="btn" id="btnRestore">Restore</button>
+    <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+    <button class="btn" id="btnPrint">Print</button>
+  </div>
+</header>
+<nav id="nav">
+  <button data-tab="dash" class="on">Dashboard</button>
+  <button data-tab="habits">Habit Tracker</button>
+  <button data-tab="meals">Meal Planner</button>
+  <button data-tab="grocery">Grocery List</button>
+  <button data-tab="routine">Routines</button>
+  <button data-tab="help">How to Use</button>
+</nav>
+<main>
+  <section class="tab on" id="tab-dash">
+    <div class="grid g5" id="kpis"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h2>Habit Completion &amp; Streaks</h2><div class="scroll"><table id="dashHabits"></table></div></div>
+      <div>
+        <div class="card"><h2>Active Goals</h2><div class="scroll"><table id="goals"></table></div><p class="muted">Edit goal names and targets. Untick Active to pause a goal.</p></div>
+        <div class="card"><h2>Grocery Budget vs Actual</h2><div class="scroll"><table id="dashGrocery"></table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-habits">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div class="row">
+          <label class="f">Month<select id="monthSel"></select></label>
+          <label class="f">Days in month<input class="num" id="daysInMonth" readonly></label>
+        </div>
+        <div class="row">
+          <button class="btn small" id="clearMonth">Clear this month</button>
+        </div>
+      </div>
+      <p class="muted">Click a day to mark a habit done (gold). Click again to clear. Rename habits and set a target % for each. Each month of 2027 keeps its own check-ins.</p>
+      <div class="scroll"><table id="habitGrid"></table></div>
+      <div id="habitSummary" class="row" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-meals">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <label class="f">Week starting<input type="date" id="weekStart"></label>
+        <div class="row"><button class="btn small" id="clearMeals">Clear meal plan</button></div>
+      </div>
+      <p class="muted">Plan breakfast, lunch, dinner and a snack for each day. Tick Prepped when the meal is batch cooked or packed. Calories and macros are optional.</p>
+      <div class="scroll"><table id="mealTable"></table></div>
+      <div class="grid g5" id="mealKpis" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-grocery">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <label class="f">Weekly grocery budget ($)<input class="num" type="number" step="0.01" id="gBudget"></label>
+        <div class="row"><button class="btn small primary" id="addGrocery">+ Add item</button><button class="btn small" id="clearGrocery">Clear list</button></div>
+      </div>
+      <div class="scroll" style="margin-top:10px"><table id="groceryTable"></table></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h2>Category Totals</h2><table id="groceryCats"></table></div>
+      <div class="card"><h2>Budget Check</h2><table id="groceryBudget"></table></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-routine">
+    <div class="grid g2">
+      <div class="card"><h2>Standard Day (Morning / Midday / Evening)</h2><div class="scroll"><table id="routineStd"></table></div></div>
+      <div class="card"><h2>Shift-Worker Day (Night, rotating or 12-hour shifts)</h2><p class="muted">Anchor blocks to when you wake, not the clock.</p><div class="scroll"><table id="routineShift"></table></div></div>
+    </div>
+    <div class="card"><h2>Weekly Routine Check-In</h2><p class="muted">Tick the days you completed each routine block.</p><div class="scroll"><table id="routineWeek"></table></div></div>
+  </section>
+
+  <section class="tab" id="tab-help">
+    <div class="card"><h2>How to Use</h2>
+      <ol>
+        <li><b>Habit Tracker:</b> pick the month, rename the 12 habits, set targets, and click each day you complete a habit. Completion %, current streak and best streak update automatically.</li>
+        <li><b>Meal Planner:</b> set the week start date and type your meals, prep minutes and estimated cost. Tick Prepped as you go.</li>
+        <li><b>Grocery List:</b> set your weekly budget, add items by category, and enter estimated and actual costs. Variance = Actual - Est.</li>
+        <li><b>Routines:</b> edit the standard or shift-worker template and tick the weekly check-in.</li>
+        <li><b>Dashboard:</b> see monthly habit completion, best streak, goal progress, meal prep completion and grocery budget vs actual.</li>
+      </ol>
+      <h2>Saving &amp; Backup</h2>
+      <ul>
+        <li>Everything saves automatically in this browser on this device. No account and no internet needed.</li>
+        <li>Use <b>Backup (JSON)</b> to save a copy, and <b>Restore</b> to load it or move to another browser.</li>
+        <li><b>Export CSV</b> downloads all of your planner data as one spreadsheet-friendly file.</li>
+        <li>Private browsing windows do not keep data after closing. Clearing browser data erases saved entries, so keep a backup.</li>
+      </ul>
+      <p class="muted">Sample entries are included so you can see how it works. Replace them with your own. For personal planning use only. Not medical or nutritional advice.</p>
+    </div>
+  </section>
+</main>
+<footer>Grit & Grid &middot; 2027 New Year Habit &amp; Meal Reset Planner &middot; Offline app</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="gg_habit_meal_reset_2027_v1";
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+var MEALS=["Breakfast","Lunch","Dinner","Snack"];
+var CATS=["Produce","Protein","Pantry","Dairy","Household"];
+
+function daysIn(m){return new Date(2027,m+1,0).getDate();}
+
+function sample(){
+  var names=["Drink 8 glasses of water","Move for 30 minutes","10 minutes of reading","Plan tomorrow the night before","No phone for first 30 min","Eat a protein breakfast","Lights out by target time","8,000+ steps","5 minute tidy / reset","Journal or gratitude","Prep tomorrow's lunch","No sugary drinks"];
+  var tg=[90,70,80,80,60,80,75,70,70,80,60,70];
+  var habits=names.map(function(n,i){return {name:n,target:tg[i]};});
+  var checks={};
+  // January 2027 sample check-ins match the spreadsheet's Monthly_Habits sample exactly (1 = done).
+  var jan=[[1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0], [1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0], [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1], [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1], [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1], [1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1], [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1], [1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1], [1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1], [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1], [1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1], [1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1]];
+  for(var m=0;m<12;m++){
+    checks[m]=habits.map(function(h,i){ var arr=[]; for(var d=0;d<31;d++){ arr.push(m===0?jan[i][d]:0); } return arr; });
+  }
+  var mealData={
+   Monday:[["Greek yogurt, berries & granola",5,2.40,1,380,24,45,10],["Chicken quinoa bowl",10,3.80,1,540,38,55,14],["Sheet pan salmon & vegetables",15,6.50,1,610,42,30,28],["Apple & almond butter",2,1.20,1,250,6,28,14]],
+   Tuesday:[["Veggie egg scramble",10,2.10,1,340,22,8,22],["Turkey avocado wrap",8,3.60,1,480,30,42,18],["Turkey chili",20,4.20,1,520,36,48,16],["Cottage cheese & pineapple",2,1.40,0,190,18,16,4]],
+   Wednesday:[["Overnight oats",5,1.60,1,410,16,62,12],["Leftover turkey chili",3,2.10,1,520,36,48,16],["Chicken stir fry with rice",20,5.40,0,640,40,70,18],["Protein smoothie",5,2.30,0,310,26,34,7]],
+   Thursday:[["Whole grain toast & eggs",8,1.80,1,360,20,30,14],["Chicken stir fry leftovers",3,2.70,0,640,40,70,18],["Beef & broccoli bowls",25,6.10,0,680,44,62,24],["Handful of mixed nuts",1,0.90,1,200,6,8,17]],
+   Friday:[["Berry spinach smoothie",5,2.20,0,290,20,40,5],["Tuna salad lettuce cups",10,3.30,0,380,32,10,20],["Homemade veggie pizza night",25,5.00,0,720,28,84,28],["Dark chocolate & strawberries",2,1.50,0,210,3,26,11]],
+   Saturday:[["Protein pancakes & fruit",15,2.60,0,480,28,58,12],["Mediterranean grain bowl",12,4.10,0,560,22,64,22],["Roast chicken & sweet potatoes",30,6.80,0,700,52,48,26],["Hummus & carrots",3,1.10,0,180,6,18,9]],
+   Sunday:[["Breakfast burrito meal prep",20,2.90,0,520,26,50,20],["Sunday soup & salad",20,3.50,0,420,24,40,16],["Meal prep: chicken, rice & greens",35,5.60,0,600,46,64,14],["Greek yogurt parfait",3,1.70,0,260,18,32,6]]};
+  var meals=[];
+  DAYS.forEach(function(d){MEALS.forEach(function(ml,i){var v=mealData[d][i];meals.push({day:d,meal:ml,menu:v[0],prep:v[1],cost:v[2],prepped:!!v[3],cal:v[4],p:v[5],c:v[6],f:v[7]});});});
+  var g=[["Produce","Spinach",2,"bags",5.00,4.80,1],["Produce","Berries (frozen)",2,"bags",7.00,6.50,1],["Produce","Bananas",1,"bunch",1.50,1.62,1],["Produce","Broccoli",3,"heads",4.50,4.50,1],["Produce","Sweet potatoes",4,"each",4.00,3.75,1],["Produce","Avocados",3,"each",3.60,"",0],
+   ["Protein","Chicken breast",3,"lb",11.00,10.40,1],["Protein","Salmon fillets",1.5,"lb",13.50,14.25,1],["Protein","Ground turkey",2,"lb",9.00,8.60,1],["Protein","Eggs",1,"dozen",3.80,3.50,1],["Protein","Canned tuna",4,"cans",5.20,"",0],
+   ["Pantry","Rolled oats",1,"tub",4.20,4.20,1],["Pantry","Quinoa",1,"bag",5.50,5.99,1],["Pantry","Brown rice",1,"bag",3.40,3.10,1],["Pantry","Black beans",3,"cans",3.00,2.85,1],["Pantry","Almond butter",1,"jar",6.50,"",0],["Pantry","Granola",1,"bag",4.80,4.50,1],
+   ["Dairy","Greek yogurt",2,"tubs",7.00,6.40,1],["Dairy","Cottage cheese",1,"tub",3.60,3.60,1],["Dairy","Milk",1,"half gal",2.80,2.95,1],["Dairy","Shredded cheese",1,"bag",3.50,"",0],
+   ["Household","Paper towels",1,"pack",6.00,5.50,1],["Household","Dish soap",1,"bottle",3.20,3.20,1],["Household","Food storage bags",1,"box",4.00,"",0]];
+  var grocery=g.map(function(x){return {cat:x[0],item:x[1],qty:x[2],unit:x[3],est:x[4],act:x[5],bought:!!x[6]};});
+  var std=[["Morning","6:00 AM","Wake, water, no phone",10,1],["Morning","6:15 AM","Stretch or short walk",15,1],["Morning","6:30 AM","Protein breakfast",20,1],["Morning","7:00 AM","Review today's top 3",5,1],["Midday","12:00 PM","Planned lunch away from screens",30,1],["Midday","12:30 PM","10 minute walk",10,0],["Midday","3:00 PM","Water + healthy snack",5,0],["Evening","6:00 PM","Planned dinner",30,0],["Evening","7:30 PM","Meal prep / pack tomorrow's lunch",25,0],["Evening","8:30 PM","Tidy reset + plan tomorrow",10,0],["Evening","9:30 PM","Read, screens off",20,0],["Evening","10:00 PM","Lights out",0,0]];
+  var shift=[["Morning","2:30 PM","Wake, water, daylight",10,1],["Morning","3:00 PM","Protein meal #1",20,1],["Morning","3:30 PM","Move: workout or walk",30,1],["Morning","5:30 PM","Prep shift meals & snacks",20,0],["Midday","6:30 PM","Commute: podcast or audiobook",30,0],["Midday","7:00 PM","Shift starts",0,0],["Midday","11:00 PM","Shift meal from prep",30,0],["Midday","3:00 AM","Water + protein snack",10,0],["Evening","7:30 AM","Shift ends, commute home",30,0],["Evening","8:15 AM","Light meal / wind down",20,0],["Evening","9:00 AM","Blackout room, phone on silent",0,0],["Evening","9:15 AM","Sleep block (protect 7-8 hrs)",0,0]];
+  var mk=function(a){return a.map(function(x){return {block:x[0],time:x[1],step:x[2],mins:x[3],done:!!x[4],notes:""};});};
+  var wkNames=["Morning block","Midday block","Evening block","Shift: pre-shift block","Shift: on-shift fueling","Shift: post-shift wind down"];
+  var wk=[[1,1,1,1,0,1,0],[1,1,0,1,1,0,1],[1,0,1,1,0,0,1],[1,1,1,0,1,0,0],[1,1,0,1,1,0,0],[1,0,1,1,0,0,0]];
+  return {
+    version:1, month:0, habits:habits, checks:checks,
+    goals:[
+      {name:"Monthly habit completion",active:true,target:80,kind:"habit"},
+      {name:"Best habit streak (days)",active:true,target:14,kind:"streak"},
+      {name:"Weekly meal prep completion",active:true,target:90,kind:"prep"},
+      {name:"Stay within grocery budget",active:true,target:0,kind:"budget"},
+      {name:"Weekly routine blocks done",active:true,target:75,kind:"routine"},
+      {name:"Custom goal (edit me)",active:false,target:1,kind:"custom",current:0}],
+    weekStart:"2027-01-04", meals:meals,
+    budget:120, grocery:grocery,
+    routineStd:mk(std), routineShift:mk(shift),
+    routineWeek:wkNames.map(function(n,i){return {name:n,days:wk[i].map(Boolean)};})
+  };
+}
+
+var state=load();
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(o&&o.habits)return o;}}catch(e){}return sample();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("Could not save: browser storage unavailable");}}
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0;}
+function money(n){var s=Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});return (n<0?"-$":"$")+s;}
+function pct(x){return Math.round(x*100)+"%";}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
+
+/* ---------- calculations ---------- */
+function habitStats(m){
+  var dim=daysIn(m), out=[];
+  state.habits.forEach(function(h,i){
+    var arr=(state.checks[m]&&state.checks[m][i])||[];
+    var done=0,best=0,run=0;
+    for(var d=0;d<dim;d++){ if(arr[d]){done++;run++;if(run>best)best=run;} else run=0; }
+    var cur=0; for(var k=dim-1;k>=0;k--){ if(arr[k]) cur++; else break; }
+    // current streak counts back from the last day that has any check-in in the month
+    var lastLogged=-1;
+    for(var dd=dim-1;dd>=0&&lastLogged<0;dd--){ for(var hh=0;hh<state.habits.length;hh++){ if(state.checks[m][hh]&&state.checks[m][hh][dd]){lastLogged=dd;break;} } }
+    cur=0; for(var q=lastLogged;q>=0;q--){ if(arr[q]) cur++; else break; }
+    out.push({name:h.name,target:h.target,done:done,possible:h.name?dim:0,rate:h.name?done/dim:0,best:best,current:cur});
+  });
+  return out;
+}
+function monthCompletion(m){
+  var st=habitStats(m),done=0,pos=0; st.forEach(function(s){done+=s.done;pos+=s.possible;}); return pos?done/pos:0;
+}
+function bestStreak(m){return habitStats(m).reduce(function(a,s){return Math.max(a,s.best);},0);}
+function mealStats(){
+  var planned=0,prepped=0,cost=0,prep=0,cal=0,p=0,c=0,f=0;
+  state.meals.forEach(function(x){ if(String(x.menu||"").trim()){planned++; if(x.prepped)prepped++;} cost+=num(x.cost); prep+=num(x.prep); cal+=num(x.cal); p+=num(x.p); c+=num(x.c); f+=num(x.f); });
+  return {planned:planned,prepped:prepped,rate:planned?prepped/planned:0,cost:cost,prep:prep,cal:cal,p:p,c:c,f:f};
+}
+function groceryStats(){
+  var est=0,act=0,bought=0,items=0,cats={};
+  CATS.forEach(function(c){cats[c]={est:0,act:0,varc:0,bought:0,items:0};});
+  state.grocery.forEach(function(g){
+    var e=num(g.est), a=g.act===""||g.act==null?null:num(g.act);
+    est+=e; if(a!=null) act+=a; if(g.item) items++; if(g.bought&&g.item) bought++;
+    var c=cats[g.cat]; if(c){c.est+=e; if(a!=null){c.act+=a; c.varc+=a-e;} if(g.item)c.items++; if(g.bought&&g.item)c.bought++;}
+  });
+  return {est:est,act:act,bought:bought,items:items,cats:cats,budget:num(state.budget),left:num(state.budget)-act};
+}
+function routineRate(){
+  var t=0,n=0; state.routineWeek.forEach(function(r){ r.days.forEach(function(d){n++; if(d)t++;}); }); return n?t/n:0;
+}
+function goalProgress(g){
+  var m=state.month, cur, prog, target;
+  if(g.kind==="habit"){cur=monthCompletion(m)*100; target=num(g.target); prog=target?Math.min(1,cur/target):0;}
+  else if(g.kind==="streak"){cur=bestStreak(m); target=num(g.target); prog=target?Math.min(1,cur/target):0;}
+  else if(g.kind==="prep"){cur=mealStats().rate*100; target=num(g.target); prog=target?Math.min(1,cur/target):0;}
+  else if(g.kind==="routine"){cur=routineRate()*100; target=num(g.target); prog=target?Math.min(1,cur/target):0;}
+  else if(g.kind==="budget"){var gs=groceryStats(); cur=gs.act; target=gs.budget; prog=cur<=target?1:(cur?target/cur:0);}
+  else {cur=num(g.current); target=num(g.target); prog=target?Math.min(1,cur/target):0;}
+  return {cur:cur,target:target,prog:Math.max(0,prog)};
+}
+function goalsAvg(){
+  var a=state.goals.filter(function(g){return g.active;}); if(!a.length) return 0;
+  return a.reduce(function(s,g){return s+goalProgress(g).prog;},0)/a.length;
+}
+
+/* ---------- render ---------- */
+function renderDash(){
+  var m=state.month, ms=mealStats(), gs=groceryStats();
+  var k=[
+    ["Monthly Habit Completion",pct(monthCompletion(m)),MONTHS[m]+" 2027"],
+    ["Best Streak",bestStreak(m)+" days","Longest run of done days"],
+    ["Active Goals Progress",pct(goalsAvg()),"Average of active goals"],
+    ["Weekly Meal Prep Completion",pct(ms.rate),ms.prepped+" of "+ms.planned+" meals prepped"],
+    ["Grocery: Budget vs Actual",money(gs.left),"Budget left after actual spend",gs.left<0]
+  ];
+  $("kpis").innerHTML=k.map(function(x){return '<div class="kpi"><div class="l">'+x[0]+'</div><div class="v'+(x[3]?' neg':'')+'">'+x[1]+'</div><div class="s">'+x[2]+'</div></div>';}).join("");
+  var st=habitStats(m);
+  var h='<tr><th class="lbl">Habit</th><th>Done</th><th>Completion</th><th></th><th>Target</th><th>Current Streak</th><th>Best Streak</th></tr>';
+  st.forEach(function(s){
+    h+='<tr><td class="lbl">'+esc(s.name)+'</td><td>'+s.done+' / '+s.possible+'</td><td>'+pct(s.rate)+'</td><td><div class="bar"><i style="width:'+Math.round(s.rate*100)+'%"></i></div></td><td>'+s.target+'%</td><td>'+s.current+'</td><td>'+s.best+'</td></tr>';
+  });
+  $("dashHabits").innerHTML=h;
+  var g='<tr><th class="lbl">Goal</th><th>Active</th><th>Current</th><th>Target</th><th>Progress</th><th>Status</th></tr>';
+  state.goals.forEach(function(go,i){
+    var p=goalProgress(go);
+    var isMoney=go.kind==="budget";
+    var curTxt=isMoney?money(p.cur):(go.kind==="streak"?p.cur:(Math.round(p.cur)+"%"));
+    var tgtCell;
+    if(isMoney) tgtCell=money(p.target);
+    else if(go.kind==="custom") tgtCell='<input class="num" type="number" data-goal="'+i+'" data-f="target" value="'+esc(go.target)+'">';
+    else tgtCell='<input class="num" type="number" data-goal="'+i+'" data-f="target" value="'+esc(go.target)+'">';
+    var curCell=(go.kind==="custom")?'<input class="num" type="number" data-goal="'+i+'" data-f="current" value="'+esc(go.current||0)+'">':curTxt;
+    var status=!go.active?'<span class="pill">Paused</span>':(p.prog>=1?'<span class="pill ok">Achieved</span>':'<span class="pill">In progress</span>');
+    g+='<tr><td class="lbl"><textarea class="gname" rows="1" data-goal="'+i+'" data-f="name" aria-label="Goal name">'+esc(go.name)+'</textarea></td>'+
+       '<td><input type="checkbox" class="chk" data-goal="'+i+'" data-f="active"'+(go.active?' checked':'')+'></td>'+
+       '<td>'+curCell+'</td><td>'+tgtCell+'</td><td>'+pct(p.prog)+'</td><td>'+status+'</td></tr>';
+  });
+  $("goals").innerHTML=g;
+  var t='<tr><th class="lbl">Category</th><th>Est. Cost</th><th>Actual Cost</th><th>Variance</th></tr>';
+  CATS.forEach(function(c){var x=gs.cats[c];t+='<tr><td class="lbl">'+c+'</td><td>'+money(x.est)+'</td><td>'+money(x.act)+'</td><td class="'+(x.varc>0?'neg':'pos')+'">'+money(x.varc)+'</td></tr>';});
+  var tv=CATS.reduce(function(s,c){return s+gs.cats[c].varc;},0);
+  t+='<tr><td class="lbl"><b>Total</b></td><td><b>'+money(gs.est)+'</b></td><td><b>'+money(gs.act)+'</b></td><td><b>'+money(tv)+'</b></td></tr>';
+  t+='<tr><td class="lbl">Weekly budget</td><td>'+money(gs.budget)+'</td><td class="lbl">Budget left</td><td class="'+(gs.left<0?'neg':'pos')+'"><b>'+money(gs.left)+'</b></td></tr>';
+  $("dashGrocery").innerHTML=t;
+}
+
+function renderHabits(){
+  var sel=$("monthSel");
+  if(!sel.options.length){MONTHS.forEach(function(mn,i){var o=document.createElement("option");o.value=i;o.textContent=mn+" 2027";sel.appendChild(o);});}
+  sel.value=state.month;
+  var m=state.month, dim=daysIn(m);
+  $("daysInMonth").value=dim;
+  var h='<colgroup><col style="width:2.6%"><col style="width:17%"><col style="width:5.4%">'+(new Array(31).fill('<col style="width:1.95%">').join(''))+'<col style="width:4%"><col style="width:6.6%"><col style="width:5.2%"><col style="width:4.2%"></colgroup><tr><th>#</th><th class="lbl">Habit</th><th>Target %</th>';
+  for(var d=1;d<=31;d++) h+='<th'+(d>dim?' style="opacity:.45"':'')+'>'+d+'</th>';
+  h+='<th>Done</th><th>Completion</th><th>Current</th><th>Best</th></tr>';
+  var st=habitStats(m);
+  state.habits.forEach(function(hb,i){
+    h+='<tr><td>'+(i+1)+'</td><td class="lbl"><input data-habit="'+i+'" data-f="name" value="'+esc(hb.name)+'" style="min-width:190px"></td>'+
+       '<td><input class="num" type="number" min="0" max="100" data-habit="'+i+'" data-f="target" value="'+esc(hb.target)+'" style="width:60px"></td>';
+    for(var d=0;d<31;d++){
+      var on=state.checks[m][i]&&state.checks[m][i][d];
+      if(d>=dim) h+='<td><button class="hb off" disabled></button></td>';
+      else h+='<td><button class="hb'+(on?' on':'')+'" data-h="'+i+'" data-d="'+d+'" aria-label="Day '+(d+1)+'">'+(on?'&#10003;':'')+'</button></td>';
+    }
+    var s=st[i];
+    h+='<td>'+s.done+'</td><td class="'+(s.rate*100>=s.target?'pos':'')+'"><b>'+pct(s.rate)+'</b></td><td>'+s.current+'</td><td>'+s.best+'</td></tr>';
+  });
+  h+='<tr><td></td><td class="lbl"><b>Daily completion %</b></td><td></td>';
+  for(var d2=0;d2<31;d2++){
+    if(d2>=dim){h+='<td style="background:#e3e1dc"></td>';continue;}
+    var cnt=0,named=0; state.habits.forEach(function(hb,i){ if(hb.name) named++; if(state.checks[m][i]&&state.checks[m][i][d2]) cnt++; });
+    h+='<td style="font-size:11px">'+(named?Math.round(cnt/named*100):0)+'</td>';
+  }
+  h+='<td colspan="4"></td></tr>';
+  $("habitGrid").innerHTML=h;
+  var top=st.slice().sort(function(a,b){return b.rate-a.rate;})[0];
+  var low=st.slice().sort(function(a,b){return a.rate-b.rate;})[0];
+  var met=st.filter(function(s){return s.name&&s.rate*100>=s.target;}).length;
+  $("habitSummary").innerHTML='<span class="pill">Month completion: <b>'+pct(monthCompletion(m))+'</b></span>'+
+    '<span class="pill">Top habit: <b>'+esc(top&&top.done?top.name:"No check-ins yet")+'</b>'+(top&&top.done?' ('+pct(top.rate)+')':'')+'</span>'+
+    '<span class="pill">Needs attention: <b>'+esc(low?low.name:"-")+'</b></span>'+
+    '<span class="pill">At or above target: <b>'+met+' of '+st.filter(function(s){return s.name;}).length+'</b></span>'+
+    '<span class="pill">Best streak: <b>'+bestStreak(m)+' days</b></span>';
+}
+
+function renderMeals(){
+  $("weekStart").value=state.weekStart||"";
+  var h='<tr><th class="lbl">Day</th><th class="lbl">Meal</th><th class="lbl">Menu / Recipe</th><th>Prep (min)</th><th>Est. Cost</th><th>Prepped</th><th>Calories</th><th>Protein (g)</th><th>Carbs (g)</th><th>Fat (g)</th></tr>';
+  state.meals.forEach(function(x,i){
+    var first=i%4===0;
+    var bs=first?' style="border-top:2px solid #8a93a0"':'';
+    h+='<tr><td class="lbl"'+bs+'><b>'+(first?x.day:'')+'</b></td><td class="lbl"'+bs+'>'+x.meal+'</td>'+
+      '<td'+bs+'><input data-meal="'+i+'" data-f="menu" value="'+esc(x.menu)+'" style="min-width:220px;text-align:left"></td>'+
+      '<td'+bs+'><input class="num" type="number" data-meal="'+i+'" data-f="prep" value="'+esc(x.prep)+'"></td>'+
+      '<td'+bs+'><input class="num" type="number" step="0.01" data-meal="'+i+'" data-f="cost" value="'+esc(x.cost)+'"></td>'+
+      '<td'+bs+'><input type="checkbox" class="chk" data-meal="'+i+'" data-f="prepped"'+(x.prepped?' checked':'')+'></td>'+
+      '<td'+bs+'><input class="num" type="number" data-meal="'+i+'" data-f="cal" value="'+esc(x.cal)+'"></td>'+
+      '<td'+bs+'><input class="num" type="number" data-meal="'+i+'" data-f="p" value="'+esc(x.p)+'"></td>'+
+      '<td'+bs+'><input class="num" type="number" data-meal="'+i+'" data-f="c" value="'+esc(x.c)+'"></td>'+
+      '<td'+bs+'><input class="num" type="number" data-meal="'+i+'" data-f="f" value="'+esc(x.f)+'"></td></tr>';
+  });
+  var ms=mealStats();
+  h+='<tr><td></td><td class="lbl"><b>WEEK TOTAL</b></td><td></td><td><b>'+ms.prep+'</b></td><td><b>'+money(ms.cost)+'</b></td><td>'+ms.prepped+' / '+ms.planned+'</td><td><b>'+ms.cal+'</b></td><td><b>'+ms.p+'</b></td><td><b>'+ms.c+'</b></td><td><b>'+ms.f+'</b></td></tr>';
+  h+='<tr><td></td><td class="lbl">Daily average</td><td></td><td>'+Math.round(ms.prep/7)+'</td><td>'+money(ms.cost/7)+'</td><td></td><td>'+Math.round(ms.cal/7)+'</td><td>'+Math.round(ms.p/7)+'</td><td>'+Math.round(ms.c/7)+'</td><td>'+Math.round(ms.f/7)+'</td></tr>';
+  $("mealTable").innerHTML=h;
+  var gs=groceryStats();
+  $("mealKpis").innerHTML=[["Meal Prep Completion",pct(ms.rate)],["Weekly Est. Meal Cost",money(ms.cost)],["Total Prep Time",ms.prep+" min"],["Grocery Budget",money(gs.budget)],["Budget vs Meal Cost",money(gs.budget-ms.cost)]]
+    .map(function(x){return '<div class="kpi"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>';}).join("");
+}
+
+function renderGrocery(){
+  $("gBudget").value=state.budget;
+  var h='<tr><th class="lbl">Category</th><th class="lbl">Item</th><th>Qty</th><th>Unit</th><th>Est. Cost</th><th>Actual Cost</th><th>Variance</th><th>Bought</th><th></th></tr>';
+  state.grocery.forEach(function(g,i){
+    var a=g.act===""||g.act==null?null:num(g.act);
+    var v=a==null?null:a-num(g.est);
+    h+='<tr><td><select data-g="'+i+'" data-f="cat">'+CATS.map(function(c){return '<option'+(c===g.cat?' selected':'')+'>'+c+'</option>';}).join('')+'</select></td>'+
+      '<td><input data-g="'+i+'" data-f="item" value="'+esc(g.item)+'" style="min-width:170px;text-align:left"></td>'+
+      '<td><input class="num" type="number" step="any" data-g="'+i+'" data-f="qty" value="'+esc(g.qty)+'"></td>'+
+      '<td><input data-g="'+i+'" data-f="unit" value="'+esc(g.unit)+'" style="width:80px"></td>'+
+      '<td><input class="num" type="number" step="0.01" data-g="'+i+'" data-f="est" value="'+esc(g.est)+'"></td>'+
+      '<td><input class="num" type="number" step="0.01" data-g="'+i+'" data-f="act" value="'+esc(g.act)+'"></td>'+
+      '<td class="'+(v==null?'':(v>0?'neg':'pos'))+'">'+(v==null?'':money(v))+'</td>'+
+      '<td><input type="checkbox" class="chk" data-g="'+i+'" data-f="bought"'+(g.bought?' checked':'')+'></td>'+
+      '<td><button class="btn small danger" data-del="'+i+'" title="Remove item">&times;</button></td></tr>';
+  });
+  var gs=groceryStats();
+  h+='<tr><td></td><td class="lbl"><b>TOTAL</b></td><td></td><td></td><td><b>'+money(gs.est)+'</b></td><td><b>'+money(gs.act)+'</b></td><td></td><td>'+gs.bought+' / '+gs.items+'</td><td></td></tr>';
+  $("groceryTable").innerHTML=h;
+  var t='<tr><th class="lbl">Category</th><th>Est. Cost</th><th>Actual Cost</th><th>Variance</th><th>Items Bought</th></tr>';
+  CATS.forEach(function(c){var x=gs.cats[c];t+='<tr><td class="lbl">'+c+'</td><td>'+money(x.est)+'</td><td>'+money(x.act)+'</td><td class="'+(x.varc>0?'neg':'pos')+'">'+money(x.varc)+'</td><td>'+x.bought+' / '+x.items+'</td></tr>';});
+  var tv=CATS.reduce(function(s,c){return s+gs.cats[c].varc;},0);
+  t+='<tr><td class="lbl"><b>Total</b></td><td><b>'+money(gs.est)+'</b></td><td><b>'+money(gs.act)+'</b></td><td><b>'+money(tv)+'</b></td><td>'+gs.bought+' / '+gs.items+'</td></tr>';
+  $("groceryCats").innerHTML=t;
+  $("groceryBudget").innerHTML='<tr><td class="lbl">Weekly grocery budget</td><td>'+money(gs.budget)+'</td></tr>'+
+    '<tr><td class="lbl">Estimated total</td><td>'+money(gs.est)+'</td></tr>'+
+    '<tr><td class="lbl">Actual spent so far</td><td>'+money(gs.act)+'</td></tr>'+
+    '<tr><td class="lbl"><b>Budget left (vs actual)</b></td><td class="'+(gs.left<0?'neg':'pos')+'"><b>'+money(gs.left)+'</b></td></tr>'+
+    '<tr><td class="lbl">Items bought</td><td>'+gs.bought+' of '+gs.items+'</td></tr>';
+}
+
+function routineTable(list,key){
+  var h='<tr><th class="lbl">Block</th><th>Time</th><th class="lbl">Routine step</th><th>Minutes</th><th>Done</th><th class="lbl">Notes</th></tr>';
+  var prev=null;
+  list.forEach(function(r,i){
+    var nb=r.block!==prev; prev=r.block;
+    var bs=nb&&i>0?' style="border-top:2px solid #8a93a0"':'';
+    h+='<tr><td class="lbl"'+bs+'><b>'+(nb?esc(r.block):'')+'</b></td>'+
+      '<td'+bs+'><input data-r="'+key+'" data-i="'+i+'" data-f="time" value="'+esc(r.time)+'" style="width:84px"></td>'+
+      '<td'+bs+'><input data-r="'+key+'" data-i="'+i+'" data-f="step" value="'+esc(r.step)+'" style="min-width:240px;text-align:left"></td>'+
+      '<td'+bs+'><input class="num" type="number" data-r="'+key+'" data-i="'+i+'" data-f="mins" value="'+esc(r.mins)+'"></td>'+
+      '<td'+bs+'><input type="checkbox" class="chk" data-r="'+key+'" data-i="'+i+'" data-f="done"'+(r.done?' checked':'')+'></td>'+
+      '<td'+bs+'><input data-r="'+key+'" data-i="'+i+'" data-f="notes" value="'+esc(r.notes)+'" style="min-width:70px;text-align:left"></td></tr>';
+  });
+  var done=list.filter(function(r){return r.done&&r.step;}).length, n=list.filter(function(r){return r.step;}).length;
+  var mins=list.reduce(function(s,r){return s+num(r.mins);},0);
+  h+='<tr><td></td><td></td><td class="lbl"><b>Steps done / planned minutes</b></td><td><b>'+mins+'</b></td><td><b>'+done+' / '+n+'</b></td><td></td></tr>';
+  return h;
+}
+function renderRoutine(){
+  $("routineStd").innerHTML=routineTable(state.routineStd,"routineStd");
+  $("routineShift").innerHTML=routineTable(state.routineShift,"routineShift");
+  var h='<tr><th class="lbl">Routine block</th>'+DAYS.map(function(d){return '<th>'+d.slice(0,3)+'</th>';}).join('')+'<th>Days Done</th><th>Completion</th></tr>';
+  state.routineWeek.forEach(function(r,i){
+    var dn=r.days.filter(Boolean).length;
+    h+='<tr><td class="lbl"><input data-rw="'+i+'" data-f="name" value="'+esc(r.name)+'" style="min-width:200px;text-align:left"></td>'+
+      r.days.map(function(v,d){return '<td><input type="checkbox" class="chk" data-rw="'+i+'" data-d="'+d+'"'+(v?' checked':'')+'></td>';}).join('')+
+      '<td>'+dn+'</td><td><b>'+pct(dn/7)+'</b></td></tr>';
+  });
+  $("routineWeek").innerHTML=h;
+}
+function renderAll(){renderDash();fitGoalNames();renderHabits();renderMeals();renderGrocery();renderRoutine();}
+
+/* ---------- events ---------- */
+$("nav").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#nav button").forEach(function(x){x.classList.toggle("on",x===b);});
+  document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id==="tab-"+b.dataset.tab);});
+  window.scrollTo(0,0);
+});
+$("monthSel").addEventListener("change",function(){state.month=+this.value;save();renderAll();});
+$("habitGrid").addEventListener("click",function(e){
+  var b=e.target.closest("button.hb"); if(!b||b.disabled) return;
+  var m=state.month,h=+b.dataset.h,d=+b.dataset.d;
+  state.checks[m][h][d]=state.checks[m][h][d]?0:1; save(); renderHabits(); renderDash();
+});
+$("habitGrid").addEventListener("change",function(e){
+  var t=e.target; if(t.dataset.habit==null) return;
+  var h=+t.dataset.habit;
+  if(t.dataset.f==="name") state.habits[h].name=t.value; else state.habits[h].target=num(t.value);
+  save(); renderHabits(); renderDash();
+});
+$("clearMonth").addEventListener("click",function(){
+  if(!confirm("Clear all habit check-ins for "+MONTHS[state.month]+"?")) return;
+  state.checks[state.month]=state.habits.map(function(){return new Array(31).fill(0);}); save(); renderAll(); toast("Month cleared");
+});
+$("goals").addEventListener("change",function(e){
+  var t=e.target; if(t.dataset.goal==null) return;
+  var g=state.goals[+t.dataset.goal], f=t.dataset.f;
+  if(f==="active") g.active=t.checked; else if(f==="name") g.name=t.value; else g[f]=num(t.value);
+  save(); renderDash();
+});
+$("weekStart").addEventListener("change",function(){state.weekStart=this.value;save();});
+$("mealTable").addEventListener("change",function(e){
+  var t=e.target; if(t.dataset.meal==null) return;
+  var x=state.meals[+t.dataset.meal], f=t.dataset.f;
+  if(f==="menu") x.menu=t.value; else if(f==="prepped") x.prepped=t.checked; else x[f]=t.value===""?"":num(t.value);
+  save(); renderMeals(); renderDash();
+});
+$("clearMeals").addEventListener("click",function(){
+  if(!confirm("Clear the meal plan?")) return;
+  state.meals.forEach(function(x){x.menu="";x.prep="";x.cost="";x.prepped=false;x.cal="";x.p="";x.c="";x.f="";}); save(); renderAll(); toast("Meal plan cleared");
+});
+$("gBudget").addEventListener("change",function(){state.budget=num(this.value);save();renderAll();});
+$("groceryTable").addEventListener("change",function(e){
+  var t=e.target; if(t.dataset.g==null) return;
+  var g=state.grocery[+t.dataset.g], f=t.dataset.f;
+  if(f==="bought") g.bought=t.checked; else if(f==="cat"||f==="item"||f==="unit") g[f]=t.value; else g[f]=t.value===""?"":num(t.value);
+  save(); renderGrocery(); renderDash(); renderMeals();
+});
+$("groceryTable").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-del]"); if(!b) return;
+  state.grocery.splice(+b.dataset.del,1); save(); renderGrocery(); renderDash();
+});
+$("addGrocery").addEventListener("click",function(){state.grocery.push({cat:"Produce",item:"",qty:"",unit:"",est:"",act:"",bought:false});save();renderGrocery();});
+$("clearGrocery").addEventListener("click",function(){ if(!confirm("Clear the grocery list?")) return; state.grocery=[]; save(); renderAll(); toast("Grocery list cleared");});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.r){
+    var r=state[t.dataset.r][+t.dataset.i], f=t.dataset.f;
+    if(f==="done") r.done=t.checked; else if(f==="mins") r.mins=t.value===""?"":num(t.value); else r[f]=t.value;
+    save(); renderRoutine();
+  }
+  if(t.dataset&&t.dataset.rw!=null){
+    var rw=state.routineWeek[+t.dataset.rw];
+    if(t.dataset.d!=null) rw.days[+t.dataset.d]=t.checked; else if(t.dataset.f==="name") rw.name=t.value;
+    save(); renderRoutine(); renderDash();
+  }
+});
+
+/* ---------- export / backup ---------- */
+function csvCell(v){v=v==null?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function download(name,text,type){
+  var blob=new Blob([text],{type:type||"text/plain"}); var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function buildCSV(){
+  var L=[];
+  function row(a){L.push(a.map(csvCell).join(","));}
+  row(["Grit & Grid - 2027 New Year Habit & Meal Reset Planner"]);
+  row([]); row(["DASHBOARD"]);
+  var m=state.month, ms=mealStats(), gs=groceryStats();
+  row(["Habit month",MONTHS[m]+" 2027"]);
+  row(["Monthly habit completion",pct(monthCompletion(m))]);
+  row(["Best streak (days)",bestStreak(m)]);
+  row(["Active goals progress",pct(goalsAvg())]);
+  row(["Weekly meal prep completion",pct(ms.rate)]);
+  row(["Grocery budget",gs.budget.toFixed(2)]); row(["Grocery actual",gs.act.toFixed(2)]); row(["Budget left",gs.left.toFixed(2)]);
+  row([]); row(["ACTIVE GOALS"]);
+  row(["Goal","Active","Current","Target","Progress"]);
+  state.goals.forEach(function(g){var p=goalProgress(g);row([g.name,g.active?"Yes":"No",Math.round(p.cur*100)/100,Math.round(p.target*100)/100,pct(p.prog)]);});
+  for(var mm=0;mm<12;mm++){
+    row([]); row(["HABITS - "+MONTHS[mm].toUpperCase()+" 2027"]);
+    var hdr=["Habit","Target %"]; for(var d=1;d<=daysIn(mm);d++) hdr.push(d); hdr.push("Done","Completion","Best Streak");
+    row(hdr);
+    var st=habitStats(mm);
+    state.habits.forEach(function(h,i){var r=[h.name,h.target];for(var d=0;d<daysIn(mm);d++) r.push(state.checks[mm][i]&&state.checks[mm][i][d]?1:0);r.push(st[i].done,pct(st[i].rate),st[i].best);row(r);});
+  }
+  row([]); row(["WEEKLY MEAL PLAN","Week starting",state.weekStart]);
+  row(["Day","Meal","Menu / Recipe","Prep (min)","Est. Cost","Prepped","Calories","Protein (g)","Carbs (g)","Fat (g)"]);
+  state.meals.forEach(function(x){row([x.day,x.meal,x.menu,x.prep,x.cost,x.prepped?"Yes":"No",x.cal,x.p,x.c,x.f]);});
+  row(["","WEEK TOTAL","",ms.prep,ms.cost.toFixed(2),ms.prepped+" / "+ms.planned,ms.cal,ms.p,ms.c,ms.f]);
+  row([]); row(["GROCERY LIST"]);
+  row(["Category","Item","Qty","Unit","Est. Cost","Actual Cost","Variance","Bought"]);
+  state.grocery.forEach(function(g){var a=g.act===""||g.act==null?"":num(g.act);row([g.cat,g.item,g.qty,g.unit,g.est,a,a===""?"":(a-num(g.est)).toFixed(2),g.bought?"Yes":"No"]);});
+  row([]); row(["GROCERY CATEGORY TOTALS"]);
+  row(["Category","Est. Cost","Actual Cost","Variance"]);
+  CATS.forEach(function(c){var x=gs.cats[c];row([c,x.est.toFixed(2),x.act.toFixed(2),x.varc.toFixed(2)]);});
+  [["STANDARD DAY ROUTINE",state.routineStd],["SHIFT-WORKER ROUTINE",state.routineShift]].forEach(function(p){
+    row([]); row([p[0]]); row(["Block","Time","Routine step","Minutes","Done","Notes"]);
+    p[1].forEach(function(r){row([r.block,r.time,r.step,r.mins,r.done?"Yes":"No",r.notes]);});
+  });
+  row([]); row(["WEEKLY ROUTINE CHECK-IN"]);
+  row(["Routine block"].concat(DAYS,["Days Done"]));
+  state.routineWeek.forEach(function(r){row([r.name].concat(r.days.map(function(v){return v?"Yes":"";}),[r.days.filter(Boolean).length]));});
+  return L.join("\r\n");
+}
+$("btnExport").addEventListener("click",function(){download("Grit-Grid-2027-Habit-Meal-Reset-Planner.csv","\ufeff"+buildCSV(),"text/csv;charset=utf-8");toast("CSV exported");});
+$("btnBackup").addEventListener("click",function(){download("Grit-Grid-2027-Habit-Meal-Reset-Backup.json",JSON.stringify(state,null,2),"application/json");toast("Backup saved");});
+$("btnRestore").addEventListener("click",function(){$("restoreFile").click();});
+$("restoreFile").addEventListener("change",function(){
+  var f=this.files[0]; if(!f) return;
+  var rd=new FileReader();
+  rd.onload=function(){try{var o=JSON.parse(rd.result); if(!o||!o.habits||!o.checks) throw new Error("bad"); state=o; save(); renderAll(); toast("Backup restored");}catch(e){alert("That file is not a valid planner backup.");}};
+  rd.readAsText(f); this.value="";
+});
+$("btnPrint").addEventListener("click",function(){window.print();});
+
+renderAll();
+window.__planner={getState:function(){return state;},csv:buildCSV};
+})();
+function fitGoalNames(){document.querySelectorAll('textarea.gname').forEach(function(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';});}
+window.addEventListener('resize',fitGoalNames);
+document.getElementById('nav').addEventListener('click',function(){setTimeout(fitGoalNames,0);});
+</script>
+<script>if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});</script></body>
+</html>
