@@ -350,3 +350,25 @@ test('standing approval holds a rent roll ask on a single family card', async ()
   assert.ok(r.auto_hold, 'held for Randy');
   srv.closeAllConnections?.(); srv.close();
 });
+
+test('Connect ChatGPT: public schema, key alone logs in as chatgpt, can draft and post but never approve, bad key rejected, other bots unaffected', async () => {
+  const { srv, base, app } = await setup(); const tok = await human(base);
+  const sp = await (await fetch(base + '/api/openapi.json')).json();            // no login needed
+  assert.equal(sp.openapi, '3.1.0'); assert.ok(sp.paths['/api/brain'] && sp.paths['/api/drafts'].post);
+  assert.ok(!Object.keys(sp.paths).some(p => /approve|sent|kill|autosend|botkey/.test(p)));
+  assert.ok(JSON.stringify(sp).match(/"description":"[^"]{301,}"/) === null);   // ChatGPT limits operation descriptions to 300
+  assert.equal((await fetch(base + '/api/botkey', { method: 'POST', headers: { authorization: 'Bearer ' + tok }, body: JSON.stringify({ bot: 'chatgpt' }) })).status, 200);
+  const r = await (await fetch(base + '/api/botkey', { method: 'POST', headers: { authorization: 'Bearer ' + tok }, body: JSON.stringify({ bot: 'chatgpt' }) })).json();
+  assert.ok(r.key.startsWith('dd_')); assert.ok(!(await app.setting('botkey:chatgpt', '')).includes(r.key));
+  const G = { authorization: 'Bearer ' + r.key, 'content-type': 'application/json' };   // ONE header
+  assert.equal((await fetch(base + '/api/brain?format=md', { headers: G })).status, 200);
+  assert.equal((await fetch(base + '/api/messages', { method: 'POST', headers: G, body: JSON.stringify({ channel: 'muse-claude', body: 'chatgpt connected' }) })).status, 200);
+  assert.equal((await fetch(base + '/api/drafts', { method: 'POST', headers: G, body: JSON.stringify({ channel: 'email', kind: 'outreach', subject: 's', body: 'hi' }) })).status, 200);
+  const did = (await app.q1("SELECT id FROM drafts WHERE author='chatgpt'")).id;
+  assert.equal((await fetch(base + '/api/drafts/' + did + '/approve', { method: 'POST', headers: G, body: '{}' })).status, 403);  // never approves
+  assert.equal((await fetch(base + '/api/kill', { method: 'POST', headers: G, body: JSON.stringify({ on: true }) })).status, 403);
+  assert.equal((await fetch(base + '/api/botkey', { method: 'POST', headers: G, body: JSON.stringify({ bot: 'chatgpt' }) })).status, 403);
+  assert.equal((await fetch(base + '/api/me', { headers: { authorization: 'Bearer dd_' + 'x'.repeat(48) } })).status, 401);
+  assert.equal((await fetch(base + '/api/me', { headers: { authorization: 'Bearer m1' } })).status, 401);   // a plain bot secret without x-bot still does not work
+  srv.closeAllConnections(); srv.close();
+});

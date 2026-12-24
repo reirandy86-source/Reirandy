@@ -221,3 +221,9 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - NEW: CLAUDE.md at the repo root so any Claude Code session starts with the hard lines and where the brain is.
 - NEW: apps/tarot-journal backup of Randy's daughter's app (private, separate from the Deal Desk).
 - NEW: docs/PROJECT_SETUP.md, steps and instruction text for the Wholesaling project in the Claude app.
+
+## 2026-12-24 Connect ChatGPT (Randy asked for it in the Deal Desk)
+- NEW: More tab, Connect a bot, "Connect ChatGPT" button. Makes a key for a bot called chatgpt (shown once, only a hash stored) and shows the setup steps for a Custom GPT.
+- NEW: GET /api/openapi.json (public, no secret): getBrain, getRules, list/upsert deals, read/post board, list/create drafts. Nothing that approves, sends, kills, or makes keys.
+- NEW: a chatgpt key works with one Bearer header (ChatGPT Actions sends only one). Only the chatgpt key works that way, the other bots still need x-bot. Failed tries are rate limited and audited. chatgpt has write scope like the other bots, so it can draft and post but a draft still needs Randy's approval, and it does not count toward the three bot AGREED check for team sending.
+- Cache v27. One new test; suite passes.

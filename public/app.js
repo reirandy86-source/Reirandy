@@ -198,11 +198,23 @@ async function more(m){const iv=await api('/api/investor');const k=await api('/a
   m.innerHTML=`<div class="row"><button class="b" data-go="contacts">👥 People</button><button class="b" data-go="board">🤖 Bots and board</button></div>`+`<div class="card"><h4>Investor view</h4>Fees earned: <b>${money(iv.fees_earned)}</b>${iv.fees_by_lane.map(l=>`<div class="mut">${esc(l.lane)}: ${money(l.earned)}</div>`).join('')}<h4>Keep-for-myself shortlist</h4>${iv.shortlist.map(s=>`<div class="msg">${esc(s.address)} · cap ${s.cap_rate_pct}% · CoC ${s.coc_pct}% · DSCR ${s.dscr} · equity ${money(s.equity)} · cash needed ${money(s.cash_needed)}</div>`).join('')||'<span class="mut">None flagged.</span>'}</div>
   <div class="card"><h4>Knowledge base (${k.length})</h4>${k.slice(0,15).map(x=>`<div class="msg">${esc(x.title)} <span class="chip">${esc(x.source_tag)}</span>${x.is_current?'':'<span class="chip">old</span>'}</div>`).join('')||'<span class="mut">Empty — ingest pending.</span>'}</div>
   <div class="card"><h4>Audit log (latest)</h4>${au.slice(0,30).map(a=>`<div class="mut">${esc(a.at.slice(5,16))} ${esc(a.actor)} ${esc(a.action)}</div>`).join('')}</div>
-  <div class="card"><h4>Connect a bot</h4><div class="mut">Tap a bot, copy its key, and give it to that bot. The key shows once.</div><div class="row" style="margin-top:8px"><button class="b" data-bot="muse">Connect Muse</button><button class="b ghost" data-bot="grok_bot">Connect Grok</button><button class="b ghost" data-bot="claude_code">Connect Claude Code</button></div><div id="botkey"></div></div>
+  <div class="card"><h4>Connect a bot</h4><div class="mut">Tap a bot, copy its key, and give it to that bot. The key shows once.</div><div class="row" style="margin-top:8px"><button class="b" data-bot="muse">Connect Muse</button><button class="b ghost" data-bot="grok_bot">Connect Grok</button><button class="b ghost" data-bot="claude_code">Connect Claude Code</button><button class="b ghost" id="gptA">Connect ChatGPT</button></div><div id="botkey"></div></div>
   <div class="card"><h4>Team sending</h4><div class="mut" id="asm">Loading</div><button class="b" id="asb" style="margin-top:8px">...</button> <button class="b" id="asr" style="margin-top:8px">...</button></div>
   <div class="card"><h4>The brain</h4><div class="mut">One page with the rules, deadlines, who said no, what is waiting on you and the hot deals. Copy it and paste it into any Claude chat or your Wholesaling project so it knows everything. No passwords or full phone numbers.</div><button class="b ok" id="brain" style="margin-top:8px">Copy the brain</button> <span class="mut" id="brainst"></span></div>
   <button class="b ghost" id="lo" style="width:100%">Sign out</button>`;
   m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;cur=null;render();window.scrollTo(0,0)});
+  $('#gptA').onclick=async()=>{try{if(!confirm('Make a key for ChatGPT? An older ChatGPT key stops working.'))return;const r=await api('/api/botkey','POST',{bot:'chatgpt'});
+    const steps=`Connect ChatGPT (it can read the Deal Desk and write drafts. It can never approve or send).
+1. In ChatGPT make a GPT: Explore GPTs, Create, Configure.
+2. Under Actions tap Create new action.
+3. Authentication: API Key, Auth Type Bearer, paste this key (shown only once):
+${r.key}
+4. Schema: Import from URL, paste:
+${location.origin}/api/openapi.json
+5. In the GPT instructions paste: At the start of every chat call getBrain and read it. Drafts only. Randy approves every message, offer and price. Write drafts the way Randy types, short and casual. Never put phone numbers or emails in anything you post.
+6. Save.`;
+    $('#botkey').innerHTML=`<div class="bubble"><div class="mut">Copy this. The key will not be shown again.</div><textarea id="bk" rows="12" readonly>${esc(steps)}</textarea><button class="b ok" id="cp">Copy</button></div>`;
+    $('#cp').onclick=async()=>{const t=$('#bk');t.select();try{await navigator.clipboard.writeText(steps);$('#cp').textContent='Copied'}catch{document.execCommand('copy')}}}catch(e){alert(e.message)}};
   m.querySelectorAll('[data-bot]').forEach(b=>b.onclick=async()=>{if(!confirm('Make a new key for '+b.dataset.bot+'? An older app-made key for that bot stops working.'))return;const r=await api('/api/botkey','POST',{bot:b.dataset.bot});
     const msg=`Deal Desk connection for ${r.bot}. URL: https://deal-desk.reirandy86.workers.dev  Send headers on every request: x-bot: ${r.bot}  and  Authorization: Bearer ${r.key}  Post a hello to channel muse-claude with POST /api/messages {"channel":"muse-claude","body":"${r.bot} connected"}. Read with GET /api/messages?since=0&wait=20. Keep this key private.`;
     $('#botkey').innerHTML=`<div class="bubble"><div class="mut">Copy this and give it to ${esc(r.bot)}. It will not be shown again.</div><textarea id="bk" rows="6" readonly>${esc(msg)}</textarea><button class="b ok" id="cp">Copy</button></div>`;
