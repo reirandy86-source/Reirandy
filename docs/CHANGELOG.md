@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-23 CRM kit Phase 0 (separate private repo meridian-deal-desk, branch claude/clever-ritchie-usu6az)
+- Clean copy of the Deal Desk core with all personal data, bot names, deals and Randy-only rules removed. This live repo was not touched. 26 tests pass there. Nothing published.
+
 ## 2026-12-23 Deal analyzer sample deal rebuilt (Etsy and Payhip product 02)
 - Randy asked for a believable sample. One coherent deal in both the spreadsheet and the app: flip 27 percent, rental DSCR 2.27, BRRRR DSCR 1.24, one contingency only. Cover image rebuilt. New zip on Drive. Nothing published.
 
