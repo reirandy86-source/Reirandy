@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-23 Structure before pass rule
+- Added Randy's standing underwriting rule (Grok msg 417): look for a structure that makes income work before recommending a pass. Added public post buyer notes to docs/BUYER_MARKET_RESEARCH.md.
+
 ## 2026-12-23 Bird dog chase rule
 - Added to the brain rules (Randy 12/23 via Muse msg 440): bird dog leads with buyer fit and fee room are chased right away. Drafts still wait for Randy's tap, fee in writing before any buyer intro.
 
