@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-24 Bot Swarm CRM (separate repo bot-swarm-crm, branch claude/clever-ritchie-usu6az)
+- Product named Bot Swarm CRM, dark and honey amber look, Grok review fixes (DNC wording, bot cannot set approved, outside-app sends counted). Four Etsy and Payhip products independently checked, still hidden. Launch prices approved by Randy: analyzer 15, debt snowball 8, 1099 tax 10, habit and meal 7. This live repo was not touched except this log.
+
 ## 2026-12-23 CRM kit Phase 0 (separate private repo meridian-deal-desk, branch claude/clever-ritchie-usu6az)
 - Clean copy of the Deal Desk core with all personal data, bot names, deals and Randy-only rules removed. This live repo was not touched. 26 tests pass there. Nothing published.
 
