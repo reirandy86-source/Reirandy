@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-23 Bird dog chase rule
+- Added to the brain rules (Randy 12/23 via Muse msg 440): bird dog leads with buyer fit and fee room are chased right away. Drafts still wait for Randy's tap, fee in writing before any buyer intro.
+
 ## 2026-12-23 Buyer market research
 - Added docs/BUYER_MARKET_RESEARCH.md: public numbers on what flip, rental and BRRRR buyers pay, checked by Grok. Oregon flip buyers look weak (Portland gross ROI 6.1 percent).
 
