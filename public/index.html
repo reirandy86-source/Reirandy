@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0d14"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes"><title>Deal Desk</title>
 <style>
@@ -43,6 +43,23 @@ nav button .ic{font-size:21px;line-height:1}nav button.on{color:var(--acc);font-
 .bubble{background:var(--card2);border-radius:14px;padding:10px 12px;margin:8px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .warn{overflow-wrap:anywhere}.empty{text-align:center;color:var(--mut);padding:26px 10px}
+
+/* Swarm theme: deep night, honey amber accent, hex mesh. All colors are variables, so the look can change in one place. Look only, no feature or data change. */
+:root{--bg:#0a0d14;--card:#131824;--card2:#1b2233;--line:#2b3550;--acc:#ffb020;--acc2:#7c5cff;--ok:#2dd4a0}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 2l26 15v30L28 62 2 47V17zM28 62v30M2 47L2 80M54 47v33' fill='none' stroke='%23ffb020' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E");}
+header{background:rgba(10,13,20,.94);border-bottom:1px solid var(--line)}
+h1::before{content:"\2B22";color:var(--acc);margin-right:8px;font-size:22px}
+h1{letter-spacing:.02em}
+h2{color:var(--acc);letter-spacing:.14em}
+.card,.tile,.deal{background:linear-gradient(180deg,#151b29,#111622);box-shadow:0 1px 0 #ffffff08 inset,0 8px 24px #0006}
+.b{background:linear-gradient(135deg,#ffc247,#ff9d00);color:#241500;box-shadow:0 4px 14px #ff9d0033}
+.b.ghost{background:var(--card2);color:var(--tx);box-shadow:none}
+.b.ok{background:linear-gradient(135deg,#34e0b0,#14b88a);color:#04221a}
+nav{background:rgba(10,13,20,.97)}nav button.on{color:var(--acc)}
+nav button.on .ic{filter:drop-shadow(0 0 6px #ffb02088)}
+.chip.sel{background:var(--acc);color:#241500;border-color:var(--acc)}
+.tile b{color:var(--acc)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:var(--acc)}
 </style></head><body>
 <header><h1>Deal Desk</h1><span id="offline" class="mut"></span><button id="kill" class="kill">KILL SWITCH</button></header>
 <main id="main"></main>

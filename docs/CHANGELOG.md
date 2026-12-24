@@ -1,5 +1,12 @@
 # Changelog (for Randy)
 
+## 2026-12-24 Deal Desk look update, tarot app, side products (Randy typed: yes, just do not lose anything)
+- Deal Desk: the Bot Swarm look (night background, honey amber accent, hexagon mesh) added as a CSS block at the end of the style section in public/index.html, plus theme-color. LOOK ONLY. No code, data, route, rule or text change. Name stays Deal Desk. 28 tests pass. To undo, delete the block that starts with /* Swarm theme.
+- Grit & Grid tarot app hosted free at grit-grid-tarot.pages.dev (Cloudflare Pages, built from the sellable PWA, tested by Claude Code on a real Android phone: install, offline, saves). Bundle v3 on Payhip and Gumroad at 12.99 (Randy). Journal tab got a Start your journal hint.
+- Promo: v2 app-first pack in Drive. Pinterest pins are live (Grok, Randy's yes in Grok's chat 1:03 AM PT). Grok to post a promo log on the board.
+- Bot Swarm CRM Phase 1 pushed (commit a7f5753): bot registry with revoke, brain templates plus Blank Brain, setup wizard. Waiting on Grok's independent check.
+- Oil Well Rd card 184: one Messenger note sent to Dave Murray 12/24 1:29 AM PT by Grok on Randy's go, logged on the card.
+
 ## 2026-12-24 Bot Swarm CRM (separate repo bot-swarm-crm, branch claude/clever-ritchie-usu6az)
 - Product named Bot Swarm CRM, dark and honey amber look, Grok review fixes (DNC wording, bot cannot set approved, outside-app sends counted). Four Etsy and Payhip products independently checked, still hidden. Launch prices approved by Randy: analyzer 15, debt snowball 8, 1099 tax 10, habit and meal 7. This live repo was not touched except this log.
 
