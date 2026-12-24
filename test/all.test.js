@@ -40,6 +40,14 @@ test('underwrite: no zero opex default, no stacking, assumptions returned', () =
   const land = uw.underwrite({ lane: 'land', price: 100000 });
   assert.equal(land.opex, 0);
 });
+test('underwrite: closing costs default to 3 percent, explicit zero stays zero', () => {
+  const a = uw.underwrite({ lane: 'sfr', price: 100000, units: 1, monthly_rent_per_unit: 1200, sf: { down_amount: 10000, note_amount: 90000, rate_pct: 5, amort_years: 30 } });
+  assert.equal(a.structures.cash.cash_in, 103000);
+  assert.equal(a.structures.seller_finance.cash_in, 13000);
+  const z = uw.underwrite({ lane: 'sfr', price: 100000, units: 1, monthly_rent_per_unit: 1200, closing_costs: 0 });
+  assert.equal(z.structures.cash.cash_in, 100000);
+  assert.ok(/default 3/.test(a.assumptions.closing_costs));
+});
 test('commercial subto flags personal guarantee', () => {
   const r = uw.underwrite({ lane: 'mhp', price: 900000, units: 30, monthly_rent_per_unit: 450, subto: { existing_balance: 750000, rate_pct: 4, years_left: 20 } });
   assert.ok(r.structures.subject_to.risk_flags.includes('personal_guarantee_possible'));
