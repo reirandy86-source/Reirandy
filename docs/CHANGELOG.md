@@ -239,3 +239,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - NEW: learning brain. Bots POST /api/lessons/propose (max 20 waiting each). Only Randy approves or rejects (More tab, What the bots learned). Approved lessons join the training and change its version, so bots reread. Bots cannot approve. Stored in a new table `learned` created on first use (no migration needed). The old per-deal /api/lessons is unchanged.
 - The brain now shows Bot training and Lessons waiting on Randy. ChatGPT's allowed calls now include training, ack and propose lesson. db adapters also return `changes`. Cache v29. One new test; suite passes (31).
 - Not moved: Twilio and the connections hub. Randy texts through Google Messages.
+
+## 2026-12-24 Training text fixes (Grok 608, Muse 609)
+- FIX: GET /api/training?format=json and GET /api/guides/:id?format=json return JSON ({version, text}) so Muse's helper can read them.
+- FIX: new section 0 "Which line wins" in the training: Randy's rules win over generic guides; the Team sending switch is the one exception to every message needing Randy; Oregon single family with the sfr_outside_ok exception; heads up vs buyer pitch are two steps; Oregon flip 70/75/80 governs over the generic 70 percent line; follow ups day 1, 3, 7 then weekly (the follow_up guide now says the same). The list-only boilerplate no longer appears in every guide.
+- Tests now check a bot gets 403 on approve, reject and retire of a lesson.
