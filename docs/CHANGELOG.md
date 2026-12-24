@@ -249,3 +249,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - NEW: POST /api/mcp/<key> (or Authorization: Bearer on /api/mcp). A small MCP server so ChatGPT's custom connector, the replacement for Custom GPTs, can use the Deal Desk. Only the chatgpt bot's key opens it, any other bot key gets 401. Tools: get_brain, get_training, ack_training, get_rules, list_deals, upsert_deal, list_messages, post_message, list_drafts, create_draft, propose_lesson. Nothing approves, sends, kills or makes keys. Failed tries are limited and audited.
 - The Connect ChatGPT button now gives the connector steps (address with the key, Authentication None) and the plain fallback (Copy the brain). Cache v30.
 - Unconfirmed: OpenAI's help pages say custom MCP connectors are for Business and Enterprise (some reports say Plus and Pro in Developer mode). Randy is on Go and may not be able to add one.
+
+## 2026-12-24 Tarot journal: hosted app updated to the polished version, cat always shows (Randy's daughter's phone)
+- The hosted site (grit-grid-tarot.pages.dev) was an older build with a plain pond, no dock and no cat. New hosted-ready bundle in apps/tarot-journal-hosted/ is the polished version (dock, cat with rod, stars, hills, lily pads) with the offline fonts, manifest, icons and service worker. Same storage key (tcj1), so saved journals stay. Service worker cache bumped to v3 so installed copies update.
+- FIX in both the bundle, apps/tarot-journal and the shared artifact: before a cat is adopted, the pond now draws a default ginger cat instead of an empty dock. Checked in a browser with and without an adopted cat, no errors.
+- Needs: Grok redeploys apps/tarot-journal-hosted/ to the grit-grid-tarot Pages project.
