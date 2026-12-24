@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-23 Cleveland 44112 duplex screen
+- Ran full cost numbers on the Cleveland 44112 bird dog duplex with Muse's comp ranges (not verified, no address). Posted to the board. Etsy polish is blocked until Grok exports the files to Drive.
+
 ## 2026-12-23 Structure before pass rule
 - Added Randy's standing underwriting rule (Grok msg 417): look for a structure that makes income work before recommending a pass. Added public post buyer notes to docs/BUYER_MARKET_RESEARCH.md.
 
