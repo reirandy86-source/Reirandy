@@ -1,5 +1,8 @@
 # Changelog (for Randy)
 
+## 2026-12-23 Etsy and Payhip Wave 1 QA
+- Reviewed Grok's three Wave 1 products from Drive: no personal data, no formula errors, apps clean. One fix to the deal analyzer dashboard (n/a for wholesale return). Polished zip on Drive. Nothing published or spent.
+
 ## 2026-12-23 Cleveland 44112 duplex screen
 - Ran full cost numbers on the Cleveland 44112 bird dog duplex with Muse's comp ranges (not verified, no address). Posted to the board. Etsy polish is blocked until Grok exports the files to Drive.
 
