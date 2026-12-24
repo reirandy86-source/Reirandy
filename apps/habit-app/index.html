@@ -192,7 +192,7 @@ textarea.gname:focus{border-color:var(--gold);outline:none}
 <script>
 (function(){
 "use strict";
-var KEY="gg_habit_meal_reset_2027_v1";
+var KEY="grit_grid_habit_meal_reset_2027_v1"; // same key as the sold download
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 var MEALS=["Breakfast","Lunch","Dinner","Snack"];
@@ -247,8 +247,36 @@ function sample(){
   };
 }
 
+function isN(v){return typeof v==="number"&&isFinite(v)&&Math.abs(v)<1e12;}
+function isNB(v){return v===""||isN(v);}
+function isS(v){return typeof v==="string"&&v.length<=300;}
+function isObj(v){return v&&typeof v==="object"&&!Array.isArray(v);}
+function arr(v,max){return Array.isArray(v)&&v.length<=max;}
+// Full check of a backup or saved plan. It must have every part the screens read, each the right type, or it is refused whole.
+function validPlan(o){
+ if(!isObj(o))return false;
+ if(!arr(o.habits,50)||!o.habits.length)return false;
+ for(var i=0;i<o.habits.length;i++){var hb=o.habits[i];if(!isObj(hb)||!isS(hb.name)||!isN(hb.target))return false;}
+ if(!isObj(o.checks))return false;
+ for(var m=0;m<12;m++){var c=o.checks[m];if(!arr(c,50)||c.length!==o.habits.length)return false;
+  for(var k=0;k<c.length;k++){if(!arr(c[k],31)||c[k].length<28)return false;for(var d=0;d<c[k].length;d++){if(c[k][d]!==0&&c[k][d]!==1)return false;}}}
+ if(!arr(o.goals,50))return false;
+ for(i=0;i<o.goals.length;i++){var g=o.goals[i];if(!isObj(g)||!isS(g.name)||typeof g.active!=="boolean"||!isN(g.target)||!isS(g.kind))return false;}
+ if(!arr(o.meals,200))return false;
+ for(i=0;i<o.meals.length;i++){var ml=o.meals[i];if(!isObj(ml)||DAYS.indexOf(ml.day)<0||MEALS.indexOf(ml.meal)<0||!isS(ml.menu)||!isNB(ml.prep)||!isNB(ml.cost)||!isNB(ml.cal)||!isNB(ml.p)||!isNB(ml.c)||!isNB(ml.f)||typeof ml.prepped!=="boolean")return false;}
+ if(!arr(o.grocery,500))return false;
+ for(i=0;i<o.grocery.length;i++){var gr=o.grocery[i];if(!isObj(gr)||!isS(gr.cat)||!isS(gr.item)||!isNB(gr.qty)||!isS(gr.unit)||!isNB(gr.est)||!isNB(gr.act)||typeof gr.bought!=="boolean")return false;}
+ var rs=["routineStd","routineShift"];
+ for(var r=0;r<2;r++){var rr=o[rs[r]];if(!arr(rr,100))return false;for(i=0;i<rr.length;i++){var x=rr[i];if(!isObj(x)||!isS(x.block)||!isS(x.time)||!isS(x.step)||!isNB(x.mins)||typeof x.done!=="boolean"||(x.notes!==undefined&&!isS(x.notes)))return false;}}
+ if(!arr(o.routineWeek,50))return false;
+ for(i=0;i<o.routineWeek.length;i++){var w=o.routineWeek[i];if(!isObj(w)||!isS(w.name)||!arr(w.days,7)||w.days.length!==7)return false;for(var q=0;q<7;q++){if(typeof w.days[q]!=="boolean")return false;}}
+ if(!isN(o.month)||o.month<0||o.month>11||Math.floor(o.month)!==o.month)return false;
+ if(!isNB(o.budget))return false;
+ if(o.weekStart!==undefined&&!isS(o.weekStart))return false;
+ return true;
+}
 var state=load();
-function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(o&&o.habits)return o;}}catch(e){}return sample();}
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(validPlan(o))return o;}}catch(e){}return sample();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("Could not save: browser storage unavailable");}}
 
 function $(id){return document.getElementById(id);}
@@ -594,13 +622,13 @@ function buildCSV(){
   state.routineWeek.forEach(function(r){row([r.name].concat(r.days.map(function(v){return v?"Yes":"";}),[r.days.filter(Boolean).length]));});
   return L.join("\r\n");
 }
-$("btnExport").addEventListener("click",function(){download("Grit-Grid-2027-Habit-Meal-Reset-Planner.csv","\ufeff"+buildCSV(),"text/csv;charset=utf-8");toast("CSV exported");});
-$("btnBackup").addEventListener("click",function(){download("Grit-Grid-2027-Habit-Meal-Reset-Backup.json",JSON.stringify(state,null,2),"application/json");toast("Backup saved");});
+$("btnExport").addEventListener("click",function(){download("GritAndGrid-2027-Habit-Meal-Reset-Planner.csv","\ufeff"+buildCSV(),"text/csv;charset=utf-8");toast("CSV exported");});
+$("btnBackup").addEventListener("click",function(){download("GritAndGrid-2027-Habit-Meal-Reset-Backup.json",JSON.stringify(state,null,2),"application/json");toast("Backup saved");});
 $("btnRestore").addEventListener("click",function(){$("restoreFile").click();});
 $("restoreFile").addEventListener("change",function(){
   var f=this.files[0]; if(!f) return;
   var rd=new FileReader();
-  rd.onload=function(){try{var o=JSON.parse(rd.result); if(!o||!o.habits||!o.checks) throw new Error("bad"); state=o; save(); renderAll(); toast("Backup restored");}catch(e){alert("That file is not a valid planner backup.");}};
+  rd.onload=function(){try{var o=JSON.parse(rd.result); if(!validPlan(o)) throw new Error("bad"); var prev=state; state=o; try{renderAll();}catch(e2){state=prev; renderAll(); throw e2;} save(); toast("Backup restored");}catch(e){alert("That file is not a valid planner backup.");}};
   rd.readAsText(f); this.value="";
 });
 $("btnPrint").addEventListener("click",function(){window.print();});

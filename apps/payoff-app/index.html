@@ -162,7 +162,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px}
 <script>
 (function(){
 "use strict";
-var KEY="gg-debt-snowball-2027";
+var KEY="grit_grid-debt-snowball-2027"; // same key as the sold download, so saved data carries over
 var CATS=["Credit Card","Store Card","Medical","Personal Loan","Auto Loan","Student Loan","Buy Now Pay Later","Family / Friend","Other"];
 var SAMPLE={extra:300,start:"2027-01",strategy:"Snowball",theme:"light",schedView:"Snowball",
  debts:[
@@ -174,8 +174,25 @@ var SAMPLE={extra:300,start:"2027-01",strategy:"Snowball",theme:"light",schedVie
   {name:"Student Loan",cat:"Student Loan",bal:12400,apr:5.05,min:140}],
  winds:[{desc:"Tax refund (sample)",amt:600,month:2},{desc:"Work bonus (sample)",amt:400,month:6},{desc:"Side income (sample)",amt:250,month:11}]};
 function clone(o){return JSON.parse(JSON.stringify(o));}
+function isNum(v){return typeof v==="number"&&isFinite(v)&&Math.abs(v)<1e12;}
+function isStr(v){return typeof v==="string"&&v.length<=300;}
+// Full check of a backup or saved state. Nothing is accepted unless every debt and windfall is complete and the right type.
+function validState(o){
+ if(!o||typeof o!=="object"||Array.isArray(o))return false;
+ if(!Array.isArray(o.debts)||o.debts.length>200)return false;
+ for(var i=0;i<o.debts.length;i++){var d=o.debts[i];if(!d||typeof d!=="object"||!isStr(d.name)||!isStr(d.cat)||!isNum(d.bal)||!isNum(d.apr)||!isNum(d.min)||d.bal<0||d.apr<0||d.min<0)return false;}
+ if(o.winds!==undefined){if(!Array.isArray(o.winds)||o.winds.length>200)return false;
+  for(var j=0;j<o.winds.length;j++){var w=o.winds[j];if(!w||typeof w!=="object"||!isStr(w.desc)||!isNum(w.amt)||w.amt<0)return false;if(!(w.month===""||(isNum(w.month)&&w.month>=1&&w.month<=600)))return false;}}
+ if(o.extra!==undefined&&(!isNum(o.extra)||o.extra<0))return false;
+ if(o.start!==undefined&&!(typeof o.start==="string"&&/^\d{4}-\d{2}$/.test(o.start)))return false;
+ if(o.strategy!==undefined&&o.strategy!=="Snowball"&&o.strategy!=="Avalanche")return false;
+ if(o.schedView!==undefined&&o.schedView!=="Snowball"&&o.schedView!=="Avalanche")return false;
+ if(o.theme!==undefined&&o.theme!=="light"&&o.theme!=="dark")return false;
+ return true;
+}
+function merged(o){var s=Object.assign(clone(SAMPLE),o);if(!Array.isArray(s.winds))s.winds=[];return s;}
 var state=load();
-function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(o&&Array.isArray(o.debts))return Object.assign(clone(SAMPLE),o);}}catch(e){}return clone(SAMPLE);}
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);if(validState(o))return merged(o);}}catch(e){}return clone(SAMPLE);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function num(v){v=parseFloat(v);return isFinite(v)?v:0;}
 function money(v){if(v===null||v===undefined||!isFinite(v))return "—";var s=Math.abs(v).toLocaleString("en-US",{style:"currency",currency:"USD"});return v<0?"-"+s:s;}
@@ -440,8 +457,8 @@ document.getElementById("restoreBtn").addEventListener("click",function(){docume
 document.getElementById("restoreFile").addEventListener("change",function(e){
  var f=e.target.files&&e.target.files[0]; if(!f)return;
  var rd=new FileReader();
- rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o||!Array.isArray(o.debts))throw new Error("bad");
-   state=Object.assign(clone(SAMPLE),o); if(!Array.isArray(state.winds))state.winds=[]; render(); alert("Backup restored.");
+ rd.onload=function(){try{var o=JSON.parse(rd.result);if(!validState(o))throw new Error("bad");
+   state=merged(o); render(); alert("Backup restored.");
   }catch(err){alert("That file is not a valid debt snowball backup.");} e.target.value="";};
  rd.readAsText(f);
 });

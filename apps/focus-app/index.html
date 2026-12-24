@@ -50,8 +50,17 @@ nav button span{display:block;font-size:21px;line-height:1.1}
 const KEY='gg-focus-v1',DAY=864e5,$=s=>document.querySelector(s);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const okState=x=>{try{
+  if(!x||typeof x!=='object'||Array.isArray(x)||!Array.isArray(x.items)||x.items.length>2000)return false;
+  for(const i of x.items){if(!i||typeof i!=='object'||typeof i.t!=='string'||i.t.length>300||!['inbox','today','later','done'].includes(i.b)||!(typeof i.id==='string'||Number.isFinite(i.id))||!Number.isFinite(i.c)||(i.e!==undefined&&typeof i.e!=='string'))return false}
+  if(x.day!==undefined&&!/^\d{4}-\d\d-\d\d$/.test(x.day))return false;
+  if(x.theme!==undefined&&x.theme!=='dark'&&x.theme!=='light')return false;
+  if(x.shown!==undefined&&!Number.isFinite(x.shown))return false;
+  if(x.seen!==undefined&&(!x.seen||typeof x.seen!=='object'||Array.isArray(x.seen)))return false;
+  if(x.timer!==undefined&&x.timer!==null){if(typeof x.timer!=='object'||Array.isArray(x.timer))return false;for(const v of Object.values(x.timer))if(!['number','string','boolean'].includes(typeof v)||(typeof v==='number'&&!Number.isFinite(v)))return false}
+  return true}catch(e){return false}};
 let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
-if(!S||!Array.isArray(S.items))S={items:[],day:dkey(),theme:'dark',timer:null,shown:0,seen:{}};
+if(!okState(S))S={items:[],day:dkey(),theme:'dark',timer:null,shown:0,seen:{}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // bucket: inbox (just dumped), today (max 3), later, done. Drop removes it.
 let tab='dump',energy='',msg='',undo=null,tick=null,rolled=0;
@@ -110,7 +119,7 @@ function bind(){
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>timerAct(b.dataset.t));
   document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{S.focusTask=S.focusTask===b.dataset.task?null:b.dataset.task;save();render()});
   const bk=$('#bk');if(bk){bk.onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Backup copied. Paste it somewhere safe.')}catch(e){$('#bkbox').innerHTML='<textarea rows="5" readonly>'+E(t)+'</textarea>';$('#bkbox textarea').select()}};
-    $('#rs').onclick=()=>{$('#bkbox').innerHTML='<textarea id="rt" rows="5" placeholder="Paste your backup here"></textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="rgo">Restore</button></div>';$('#rgo').onclick=()=>{try{const x=JSON.parse($('#rt').value);if(!x||!Array.isArray(x.items))throw 0;if(!confirm('Replace what is on this phone with the backup?'))return;S=x;save();rollover();render();toast('Restored.')}catch(e){toast('That does not look like a backup.')}}};
+    $('#rs').onclick=()=>{$('#bkbox').innerHTML='<textarea id="rt" rows="5" placeholder="Paste your backup here"></textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="rgo">Restore</button></div>';$('#rgo').onclick=()=>{try{const x=JSON.parse($('#rt').value);if(!okState(x))throw 0;if(!confirm('Replace what is on this phone with the backup?'))return;const prev=S;S=Object.assign({day:dkey(),theme:'dark',timer:null,shown:0,seen:{}},x);try{rollover();render()}catch(e2){S=prev;render();throw e2}save();toast('Restored.')}catch(e){toast('That does not look like a backup.')}}};
     $('#th').onclick=()=>{S.theme=S.theme==='light'?'dark':'light';save();render()}}}
 function act(it,a){const was=it.b;
   if(a==='now'){if(by('today').length>=3){toast('Today is full at 3. Finish one, or send one back to Later.');return}it.b='today';save();render()}
