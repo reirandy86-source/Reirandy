@@ -34,7 +34,7 @@ test('underwrite: no zero opex default, no stacking, assumptions returned', () =
   const it = uw.underwrite({ lane: 'sfr', price: 150000, units: 1, monthly_rent_per_unit: 1500, vacancy_pct: 8, taxes_annual: 2400, insurance_annual: 1200 });
   assert.equal(it.assumptions.opex_mode, 'default_controllable_plus_itemized');
   assert.equal(it.assumptions.opex_pct_used, 18);
-  assert.ok(it.opex < sfr.opex + 1 && it.opex > 0);
+  assert.equal(it.opex, Math.round(it.egi * 0.18 + 3600));
   const st = uw.underwrite({ lane: 'multifamily', price: 500000, units: 4, monthly_rent_per_unit: 1500, opex_pct: 40, taxes_annual: 9000 });
   assert.ok(st.flags.some(f => f.startsWith('OPEX_STACKED')));
   const land = uw.underwrite({ lane: 'land', price: 100000 });
