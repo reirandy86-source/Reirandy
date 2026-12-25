@@ -967,13 +967,14 @@ function input(){}
 document.addEventListener('change',e=>{const t=e.target,a=t.dataset&&t.dataset.a;if(a&&a.endsWith('pick')){renderPanel();if(a==='lcpick'||a==='lc2pick')settingsRefresh()}});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 // ---------- jeans, denim shorts, girls shorts: photo only bottoms derived from joggers and shorts
+const NEWFIT={"jeans":[[39.9,22.7,"t",258,2],[43.2,36.5,"t",272,3],[48.3,58.9,"t",300,4],[49.8,77.9,"t",335,4],[49.4,107.8,"lo",388,4],[47.2,174.6,"lo",465,8],[46.5,208.5,"lo",510,7],[46.5,242.5,"lo",550,8],[47.2,282.8,"lo",605,9],[47.2,310.3,"lo",632,4],[36.6,322.0,"lo",644,2],[0.0,99.5,"c",398],[1.8,114.2,"p",2.5,409.0],[4.7,130.1,"li",428,-6],[6.6,174.6,"li",465,-5],[6.6,208.5,"li",510,-5],[6.2,242.5,"li",550,-5],[5.1,276.4,"li",605,-7],[4.0,310.3,"li",632,-3],[15.3,322.0,"li",644,-1],[0.0,23.6,"c",260],[0.0,58.9,"c",302]],"dshorts":[[87.1,26.8,"t",260,2],[94.2,54.9,"t",280,4],[102.4,83.9,"t",306,6],[109.4,141.8,"t",352,8],[109.1,196.3,"lo",392,10],[101.3,275.9,"lo",436,13],[99.2,304.0,"lo",450,15],[0.0,190.8,"c",398],[9.9,257.2,"li",432,-5],[13.8,308.6,"li",456,-6],[0.0,29.5,"c",263],[0.0,83.9,"c",309],[0.0,141.8,"c",354]],"gshorts":[[104.7,27.4,"t",260,2],[113.6,65.2,"t",280,4],[124.0,104.1,"t",306,6],[136.4,182.1,"t",352,8],[147.8,254.8,"lo",392,10],[131.9,296.1,"lo",419,13],[71.9,310.7,"lo",427,15],[0.0,247.8,"c",398],[5.2,286.4,"li",417,-5],[9.3,313.1,"li",430,-6],[0.0,31.1,"c",263],[0.0,104.1,"c",309],[0.0,182.1,"c",354]]};
 (function(){const NB={jeans:['joggers','Jeans',332],dshorts:['shorts','Denim shorts',679],gshorts:['shorts','Girls shorts',947]};
 for(const k in NB){const t=NB[k][0],r=NB[k][2]/PHD[t][0];
 G[k]=Object.assign({},G[t],{n:NB[k][1]});NEWG[k]=1;DET[k]=DET[t].slice();TAGY[k]=TAGY[t];PHD[k]=[NB[k][2],900];REFW[k]=REFW[t]*(k==='jeans'?1.05:r<1?1:1.1);FORM[k]=FORM[t];if(CRCH[t])CRCH[k]=CRCH[t];
 const v=VB[t],cx=(v[0]+v[2])/2;VB[k]=[+(cx-(cx-v[0])*r).toFixed(1),v[1],+(cx+(v[2]-cx)*r).toFixed(1),v[3]];
 const b=BX[t],bc=(b[0]+b[1])/2;BX[k]=[+(bc-(bc-b[0])*r).toFixed(1),+(bc+(b[1]-bc)*r).toFixed(1),b[2],b[3]];
 if(SLV[t])SLV[k]=SLV[t];TRM[k]=k==='jeans'?{f:[TRM[t].f[0]],b:[TRM[t].b[0]]}:TRM[t];MEAS[k]=MEAS[t];
-const F=FIT[t];FIT[k]=Object.assign({},F,{p:F.p.map(q=>q[2]==='c'?q.slice():[+(q[0]*r).toFixed(1)].concat(q.slice(1))),op:F.op&&F.op.map(q=>[+(q[0]*r).toFixed(1),q[1]])});
+FIT[k]=Object.assign({},FIT[t],{p:NEWFIT[k]});
 GK.push(k);BOTS.push(k);if(LEG2.includes(t))LEG2.push(k)}
 MEAS.jeans=[['Waist',[26,28,30,32,34]],['Hip',[36,38,40,42,44]],['Inseam',[30,30,32,32,34]],['Front rise',[10,10.5,11,11.5,12]],['Thigh',[22,23,24,25,26]],['Leg opening',[7,7.5,8,8.5,9]]]})();
 window.__LL={S:()=>S,U,G,STK,PATS,gsvg,hydrateOutfit,techPackHTML,pngOf,photoOK,cur,techPackPdf,techPackPages,proofHtml,layerInchesAll,buildPdf,printSvg,printPng,pngDpi,usedColors,colorInfo,specSVG,techPackHTML};
