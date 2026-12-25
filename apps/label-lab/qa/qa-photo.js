@@ -1,0 +1,44 @@
+const { chromium } = require('playwright');
+const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d?' - '+d:''))};
+(async()=>{
+ const b=await chromium.launch(); const URL=process.argv[2]||'http://127.0.0.1:8770/index.html';
+ const mk=(g,c1,x)=>Object.assign({id:'d'+g,name:g,garment:g,fill:{pat:'solid',c1,c2:'#ff3d9a',sc:1},sleeve:{same:true,color:c1},trim:'#e6e3ec',layers:[],ts:1},x||{});
+ const GK=['tee','hoodie','crop','skirt','leggings','dress'], ds=GK.map((g,i)=>mk(g,['#3d7bff','#ff3d9a','#c6ff3d','#7a3dff','#111111','#ffd23d'][i]));
+ const ctx=await b.newContext({viewport:{width:390,height:844}}); const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error'&&!/sw\.js|manifest|icon/.test(m.text()))errs.push(m.text())});
+ const ext=[]; p.on('request',r=>{if(!/^(http:\/\/127\.0\.0\.1|file:|data:|blob:)/.test(r.url()))ext.push(r.url())});
+ await p.addInitScript(d=>{if(!localStorage.getItem('labellab1'))localStorage.setItem('labellab1',JSON.stringify({v:1,intro:true,me:'Mia',designs:d,cur:d[0].id,tab:'studio',tour:true}))},ds);
+ await p.goto(URL); await p.waitForTimeout(900);
+ ok('photo images are mounted once', await p.evaluate(()=>document.querySelectorAll('#phdefs image').length)===12);
+ ok('stage uses a photo mask for the garment', !!(await p.$('#stage svg mask')));
+ // every garment, front and back
+ for(const g of GK){ for(const v of ['f','b']){ const r=await p.evaluate(([g,v])=>{const L=window.__LL;const d=L.S().designs.find(x=>x.garment===g);const el=document.createElement('div');el.innerHTML=L.gsvg(d,{id:'t'+g+v,view:v});document.body.appendChild(el);const m=el.querySelector('use');const ok=!!m&&m.getAttribute('href')==='#ph_'+g+'_'+v;el.remove();return ok},[g,v]); ok('photo '+g+' '+v,r) } }
+ // art layers are clipped to the garment and shaded
+ await p.evaluate(()=>{const L=window.__LL,d=L.S().designs[0];d.layers=[{id:'a1',t:'text',x:150,y:150,txt:'HI',sc:1,rot:0,c:'#fff',v:'f',f:'sans'}]});
+ const lay=await p.evaluate(()=>{const L=window.__LL,d=L.S().designs[0];const el=document.createElement('div');el.innerHTML=L.gsvg(d,{id:'tl'});const m=el.querySelector('mask');const g=el.querySelector('g[mask] .layers');return {mask:!!m,inMask:!!g,n:g?g.children.length:0}});
+ ok('art layers sit inside the garment mask', lay.mask&&lay.inMask&&lay.n>=1, JSON.stringify(lay));
+ await p.evaluate(()=>{const d=window.__LL.S().designs[0];window.__saved=d.layers;d.layers=[]});errs.length=0;
+ // exports embed the photo (a standalone picture cannot see the page)
+ const png=await p.evaluate(async()=>{const L=window.__LL,d=L.S().designs[0];const bl=await L.pngOf(d,false);const u=URL.createObjectURL(bl);const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=u});const c=document.createElement('canvas');c.width=300;c.height=340;const x=c.getContext('2d');x.drawImage(img,0,0,300,340);const px=x.getImageData(150,175,1,1).data;const bg=x.getImageData(8,8,1,1).data;return{px:[...px],bg:[...bg],size:bl.size}});
+ ok('exported picture shows the colored garment, not a blank', png.px[2]>150&&png.px[0]<140&&png.size>20000, JSON.stringify(png));
+ // drawn look switch + fallbacks
+ const looks=await p.evaluate(()=>{const L=window.__LL,d=L.S().designs[0];const a=L.photoOK(d,{});L.S().look='drawn';const b2=L.photoOK(d,{});L.S().look='photo';d.det={pocket:1};const c=L.photoOK(d,{});d.det={stitch:1};const e=L.photoOK(d,{});d.det={};d.sleeve={same:false,color:'#f00'};const f=L.photoOK(d,{});d.sleeve={same:true,color:d.fill.c1};return{a,b2,c,e,f}});
+ ok('photo look is the default', looks.a===true);
+ ok('drawn look switch turns photos off', looks.b2===false);
+ ok('a pocket uses the drawn look', looks.c===false);
+ ok('top stitching alone keeps the photo', looks.e===true);
+ ok('contrast sleeves use the drawn look', looks.f===false);
+ // toggle in the UI
+ await p.evaluate(()=>{const L=window.__LL;L.S().look='photo'});
+ await p.click('[data-a="tool"][data-k="garment"]'); await p.waitForTimeout(150);
+ await p.click('[data-a="look"][data-k="drawn"]'); await p.waitForTimeout(250);
+ ok('tapping Drawn look saves and redraws', (await p.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')).look))==='drawn' && !(await p.$('#stage svg mask')));
+ await p.click('[data-a="look"][data-k="photo"]'); await p.waitForTimeout(250);
+ ok('tapping Photo look brings the photo back', !!(await p.$('#stage svg mask')));
+ // other tabs still render with photos and no page errors
+ for(const t of ['closet','mix','run','book']){ await p.click(`[data-a="tab"][data-k="${t}"]`); await p.waitForTimeout(500); }
+ ok('closet, mix, runway and book open without errors', errs.length===0, errs.slice(0,2).join(' | '));
+ ok('no outside network calls', ext.length===0, ext.slice(0,2).join(' '));
+ // speed
+ await p.click('[data-a="tab"][data-k="closet"]'); const t0=Date.now(); await p.evaluate(()=>{const L=window.__LL;for(let i=0;i<30;i++){const el=document.createElement('div');el.innerHTML=L.gsvg(L.S().designs[i%6],{id:'sp'+i});document.body.appendChild(el);el.remove()}}); const dt=Date.now()-t0;
+ ok('30 thumbnails build fast', dt<400, dt+'ms');
+ await b.close(); const f=R.filter(x=>!x).length; console.log(f?`\nFAILED ${f} of ${R.length}`:`\nALL ${R.length} PASSED`); process.exit(f?1:0)})();

@@ -21,7 +21,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   // colors
   await tool('color'); await p.click('[data-a="c1"][data-c="#ff3d9a"]'); await p.click('[data-a="trim"][data-c="#111111"]');
   // patterns
-  await tool('pattern'); let pc=0; for (const k of ['stripes','diag','pin','dots','checks','plaid','hearts','stars','zig','flowers','camo','leo','tie','fade','rain','galaxy','grid','waves']) { await p.click(`[data-a="pat"][data-k="${k}"]`); await p.waitForTimeout(60); const f=await p.evaluate(()=>{const e=document.querySelector('#stage svg path[fill^="url"]');return e?e.getAttribute('fill'):null}); if(f)pc++; }
+  await tool('pattern'); let pc=0; for (const k of ['stripes','diag','pin','dots','checks','plaid','hearts','stars','zig','flowers','camo','leo','tie','fade','rain','galaxy','grid','waves']) { await p.click(`[data-a="pat"][data-k="${k}"]`); await p.waitForTimeout(60); const f=await p.evaluate(()=>{const e=document.querySelector('#stage svg path[fill^="url"],#stage svg rect[fill^="url"]');return e?e.getAttribute('fill'):null}); if(f)pc++; }
   ok('all 18 patterns render a fill', pc===18, pc+'');
   await p.click('[data-a="pat"][data-k="hearts"]');
   await p.screenshot({path:'05-hearts.png'});
