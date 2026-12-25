@@ -160,6 +160,18 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  const tiles=await p.evaluate(()=>{document.querySelector('[data-a="tool"][data-k="garment"]').click();return document.querySelectorAll('.gar button').length});
  ok('garment picker shows 12 garments', tiles===12, String(tiles));
  ok('no page errors in chunk 5', errs.length===0, errs.slice(0,2).join(' | '));
+
+ // chunk 6: pro mode polish
+ await p.evaluate(()=>{const L=window.__LL;});
+ const prm=await p.evaluate(()=>{const on=document.body.classList.contains('pro');const tabs=[...document.querySelectorAll('#nav button')].map(b=>b.textContent.replace(/\W/g,'').trim());const vis=s=>[...document.querySelectorAll(s)].some(e=>e.offsetParent!==null);return{on,tabs,dice:vis('[data-a="dice"]'),dm:vis('[data-a="dicemix"]')}});
+ ok('pro mode is on after the switch', prm.on, JSON.stringify(prm));
+ ok('pro mode renames the tabs and hides the dice', prm.tabs.join().includes('Designs')&&prm.tabs.join().includes('Lookbook')&&!prm.dice&&!prm.dm, JSON.stringify(prm));
+ await p.evaluate(()=>document.querySelector('#sheet').classList.remove('on'));
+ await p.click('[data-a="settings"]'); await p.waitForTimeout(250); await p.click('[data-a="pro"]'); await p.waitForTimeout(250);
+ const prm2=await p.evaluate(()=>({on:document.body.classList.contains('pro'),tabs:[...document.querySelectorAll('#nav button')].map(b=>b.textContent.replace(/\W/g,'').trim()).join()}));
+ ok('turning pro mode off brings the friendly names back', !prm2.on&&prm2.tabs.includes('Closet'), JSON.stringify(prm2));
+ ok('no page errors in chunk 6', errs.length===0, errs.slice(0,2).join(' | '));
+ await p.evaluate(()=>document.querySelector('#sheet').classList.remove('on'));
  // speed
  await p.click('[data-a="tab"][data-k="closet"]'); const t0=Date.now(); await p.evaluate(()=>{const L=window.__LL;for(let i=0;i<30;i++){const el=document.createElement('div');el.innerHTML=L.gsvg(L.S().designs[i%6],{id:'sp'+i});document.body.appendChild(el);el.remove()}}); const dt=Date.now()-t0;
  ok('30 thumbnails build fast', dt<400, dt+'ms');

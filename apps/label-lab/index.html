@@ -16,6 +16,7 @@ header.top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-in
 header.top .mk{width:34px;height:34px;flex:none}
 header.top h1{flex:1;min-width:0;margin:0;font-size:17px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.top h1 small{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--mut)}
+.pro [data-a="dice"],.pro [data-a="dicemix"],.pro [data-a="idea"]{display:none!important}
 .ib{width:44px;height:44px;min-width:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;font-size:18px;transition:transform .15s ease}
 .ib:active{transform:scale(.92)}
 main{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -381,20 +382,21 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 let AC=null;function ac(){if(S.mute)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 function ping(f=660,t=.08,ty='sine',v=.08){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+t)}
 function tick(){ping(880,.04,'triangle',.05);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}}
-function chime(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>ping(f,.25,'sine',.07),i*90))}
+function chime(){if(S.pro)return;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>ping(f,.25,'sine',.07),i*90))}
 function noiseBurst(dur,vol,hp){const a=ac();if(!a)return;const n=Math.max(1,Math.floor(a.sampleRate*dur)),buf=a.createBuffer(1,n,a.sampleRate),dt=buf.getChannelData(0);for(let i=0;i<n;i++)dt[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();s.buffer=buf;f.type='highpass';f.frequency.value=hp||1200;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
 function snip(){noiseBurst(.05,.09,1800);ping(1400,.03,'square',.03)}
 function shutter(){noiseBurst(.04,.12,900);setTimeout(()=>noiseBurst(.06,.08,600),70)}
-function sparkle(){[1318,1568,2093,2637].forEach((f,i)=>setTimeout(()=>ping(f,.18,'sine',.05),i*55))}
+function sparkle(){if(S.pro)return;[1318,1568,2093,2637].forEach((f,i)=>setTimeout(()=>ping(f,.18,'sine',.05),i*55))}
 function sheet(html){$('#sin').innerHTML=html;$('#sheet').classList.add('on')}
 function closeSheet(){$('#sheet').classList.remove('on')}
 function askText(title,val,cb,ph){sheet(`<h3>${esc(title)}</h3><input class="inp" id="ask" value="${esc(val||'')}" placeholder="${esc(ph||'')}" maxlength="28"><div class="row" style="margin-top:12px"><button class="big" data-a="askok">Save</button><button class="big alt" data-a="close">Cancel</button></div>`);askText.cb=cb;setTimeout(()=>{const i=$('#ask');if(i){i.focus();i.select()}},60)}
-function confetti(n=140){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ff3d9a','#c6ff3d','#3df0ff','#ffd23d','#7a3dff','#fff'];const P=Array.from({length:n},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[Math.floor(Math.random()*6)],a:Math.random()*6,va:(Math.random()-.5)*.4}));let f=0;(function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<130)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
+function confetti(n=140){if(S.pro)return;const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ff3d9a','#c6ff3d','#3df0ff','#ffd23d','#7a3dff','#fff'];const P=Array.from({length:n},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[Math.floor(Math.random()*6)],a:Math.random()*6,va:(Math.random()-.5)*.4}));let f=0;(function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<130)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
 // ---------- header, nav
 function mark(sz){return`<svg class="mk" viewBox="0 0 100 100">${logoSVG(S.label)}</svg>`}
-function renderHeader(){$('#hd').innerHTML=`${mark()}<h1>${esc(S.label.name)}<small>${S.me?esc(S.me)+' · designer':'label lab'}</small></h1><button class="ib" data-a="help" aria-label="Help">?</button><button class="ib" data-a="mute" aria-label="${S.mute?'Unmute':'Mute'}">${S.mute?'🔇':'🔊'}</button><button class="ib" data-a="settings" aria-label="Settings">⚙️</button>`}
+function renderHeader(){$('#hd').innerHTML=`${mark()}<h1>${esc(S.label.name)}<small>${S.me?esc(S.me)+(S.pro?'':' · designer'):'label lab'}</small></h1><button class="ib" data-a="help" aria-label="Help">?</button><button class="ib" data-a="mute" aria-label="${S.mute?'Unmute':'Mute'}">${S.mute?'🔇':'🔊'}</button><button class="ib" data-a="settings" aria-label="Settings">⚙️</button>`}
 const TABS=[['studio','✂️','Studio'],['closet','👗','Closet'],['mix','✨','Mix'],['book','📖','Book'],['run','🎬','Runway']];
-function renderNav(){$('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-k="${t[0]}" class="${S.tab===t[0]?'on':''}"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+const PRON={closet:'Designs',mix:'Outfits',book:'Lookbook',run:'Preview'};
+function renderNav(){document.body.classList.toggle('pro',!!S.pro);$('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-k="${t[0]}" class="${S.tab===t[0]?'on':''}"><span>${t[1]}</span>${S.pro&&PRON[t[0]]?PRON[t[0]]:t[2]}</button>`).join('')}
 function render(){if(runTimer)stopRun();renderHeader();renderNav();const m=$('#main');if(S.tab==='studio')renderStudio(m);else if(S.tab==='closet')renderCloset(m);else if(S.tab==='mix')renderMix(m);else if(S.tab==='book')renderBook(m);else renderRun(m);maybeTour()}
 // ---------- Studio
 function renderStudio(m){
@@ -687,7 +689,7 @@ case'dpack':{const d0=cur();if(d0)openPack('design',d0.id);break}
 case'mixpack':openPack('temp',null,{id:'mix'+uid(),top:t.dataset.t,bottom:t.dataset.b||null,name:'Current mix',season:'Studio'});break;
 case'studiofit':{const o=S.outfits[S.outfits.length-1];if(!o){toast('Save this outfit first');break}openSizes(o);break}
 case'fit':{if(!FITDRAFT)break;FITDRAFT.fit=t.dataset.k;FITDRAFT.sizes=defaultGrade(FITDRAFT.fit,FITDRAFT);persistPack(FITDRAFT);sheet(sizesHTML(FITDRAFT));snip();break}
-case'pro':S.pro=!S.pro;save();openSettings();if(S.tab==='studio')renderPanel();break;
+case'pro':S.pro=!S.pro;save();render();openSettings();break;
 case'pdfpack':{toast('Making your tech pack...');techPackPdf([d]).then(b=>saveFile(b,(S.label.name+' '+d.name+' tech pack').replace(/[^\w ]+/g,'').trim().replace(/ +/g,'-')+'.pdf','application/pdf')).catch(()=>toast('Could not make the PDF'));break}
 case'proof':{toast('Making your proof...');proofHtml(d).then(h=>saveFile(new Blob([h],{type:'text/html'}),(S.label.name+' '+d.name+' proof').replace(/[^\w ]+/g,'').trim().replace(/ +/g,'-')+'.html','text/html')).catch(()=>toast('Could not make the proof'));break}
 case'elock':{const l=selLayer();if(l){l.lock=!l.lock;commit();renderPanel();renderStage()}break}
