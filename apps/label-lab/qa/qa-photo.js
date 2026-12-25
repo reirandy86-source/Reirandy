@@ -70,6 +70,46 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  ok('print sheet shows save PNG and save SVG buttons', !!(await p.$('[data-a="printsave"]'))&&!!(await p.$('[data-a="printsvg"]')));
  await p.screenshot({path:'/tmp/print-sheet.png'}); await p.evaluate(()=>{document.querySelector('#sheet').classList.remove('on')}); await p.waitForTimeout(200);
  ok('no page errors in print and color tools', errs.length===0, errs.slice(0,2).join(' | '));
+
+ // chunk 2: garment charts, colorways, placement in inches, pro mode
+ const ch=await p.evaluate(()=>{const L=window.__LL;const rows=g=>L.specSVG(Object.assign({},L.cur(),{garment:g,layers:[]}));return{tee:/Shoulder to shoulder/.test(rows('tee')),leg:/Front rise/.test(rows('leggings'))&&/Inseam/.test(rows('leggings')),hood:/Hood height/.test(rows('hoodie')),skirt:/Hem sweep/.test(rows('skirt')),dress:/Strap width/.test(rows('dress')),vb:rows('tee').match(/viewBox="0 0 900 (\d+)"/)[1]}});
+ ok('spec sheet size guide is specific to each garment', ch.tee&&ch.leg&&ch.hood&&ch.skirt&&ch.dress, JSON.stringify(ch));
+ ok('spec sheet grows to fit the rows', +ch.vb>1300, ch.vb);
+ await p.click('[data-a="tab"][data-k="studio"]'); await p.waitForTimeout(250); await p.click('[data-a="tool"][data-k="color"]'); await p.waitForTimeout(250);
+ await p.click('[data-a="cwsave"]'); await p.waitForTimeout(200); await p.fill('#ask','Midnight'); await p.click('[data-a="askok"]'); await p.waitForTimeout(300);
+ await p.click('[data-a="c1"][data-c="#ff3d9a"]').catch(()=>{}); await p.waitForTimeout(200);
+ await p.click('[data-a="cwsave"]'); await p.waitForTimeout(200); await p.fill('#ask','Pink pop'); await p.click('[data-a="askok"]'); await p.waitForTimeout(300);
+ const cw=await p.evaluate(()=>{const d=JSON.parse(localStorage.getItem('labellab1')).designs[0];return{n:(d.cw||[]).length,names:(d.cw||[]).map(x=>x.name),c1:d.fill.c1}});
+ ok('two named colorways are saved', cw.n===2&&cw.names.join()==='Midnight,Pink pop', JSON.stringify(cw));
+ await p.click('[data-a="cwapply"] >> nth=0'); await p.waitForTimeout(300);
+ const cw2=await p.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')).designs[0].fill.c1);
+ ok('tapping a colorway applies its colors', cw2!==cw.c1, cw2+' vs '+cw.c1);
+ // placement inches: select the art layer
+ await p.evaluate(()=>{});
+ await p.click('[data-a="tool"][data-k="stickers"]'); await p.setInputFiles('#upf', require('path').join(__dirname,'test-art.png')); await p.waitForTimeout(900);
+ const plin=await p.$$('.plin');
+ ok('selected art shows width, height, across and down in inches', plin.length===4);
+ const w0=await p.inputValue('.plin[data-k="w"]'); await p.fill('.plin[data-k="w"]','4'); await p.waitForTimeout(900);
+ const w1=await p.evaluate(()=>{const L=window.__LL,d=L.cur(),l=d.layers.find(x=>x.t==='i'&&x.id);return L.S&&l?1:0});
+ const w2=await p.inputValue('.plin[data-k="w"]').catch(()=>null);
+ await p.click('[data-a="tab"][data-k="closet"]'); await p.click('[data-a="tab"][data-k="studio"]'); await p.waitForTimeout(300);
+ const lw=await p.evaluate(()=>{const L=window.__LL,d=L.cur();const l=d.layers.filter(x=>x.t==='i').pop();const el=document.querySelector('#stage [data-lid="'+l.id+'"] .in');const b=el.getBBox();return +(b.width*(l.s||1)*(l.f||1)*(((window.__LL.S().designs[0].size?0:0)||0)||0)).toFixed(2)});
+ const wIn=await p.evaluate(()=>{const L=window.__LL,d=L.cur();const l=d.layers.filter(x=>x.t==='i').pop();const el=document.querySelector('#stage [data-lid="'+l.id+'"] .in');const b=el.getBBox();const si=Math.max(0,['XS','S','M','L','XL'].indexOf(d.size||'M'));const m=30+si*2;const k=(m/2)/144;return +(b.width*(l.s||1)*(l.f||1)*k).toFixed(2)});
+ ok('typing a width of 4 inches sets the art to about 4 inches', Math.abs(wIn-4)<0.25, String(wIn));
+ await p.click('[data-a="settings"]'); await p.waitForTimeout(250); await p.click('[data-a="pro"]'); await p.waitForTimeout(250);
+ ok('pro mode saves', (await p.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')).pro))===true);
+ await p.evaluate(()=>{document.querySelector('#sheet').classList.remove('on')});
+ await p.click('[data-a="tool"][data-k="garment"]'); await p.waitForTimeout(250);
+ ok('pro mode hides the design quest button', !(await p.$('[data-a="idea"]')));
+ ok('no page errors in chunk 2', errs.length===0, errs.slice(0,2).join(' | '));
+
+ // chunk 3: tech pack PDF and client proof
+ const pdf=await p.evaluate(async()=>{const L=window.__LL,d=L.cur();d.cw=[{id:'w1',name:'Midnight',fill:Object.assign({},d.fill,{c1:'#141a3a'}),trim:d.trim,sleeve:{same:true,color:'#141a3a'}}];const b=await L.techPackPdf([d]);const u=new Uint8Array(await b.arrayBuffer());const txt=new TextDecoder('latin1').decode(u);const pr=await L.proofHtml(d);return{head:String.fromCharCode(...u.subarray(0,5)),pages:(txt.match(/\/Type \/Page /g)||[]).length,eof:txt.trim().endsWith('%%EOF'),size:u.length,imgs:(pr.match(/data:image\/jpeg/g)||[]).length,ext:/https?:\/\/(?!www\.w3)/.test(pr.replace(/xmlns="[^"]*"/g,'')),mail:/mailto:/.test(pr),cwn:/Midnight/.test(pr)}});
+ ok('tech pack is a real 4 page PDF', pdf.head==='%PDF-'&&pdf.pages===4&&pdf.eof&&pdf.size>50000, JSON.stringify(pdf));
+ ok('client proof has front and back pictures, colorways and reply buttons, no outside links', pdf.imgs===2&&pdf.mail&&pdf.cwn&&!pdf.ext, JSON.stringify(pdf));
+ const pg=await p.evaluate(()=>{const L=window.__LL;const pgs=L.techPackPages(L.cur(),{name:'x',style:'S-1',rev:1,date:'2026-01-01'});return pgs.map(s=>[/ARTWORK PLACEMENT|MEASUREMENTS AND GRADING|COLORWAYS, MATERIALS/.test(s),/TBD/.test(s),s.length])});
+ ok('pages 2 to 4 carry their headings', pg[1][0]&&pg[2][0]&&pg[3][0]);
+ ok('no page errors in chunk 3', errs.length===0, errs.slice(0,2).join(' | '));
  // speed
  await p.click('[data-a="tab"][data-k="closet"]'); const t0=Date.now(); await p.evaluate(()=>{const L=window.__LL;for(let i=0;i<30;i++){const el=document.createElement('div');el.innerHTML=L.gsvg(L.S().designs[i%6],{id:'sp'+i});document.body.appendChild(el);el.remove()}}); const dt=Date.now()-t0;
  ok('30 thumbnails build fast', dt<400, dt+'ms');
