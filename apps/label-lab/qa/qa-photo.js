@@ -24,7 +24,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  const looks=await p.evaluate(()=>{const L=window.__LL,d=L.S().designs[0];const a=L.photoOK(d,{});L.S().look='drawn';const b2=L.photoOK(d,{});L.S().look='photo';d.det={pocket:1};const c=L.photoOK(d,{});d.det={stitch:1};const e=L.photoOK(d,{});d.det={};d.sleeve={same:false,color:'#f00'};const f=L.photoOK(d,{});d.sleeve={same:true,color:d.fill.c1};return{a,b2,c,e,f}});
  ok('photo look is the default', looks.a===true);
  ok('drawn look switch turns photos off', looks.b2===false);
- ok('a pocket uses the drawn look', looks.c===false);
+ ok('a pocket stays on the photo', looks.c===true);
  ok('top stitching alone keeps the photo', looks.e===true);
  ok('contrast sleeves stay on the photo', looks.f===true);
  // toggle in the UI
