@@ -64,3 +64,5 @@ Also included: `contact-sheet.jpg` (visual QA sheet, checkerboard + dark backgro
 | `jeans-back.webp` | 332x900 | 34.8 KB (35678 bytes) | Original studio product render generated via Grok Bot GenerateImage | Original render, commercial use permitted, no third-party copyright claims |
 | `dshorts-front.webp` | 679x900 | 90.9 KB (93128 bytes) | Original studio product render generated via Grok Bot GenerateImage | Original render, commercial use permitted, no third-party copyright claims |
 | `dshorts-back.webp` | 679x900 | 86.4 KB (88446 bytes) | Original studio product render generated via Grok Bot GenerateImage | Original render, commercial use permitted, no third-party copyright claims |
+| `gshorts-front.webp` | 947x900 | 129.4 KB (132532 bytes) | Original studio product render generated via Grok Bot GenerateImage | Original render, commercial use permitted, no third-party copyright claims |
+| `gshorts-back.webp` | 947x900 | 122.6 KB (125500 bytes) | Original studio product render generated via Grok Bot GenerateImage | Original render, commercial use permitted, no third-party copyright claims |
