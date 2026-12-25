@@ -23,4 +23,8 @@ g=os.path.join(repo,'apps/tarot-journal-gift'); os.makedirs(g,exist_ok=True)
 for f in ('manifest.webmanifest','icon-192.png','icon-512.png'): shutil.copy(os.path.join(repo,'apps/tarot-journal-hosted',f),os.path.join(g,f))
 sw=read(os.path.join(repo,'apps/tarot-journal-hosted/sw.js')).replace("tarot-journal-v4","tarot-gift-v1"); open(os.path.join(g,'sw.js'),'w').write(sw)
 put(os.path.join(g,'index.html'),gift,SW,src=store)
+_gi=os.path.join(g,'index.html'); _t=read(_gi)
+if 'Made for you by Dad' not in _t:
+    assert _t.count('<p class="foot">Your journal is saved')==1
+    open(_gi,'w').write(_t.replace('<p class="foot">Your journal is saved','<p class="foot">Made for you by Dad. Your journal is saved'))
 shutil.copy(os.path.join(g,'index.html'),os.path.join(g,'Tarot-Journal-Gift-single-file.html'))

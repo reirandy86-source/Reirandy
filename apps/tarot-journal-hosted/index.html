@@ -477,7 +477,7 @@ function viewToday(){
   ${catHtml(r)}${lbHtml(r)}<label for="dailyNote">Your thoughts on today's card</label><textarea id="dailyNote" placeholder="What does it mean for you today?">${E(r.note||"")}</textarea>`;
   const n=streak();if(n>1)h+=`<span class="streak">${n} days in a row</span>`}
  h+=weekHtml();
- h+=`<p class="foot">Made for you by Dad. Your journal is saved on this phone, in this browser.</p>`;
+ h+=`<p class="foot">Your journal is saved on this phone, in this browser.</p>`;
  return h}
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
