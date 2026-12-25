@@ -264,3 +264,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - The chatgpt key is now read-only on cards and drafts: removed upsert_deal and create_draft from the MCP tools and the OpenAPI schema, and POST /api/deals and POST /api/drafts return 403 for chatgpt. This closes the four holes (lifting the Oregon SFR or wholesaler blocks through inputs, replacing a card contact, and auto approval).
 - A board post from chatgpt never triggers the AGREED draft auto approval.
 - chatgpt can still read the brain, rules, deals, drafts, board and training, post plain notes, ack training and propose lessons (Randy approves lessons). Everyone else's rules are unchanged. Tests updated (32 pass).
+
+## 2026-12-25 Label Lab (private family gift app, apps/label-lab)
+- New: a fashion label design studio for Randy's youngest daughter. Gift intro, name your label and logo, six garments, 19 fabric patterns, 19 stickers plus the label logo, text, freehand drawing, undo and redo, surprise me, closet, outfit mixer, runway show with sound, picture export, backup and restore. Works offline as an installed app.
+- Tested in Chromium: 33 flow checks pass (all garments, all 18 patterns, drag, size, flip, copy, delete, text, draw, undo, closet, outfits, runway, PNG export, backup and restore, offline), no console errors, no outside requests. Not tested on a real phone yet.
+- Nothing here touches the Deal Desk. No selling, no ads, no accounts, no data leaves the phone.

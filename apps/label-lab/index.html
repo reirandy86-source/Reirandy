@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0e0b14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Label Lab</title>
+<meta name="claude:search" content="Label Lab is a fashion label design studio for kids and teens. You name your own label, design tees, hoodies, crop tops, skirts, leggings and dresses with colors, patterns, stickers, text and freehand drawing, save a closet, mix outfits and watch a runway show. It looks like a bold neon dark app with a paper-grid design table. Also called a fashion design app or clothing designer.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0e0b14;--card:#1b1427;--card2:#271c3a;--tx:#f6f1ff;--mut:#a597c2;--pink:#ff3d9a;--lime:#c6ff3d;--cy:#3df0ff;--gold:#ffd23d;--vio:#7a3dff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+input,textarea{font:inherit;color:var(--tx);-webkit-user-select:text;user-select:text}
+#app{height:100dvh;max-width:600px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(120% 60% at 50% -10%,#2a1450 0%,var(--bg) 60%)}
+header.top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 6px}
+header.top .mk{width:34px;height:34px;flex:none}
+header.top h1{flex:1;margin:0;font-size:18px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top h1 small{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--mut)}
+.ib{width:38px;height:38px;border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:18px}
+.ib:active{transform:scale(.92)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+nav#nav{display:flex;padding:6px 8px calc(env(safe-area-inset-bottom) + 8px);gap:4px;background:linear-gradient(0deg,#0e0b14,#0e0b14ee);border-top:1px solid #ffffff14}
+nav#nav button{flex:1;padding:7px 2px 5px;border-radius:14px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}
+nav#nav button span{font-size:20px;line-height:1;filter:grayscale(1) opacity(.7)}
+nav#nav button.on{color:var(--tx);background:linear-gradient(135deg,#ff3d9a33,#7a3dff33)}
+nav#nav button.on span{filter:none}
+.stagewrap{flex:1 1 44%;min-height:190px;position:relative;margin:2px 12px 0;border-radius:22px;background:#f1eef6;background-image:linear-gradient(#0000000d 1px,transparent 1px),linear-gradient(90deg,#0000000d 1px,transparent 1px);background-size:22px 22px;overflow:hidden;box-shadow:0 10px 40px #0008, inset 0 0 0 1px #ffffff55}
+.stagewrap svg.g{position:absolute;inset:0;width:100%;height:100%;touch-action:none;filter:drop-shadow(0 8px 10px #0003)}
+.stagetools{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.stagetools button{width:40px;height:40px;border-radius:13px;background:#1b1427e6;color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 4px 12px #0005}
+.stagetools button:disabled{opacity:.35}
+.stagetools button.hot{background:linear-gradient(135deg,var(--pink),var(--vio))}
+.stagename{position:absolute;left:12px;top:10px;font-size:12px;font-weight:800;color:#2b1d44;background:#fff9;border-radius:10px;padding:5px 9px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:3}
+.tools{display:flex;gap:6px;padding:10px 12px 4px;overflow-x:auto;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools button{flex:none;padding:8px 13px;border-radius:999px;background:var(--card);font-size:12.5px;font-weight:800;letter-spacing:.03em;color:var(--mut)}
+.tools button.on{background:linear-gradient(135deg,var(--pink),var(--vio));color:#fff}
+.tools button.edit{background:var(--lime);color:#122}
+.panel{flex:0 0 auto;max-height:34%;overflow-y:auto;padding:6px 14px 12px;scrollbar-width:none}
+.panel h4{margin:10px 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid #ffffff30;flex:none}
+.sw.on{outline:3px solid var(--lime);outline-offset:1px}
+.sw.pick{background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);position:relative;overflow:hidden}
+.sw.pick input{position:absolute;inset:-8px;opacity:0;width:60px;height:60px}
+.chip{padding:8px 12px;border-radius:12px;background:var(--card);font-size:13px;font-weight:700}
+.chip.on{background:var(--pink);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.gal button{aspect-ratio:1;border-radius:14px;background:var(--card);padding:6px;display:grid;place-items:center;overflow:hidden}
+.gal button.on{outline:3px solid var(--lime)}
+.gal button svg{width:100%;height:100%}
+.gar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.gar button{border-radius:12px;background:var(--card);padding:4px 2px 6px;font-size:10px;font-weight:800;color:var(--mut);display:flex;flex-direction:column;align-items:center}
+.gar button.on{outline:3px solid var(--lime);color:#fff}
+.gar svg{width:100%;height:46px}
+input[type=range]{width:100%;accent-color:var(--pink);height:30px}
+.lab{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
+.inp{width:100%;padding:12px;border-radius:12px;background:var(--card);border:2px solid #ffffff1f;font-size:16px}
+.inp:focus{outline:none;border-color:var(--pink)}
+.big{padding:14px 18px;border-radius:16px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(135deg,var(--pink),var(--vio));color:#fff;box-shadow:0 8px 24px #ff3d9a44}
+.big.alt{background:var(--card2);box-shadow:none}
+.big.lime{background:var(--lime);color:#122;box-shadow:none}
+.big:active{transform:scale(.97)}
+.scr{flex:1;overflow-y:auto;padding:6px 14px 16px}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;margin:4px 0 10px}
+.seg button{flex:1;padding:9px;border-radius:11px;font-weight:800;font-size:13px;color:var(--mut)}
+.seg button.on{background:var(--card2);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border-radius:20px;padding:8px 8px 10px;position:relative;text-align:center;overflow:hidden}
+.card .th{aspect-ratio:300/340;background:#f1eef6;border-radius:14px;display:grid;place-items:center}
+.card .th svg{width:92%;height:92%}
+.card b{display:block;margin-top:8px;font-size:13px}
+.card small{color:var(--mut);font-size:11px}
+.card.add{display:grid;place-items:center;border:2px dashed #ffffff33;background:transparent;min-height:200px;font-weight:900;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:40px 20px;line-height:1.5}
+#sheet{position:fixed;inset:0;display:none;z-index:50;background:#000a;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+#sheet .in{width:100%;max-width:600px;background:var(--card);border-radius:26px 26px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:86dvh;overflow-y:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#sheet h3{margin:0 0 12px;font-size:18px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#fff;color:#1b1427;padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88%;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:90;width:100%;height:100%}
+.mixwrap{position:relative;flex:1;min-height:0;margin:4px 12px;border-radius:22px;background:#f1eef6;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 40px #0008}
+.mixwrap .top,.mixwrap .bot{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
+.mixwrap svg.g{height:100%;max-width:70%}
+.mixwrap .top{height:52%;z-index:2}
+.mixwrap .bot{height:54%;margin-top:-17%;z-index:1}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#1b1427d9;color:#fff;font-size:20px;z-index:5}
+.arr.l{left:8px}.arr.r{right:8px}
+.runstage{position:relative;flex:1;min-height:0;margin:4px 12px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#07040d,#1a0b33 60%,#2b1050);box-shadow:0 10px 40px #0008}
+.runstage .spot{position:absolute;left:50%;top:-10%;width:130%;height:130%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 20%,#ffffff40,#ffffff00 55%);pointer-events:none}
+.runstage .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#ffffff10,#ffffff30);border-top:2px solid #ffffff50}
+.runstage .look{position:absolute;left:0;right:0;top:6%;bottom:16%;display:grid;place-items:center;transform:translateX(120%)}
+.runstage .look svg{height:100%;filter:drop-shadow(0 10px 20px #000a)}
+.runstage .cap{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+.runstage .cap small{display:block;color:var(--mut);letter-spacing:.1em;font-size:11px;font-weight:600}
+.runstage .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+@keyframes walk{0%{transform:translateX(115%) rotate(0)}15%{transform:translateX(70%) rotate(-2deg)}50%{transform:translateX(0) rotate(2deg) scale(1.04)}85%{transform:translateX(-70%) rotate(-2deg)}100%{transform:translateX(-120%) rotate(0)}}
+@keyframes fl{0%,100%{opacity:0}40%{opacity:.0}45%{opacity:.85}55%{opacity:0}60%{opacity:.6}70%{opacity:0}}
+.gift{position:absolute;inset:0;z-index:60;background:radial-gradient(80% 60% at 50% 40%,#3a1670,#0e0b14);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.gift h2{margin:18px 0 6px;font-size:30px;font-weight:900;letter-spacing:.03em}
+.gift p{color:var(--mut);max-width:300px;line-height:1.5;margin:6px 0 20px}
+.box{width:170px;height:170px;position:relative;cursor:pointer;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+.box.open{animation:pop .6s forwards}
+@keyframes pop{to{transform:scale(1.8);opacity:0}}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.logos button{aspect-ratio:1;background:var(--card2);border-radius:14px;padding:6px}
+.logos button.on{outline:3px solid var(--lime)}
+.hint{font-size:12px;color:var(--mut);margin:6px 0}
+</style></head><body>
+<div id="app"><header class="top" id="hd"></header><main id="main"></main><nav id="nav"></nav></div>
+<div id="sheet"><div class="in" id="sin"></div></div><div id="toast"></div><canvas id="cf"></canvas>
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='labellab1',uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function def(){return{v:1,intro:false,me:'',label:{name:'My Label',logo:'circle',color:'#ff3d9a',color2:'#ffffff'},designs:[],outfits:[],cur:null,tab:'studio',closetSeg:'d',mute:false}}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v)return Object.assign(def(),r,{label:Object.assign(def().label,r.label||{})})}catch(e){}return def()}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage is full, export your designs')}}
+let U={tool:'garment',ink:'#ff3d9a',font:0,brush:'#111111',bw:5,draw:false,sel:null,txt:'VIBES',recent:[]};
+// ---------- colour helpers
+function hx(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function shade(h,a){const c=hx(h).map(v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a))));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
+const COLORS=['#ffffff','#111111','#ff3d9a','#ff6b3d','#ffd23d','#c6ff3d','#2ee6a0','#3df0ff','#3d7bff','#7a3dff','#c43dff','#ff9ecb','#b8f1ff','#e8d9b5','#8b5a2b','#6b7280','#d1d5db','#7f1d1d','#14532d','#1e3a8a'];
+const PALS=[{n:'Neon Tokyo',c:['#111111','#ff3d9a','#3df0ff']},{n:'Sunset',c:['#ff6b3d','#ffd23d','#7a3dff']},{n:'Cottage',c:['#f4ecd8','#2ee6a0','#ff9ecb']},{n:'Midnight',c:['#14143c','#7a3dff','#c6ff3d']},{n:'Bubblegum',c:['#ff9ecb','#ffffff','#3d7bff']},{n:'Earth',c:['#8b5a2b','#e8d9b5','#14532d']},{n:'Ocean',c:['#3d7bff','#b8f1ff','#ffffff']},{n:'Candy',c:['#ffffff','#ff3d9a','#c6ff3d']}];
+// ---------- garments (viewBox 300x340)
+const G={
+tee:{n:'Tee',c:[150,185],body:'M95 42Q150 78 205 42L222 56V312H78V56Z',sleeves:['M95 42L58 58L18 112L54 134L78 104V56Z','M205 42L242 58L282 112L246 134L222 104V56Z'],trim:[['M95 42Q150 78 205 42',9],['M18 112L54 134',9],['M282 112L246 134',9],['M78 312H222',8]],seam:['M78 104V312','M222 104V312','M95 42L78 70','M205 42L222 70']},
+hoodie:{n:'Hoodie',c:[150,205],body:'M92 52Q150 100 208 52L222 62V322H78V62Z',sleeves:['M92 52L78 62L38 98L16 272L58 282L78 160Z','M208 52L222 62L262 98L284 272L242 282L222 160Z'],back:'M90 56Q92 6 150 3Q208 6 210 56Z',front:'M92 52Q150 100 208 52Q150 26 92 52Z',trim:[['M78 322H222',10],['M16 272L58 282',10],['M284 272L242 282',10],['M130 84V146',3],['M170 84V146',3]],seam:['M104 236H196L208 296H92Z','M78 160V322','M222 160V322']},
+crop:{n:'Crop',c:[150,140],body:'M96 74Q150 110 204 74L216 86V196H84V86Z',sleeves:['M96 74L66 84L34 128L66 146L84 122V86Z','M204 74L234 84L266 128L234 146L216 122V86Z'],trim:[['M96 74Q150 110 204 74',8],['M34 128L66 146',8],['M266 128L234 146',8],['M84 196H216',8]],seam:['M84 122V196','M216 122V196']},
+skirt:{n:'Skirt',c:[150,205],body:'M98 100H202L258 304H42Z',sleeves:[],trim:[['M98 106H202',20],['M42 304H258',8]],seam:['M130 110L112 304','M170 110L188 304','M150 110V304','M114 110L78 304','M186 110L222 304']},
+leggings:{n:'Leggings',c:[150,150],body:'M92 44H208L220 150L200 322H154L150 160L146 322H100L80 150Z',sleeves:[],trim:[['M92 52H208',16],['M100 322H146',8],['M154 322H200',8]],seam:['M150 60V160','M120 60L100 200','M180 60L200 200']},
+dress:{n:'Dress',c:[150,210],body:'M104 36Q150 72 196 36L208 48L202 124L262 318H38L98 124L92 48Z',sleeves:[],trim:[['M104 36Q150 72 196 36',8],['M98 124H202',10],['M38 318H262',8]],seam:['M150 124V318','M124 124L90 318','M176 124L210 318','M150 72V124']}
+};
+const GK=['tee','hoodie','crop','skirt','leggings','dress'],TOPS=['tee','hoodie','crop'],BOTS=['skirt','leggings'];
+// ---------- patterns
+const PATS=[{k:'solid',n:'Solid'},{k:'stripes',n:'Stripes'},{k:'diag',n:'Diagonal'},{k:'pin',n:'Pinstripe'},{k:'dots',n:'Polka'},{k:'checks',n:'Checks'},{k:'plaid',n:'Plaid'},{k:'hearts',n:'Hearts'},{k:'stars',n:'Stars'},{k:'zig',n:'Zigzag'},{k:'flowers',n:'Flowers'},{k:'camo',n:'Camo'},{k:'leo',n:'Leopard'},{k:'tie',n:'Tie dye'},{k:'fade',n:'Ombre'},{k:'rain',n:'Rainbow'},{k:'galaxy',n:'Galaxy'},{k:'grid',n:'Grid'},{k:'waves',n:'Waves'}];
+function patDef(f,id){
+const c1=f.c1,c2=f.c2,sc=f.sc||1,pid=id+'p';
+const tile=(w,h,inner,tr)=>({defs:`<pattern id="${pid}" patternUnits="userSpaceOnUse" width="${w}" height="${h}" patternTransform="${tr||''} scale(${sc})"><rect width="${w}" height="${h}" fill="${c1}"/>${inner}</pattern>`,fill:`url(#${pid})`});
+const heart=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M5 9C-3 3 0 -3 3 -2C4.5 -1.5 5 0 5 1C5 0 5.5 -1.5 7 -2C10 -3 13 3 5 9Z" fill="${c2}"/>`;
+const star=(x,y,s)=>`<polygon transform="translate(${x} ${y}) scale(${s})" points="0,-5 1.3,-1.6 5,-1.5 2.1,.7 3,4.3 0,2.2 -3,4.3 -2.1,.7 -5,-1.5 -1.3,-1.6" fill="${c2}"/>`;
+switch(f.pat){
+case'stripes':return tile(24,24,`<rect width="12" height="24" fill="${c2}"/>`);
+case'diag':return tile(24,24,`<rect width="12" height="24" fill="${c2}"/>`,'rotate(45)');
+case'pin':return tile(14,14,`<rect width="2" height="14" fill="${c2}"/>`);
+case'dots':return tile(22,22,`<circle cx="11" cy="11" r="5" fill="${c2}"/>`);
+case'checks':return tile(40,40,`<rect width="20" height="20" fill="${c2}"/><rect x="20" y="20" width="20" height="20" fill="${c2}"/>`);
+case'plaid':return tile(60,60,`<rect width="18" height="60" fill="${c2}" opacity=".5"/><rect width="60" height="18" fill="${c2}" opacity=".5"/><rect x="34" width="3" height="60" fill="${c2}"/><rect y="34" width="60" height="3" fill="${c2}"/>`);
+case'hearts':return tile(36,36,heart(6,8,1.4)+heart(24,26,1.4));
+case'stars':return tile(40,40,star(10,10,1.6)+star(30,30,1.6));
+case'zig':return tile(40,24,`<polyline points="0,18 10,6 20,18 30,6 40,18" fill="none" stroke="${c2}" stroke-width="5" stroke-linejoin="round"/>`);
+case'flowers':return tile(46,46,[[12,12],[34,34]].map(([x,y])=>[0,72,144,216,288].map(a=>`<circle cx="${x+7*Math.cos(a*Math.PI/180)}" cy="${y+7*Math.sin(a*Math.PI/180)}" r="4.5" fill="${c2}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="3" fill="#ffd23d"/>`).join(''));
+case'camo':return tile(90,90,`<ellipse cx="20" cy="22" rx="22" ry="13" fill="${c2}" transform="rotate(-20 20 22)"/><ellipse cx="64" cy="30" rx="18" ry="11" fill="${shade(c1,-.4)}" transform="rotate(25 64 30)"/><ellipse cx="38" cy="66" rx="24" ry="12" fill="${shade(c2,-.35)}"/><ellipse cx="78" cy="74" rx="14" ry="9" fill="${c2}"/><ellipse cx="6" cy="80" rx="12" ry="8" fill="${shade(c1,-.4)}"/>`);
+case'leo':return tile(44,44,[[10,10,20],[32,28,-30],[8,34,60]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="4.5" fill="none" stroke="${c2}" stroke-width="3" transform="rotate(${r} ${x} ${y})"/><circle cx="${x}" cy="${y}" r="1.6" fill="${shade(c2,-.5)}"/>`).join(''));
+case'tie':return{defs:`<radialGradient id="${pid}" gradientUnits="userSpaceOnUse" cx="150" cy="190" r="${60*(f.sc||1)}" spreadMethod="reflect"><stop offset="0" stop-color="${c2}"/><stop offset=".33" stop-color="${c1}"/><stop offset=".66" stop-color="${shade(c2,.4)}"/><stop offset="1" stop-color="${shade(c1,-.25)}"/></radialGradient>`,fill:`url(#${pid})`};
+case'fade':return{defs:`<linearGradient id="${pid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`,fill:`url(#${pid})`};
+case'rain':return tile(70,70,['#ff3d3d','#ff9a3d','#ffe03d','#3dd66a','#3d9bff','#7a3dff','#e03dff'].map((c,i)=>`<rect x="${i*10}" width="10" height="70" fill="${c}"/>`).join(''));
+case'galaxy':return{defs:`<radialGradient id="${pid}g" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="${c2}" stop-opacity=".9"/><stop offset=".6" stop-color="${c1}"/></radialGradient><pattern id="${pid}" patternUnits="userSpaceOnUse" width="50" height="50" patternTransform="scale(${sc})"><rect width="50" height="50" fill="#0000"/><circle cx="8" cy="12" r="1.2" fill="#fff"/><circle cx="34" cy="30" r="1.8" fill="#fff"/><circle cx="20" cy="44" r=".9" fill="#fff"/><circle cx="44" cy="6" r=".9" fill="#fff"/></pattern>`,fill:`url(#${pid}g)`,over:`url(#${pid})`};
+case'grid':return tile(26,26,`<path d="M0 0H26M0 0V26" stroke="${c2}" stroke-width="2.5" fill="none"/>`);
+case'waves':return tile(40,20,`<path d="M0 10Q10 0 20 10T40 10" fill="none" stroke="${c2}" stroke-width="4"/>`);
+default:return{defs:'',fill:c1};}
+}
+// ---------- stickers (100 box)
+const STK={
+star:c=>`<polygon points="50,4 61,37 96,37 68,58 79,92 50,71 21,92 32,58 4,37 39,37" fill="${c}"/>`,
+heart:c=>`<path d="M50 90C8 56 4 30 25 17C38 9 50 19 50 30C50 19 62 9 75 17C96 30 92 56 50 90Z" fill="${c}"/>`,
+bolt:c=>`<polygon points="60,2 18,56 46,56 34,98 82,38 54,38" fill="${c}"/>`,
+flame:c=>`<path d="M50 3C60 24 86 40 80 66C77 86 62 96 50 96C36 96 20 86 20 66C20 50 31 43 38 30C40 40 45 43 48 40C45 28 45 14 50 3Z" fill="${c}"/><path d="M50 52C56 62 66 68 62 80C60 88 54 92 50 92C44 92 38 88 38 80C38 70 46 64 50 52Z" fill="${shade(c,.55)}" stroke="none"/>`,
+sparkle:c=>`<path d="M50 0Q56 44 100 50Q56 56 50 100Q44 56 0 50Q44 44 50 0Z" fill="${c}"/>`,
+moon:c=>`<path d="M62 6A44 44 0 1 0 94 70A36 36 0 1 1 62 6Z" fill="${c}"/>`,
+flower:c=>[[76,50],[63,72.5],[37,72.5],[24,50],[37,27.5],[63,27.5]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${c}"/>`).join('')+`<circle cx="50" cy="50" r="14" fill="#ffd23d" stroke="none"/>`,
+crown:c=>`<path d="M8 80L4 28L30 54L50 12L70 54L96 28L92 80Z" fill="${c}"/><circle cx="50" cy="12" r="5" fill="#fff" stroke="none"/><circle cx="4" cy="28" r="4" fill="#fff" stroke="none"/><circle cx="96" cy="28" r="4" fill="#fff" stroke="none"/>`,
+butterfly:c=>`<path d="M50 50C20 2 0 30 14 50C0 70 20 98 50 56C80 98 100 70 86 50C100 30 80 2 50 50Z" fill="${c}"/><rect x="47" y="30" width="6" height="42" rx="3" fill="#222" stroke="none"/>`,
+smile:c=>`<circle cx="50" cy="50" r="44" fill="${c}"/><ellipse cx="35" cy="40" rx="6" ry="9" fill="#222" stroke="none"/><ellipse cx="65" cy="40" rx="6" ry="9" fill="#222" stroke="none"/><path d="M26 58Q50 90 74 58" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round"/>`,
+cloud:c=>`<path d="M24 74Q2 74 6 54Q9 38 28 41Q32 18 54 21Q74 22 76 41Q98 38 94 60Q93 76 74 74Z" fill="${c}"/>`,
+diamond:c=>`<polygon points="50,6 92,38 50,94 8,38" fill="${c}"/><path d="M8 38H92M30 38L50 94L70 38M30 38L40 6M70 38L60 6" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/>`,
+note:c=>`<path d="M36 14L86 4V62A14 11 0 1 1 78 53V22L44 29V74A14 11 0 1 1 36 65Z" fill="${c}"/>`,
+paw:c=>`<ellipse cx="50" cy="66" rx="24" ry="19" fill="${c}"/><circle cx="21" cy="42" r="9" fill="${c}"/><circle cx="39" cy="24" r="10" fill="${c}"/><circle cx="61" cy="24" r="10" fill="${c}"/><circle cx="79" cy="42" r="9" fill="${c}"/>`,
+rainbow:c=>`<g fill="none" stroke-width="10" stroke-linecap="round"><path d="M8 82A42 42 0 0 1 92 82" stroke="#ff3d5a"/><path d="M19 82A31 31 0 0 1 81 82" stroke="#ffd23d"/><path d="M30 82A20 20 0 0 1 70 82" stroke="#3d9bff"/></g>`,
+wings:c=>`<path d="M50 62C42 22 16 10 2 20C10 36 16 46 8 56C22 56 30 63 25 76C38 71 45 73 50 86C55 73 62 71 75 76C70 63 78 56 92 56C84 46 90 36 98 20C84 10 58 22 50 62Z" fill="${c}"/>`,
+planet:c=>`<circle cx="50" cy="50" r="26" fill="${c}"/><ellipse cx="50" cy="50" rx="46" ry="12" transform="rotate(-20 50 50)" fill="none" stroke="${shade(c,.5)}" stroke-width="6"/>`,
+peace:c=>`<g fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"><circle cx="50" cy="50" r="38"/><path d="M50 12V88M50 50L24 76M50 50L76 76"/></g>`,
+logo:(c,o,L)=>logoSVG(L)
+};
+const SK=Object.keys(STK);
+function initials(n){const w=String(n||'').trim().split(/\s+/).filter(Boolean);if(!w.length)return'LL';return(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()}
+function logoSVG(L){const c=L.color,c2=L.color2,t=initials(L.name);let sh;
+switch(L.logo){case'shield':sh=`<path d="M50 4L90 16V50C90 74 70 90 50 98C30 90 10 74 10 50V16Z" fill="${c}"/>`;break;
+case'diamond':sh=`<polygon points="50,2 98,50 50,98 2,50" fill="${c}"/>`;break;
+case'hex':sh=`<polygon points="50,3 91,26 91,74 50,97 9,74 9,26" fill="${c}"/>`;break;
+case'burst':{const p=[];for(let i=0;i<24;i++){const a=i*Math.PI/12,r=i%2?38:48;p.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1))}sh=`<polygon points="${p.join(' ')}" fill="${c}"/>`;break}
+case'heart':sh=`<path d="M50 92C6 58 2 28 24 14C38 6 50 18 50 28C50 18 62 6 76 14C98 28 94 58 50 92Z" fill="${c}"/>`;break;
+default:sh=`<circle cx="50" cy="50" r="46" fill="${c}"/>`}
+return sh+`<text x="50" y="${L.logo==='heart'?55:63}" text-anchor="middle" font-size="${t.length>1?38:46}" font-weight="900" font-family="'Arial Black',Arial,sans-serif" fill="${c2}" stroke="none" letter-spacing="-1">${esc(t)}</text>`}
+const FONTS=[{n:'Bold',f:'"Arial Black","Helvetica Neue",Arial,sans-serif',w:900,s:''},{n:'Script',f:'"Brush Script MT","Segoe Script","Snell Roundhand","Apple Chancery",cursive',w:700,s:'italic'},{n:'Serif',f:'Georgia,"Times New Roman",serif',w:700,s:'italic'},{n:'Type',f:'"Courier New",Courier,monospace',w:700,s:''},{n:'Tall',f:'Impact,"Arial Narrow","Roboto Condensed",sans-serif',w:400,s:''}];
+// ---------- rendering of designs
+function lt(l){return`translate(${l.x} ${l.y}) rotate(${l.r||0}) scale(${(l.s||1)*(l.f||1)} ${l.s||1})`}
+function layerSVG(l){
+if(l.t==='d'){return`<g data-lid="${l.id}"><path class="in" d="${strokeD(l.pts)}" fill="none" stroke="${l.c}" stroke-width="${l.w}" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+if(l.t==='t'){const F=FONTS[l.fi||0];return`<g data-lid="${l.id}" transform="${lt(l)}"><g class="in"><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family='${F.f}' font-weight="${F.w}" font-style="${F.s||'normal'}" font-size="30" fill="${l.c}" ${l.o?`stroke="${l.oc||'#fff'}" stroke-width="5" paint-order="stroke" stroke-linejoin="round"`:'stroke="transparent" stroke-width="8"'} >${esc(l.txt)}</text></g></g>`}
+const out=l.o?' stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke"':'';
+return`<g data-lid="${l.id}" transform="${lt(l)}"><g class="in" transform="translate(-30 -30) scale(.6)"><rect width="100" height="100" fill="transparent"/><g${out}>${STK[l.k]?STK[l.k](l.c,l.o,S.label):''}</g></g></g>`}
+function strokeD(p){if(!p||!p.length)return'';if(p.length===1)return`M${p[0][0]} ${p[0][1]}l.01 0`;let d=`M${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];d+=`Q${p[i][0]} ${p[i][1]} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}const e=p[p.length-1];return d+`L${e[0]} ${e[1]}`}
+function inner(d,o={}){
+const g=G[d.garment]||G.tee,id=o.id||'x'+uid(),pf=patDef(d.fill,id),sl=d.sleeve.same?pf.fill:d.sleeve.color,tr=d.trim,dk=shade(tr,-.45);
+const layers=(d.layers||[]).map(layerSVG).join('');
+if(o.art)return`<g>${layers}</g>`;
+let s=`<defs>${pf.defs}<clipPath id="${id}c"><path d="${g.body}"/>${g.sleeves.map(x=>`<path d="${x}"/>`).join('')}</clipPath><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient></defs>`;
+if(g.back)s+=`<path d="${g.back}" fill="${tr}" stroke="#0004" stroke-width="1.5"/>`;
+g.sleeves.forEach(x=>{s+=`<path d="${x}" fill="${sl}"/>`;if(pf.over&&d.sleeve.same)s+=`<path d="${x}" fill="${pf.over}"/>`});
+s+=`<path d="${g.body}" fill="${pf.fill}"/>`;if(pf.over)s+=`<path d="${g.body}" fill="${pf.over}"/>`;
+s+=`<g clip-path="url(#${id}c)">${g.seam.map(x=>`<path d="${x}" fill="none" stroke="#0003" stroke-width="1.6" stroke-dasharray="4 3"/>`).join('')}<g class="layers">${layers}</g><rect width="300" height="340" fill="url(#${id}s)" pointer-events="none"/></g>`;
+s+=`<path d="${g.body}" fill="none" stroke="#00000055" stroke-width="1.5"/>`+g.sleeves.map(x=>`<path d="${x}" fill="none" stroke="#00000055" stroke-width="1.5"/>`).join('');
+g.trim.forEach(t=>{s+=`<path d="${t[0]}" fill="none" stroke="${tr}" stroke-width="${t[1]}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`});
+if(g.front)s+=`<path d="${g.front}" fill="${dk}" stroke="#0005" stroke-width="1.5" pointer-events="none"/>`;
+s+=`<g id="${id}sel" pointer-events="none"></g>`;return s}
+function gsvg(d,o={}){const id=o.id||'x'+uid();return`<svg class="g" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" ${o.attr||''}>${inner(d,Object.assign({},o,{id}))}</svg>`}
+function newDesign(garment,name){const p=PALS[Math.floor(Math.random()*PALS.length)];return{id:uid(),name:name||'New design',garment:garment||'tee',fill:{pat:'solid',c1:'#ffffff',c2:p.c[1],sc:1},sleeve:{same:true,color:'#ffffff'},trim:p.c[0],layers:[],ts:Date.now()}}
+function cur(){let d=S.designs.find(x=>x.id===S.cur);if(!d){d=S.designs[0]}return d}
+// ---------- history
+let H={id:null,st:[],i:-1};
+function histInit(d){H={id:d.id,st:[JSON.stringify(d)],i:0}}
+function commit(){const d=cur();if(!d)return;d.ts=Date.now();if(H.id!==d.id)histInit(d);H.st=H.st.slice(0,H.i+1);H.st.push(JSON.stringify(d));if(H.st.length>70)H.st.shift();H.i=H.st.length-1;save()}
+function undo(){if(H.i>0){H.i--;restore()}}function redo(){if(H.i<H.st.length-1){H.i++;restore()}}
+function restore(){const d=JSON.parse(H.st[H.i]),k=S.designs.findIndex(x=>x.id===d.id);if(k>-1)S.designs[k]=d;U.sel=null;save();renderStage();renderPanel();tick()}
+// ---------- UI helpers
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
+let AC=null;function ac(){if(S.mute)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function ping(f=660,t=.08,ty='sine',v=.08){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+t)}
+function tick(){ping(880,.04,'triangle',.05);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}}
+function chime(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>ping(f,.25,'sine',.07),i*90))}
+function sheet(html){$('#sin').innerHTML=html;$('#sheet').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on')}
+function askText(title,val,cb,ph){sheet(`<h3>${esc(title)}</h3><input class="inp" id="ask" value="${esc(val||'')}" placeholder="${esc(ph||'')}" maxlength="28"><div class="row" style="margin-top:12px"><button class="big" data-a="askok">Save</button><button class="big alt" data-a="close">Cancel</button></div>`);askText.cb=cb;setTimeout(()=>{const i=$('#ask');if(i){i.focus();i.select()}},60)}
+function confetti(n=140){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ff3d9a','#c6ff3d','#3df0ff','#ffd23d','#7a3dff','#fff'];const P=Array.from({length:n},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[Math.floor(Math.random()*6)],a:Math.random()*6,va:(Math.random()-.5)*.4}));let f=0;(function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<130)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
+// ---------- header, nav
+function mark(sz){return`<svg class="mk" viewBox="0 0 100 100">${logoSVG(S.label)}</svg>`}
+function renderHeader(){$('#hd').innerHTML=`${mark()}<h1>${esc(S.label.name)}<small>${S.me?esc(S.me)+' · designer':'label lab'}</small></h1><button class="ib" data-a="mute" aria-label="Sound">${S.mute?'🔇':'🔊'}</button><button class="ib" data-a="settings" aria-label="Settings">⚙️</button>`}
+const TABS=[['studio','✂️','Studio'],['closet','👗','Closet'],['mix','✨','Mix'],['run','🎬','Runway']];
+function renderNav(){$('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-k="${t[0]}" class="${S.tab===t[0]?'on':''}"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+function render(){if(runTimer)stopRun();renderHeader();renderNav();const m=$('#main');if(S.tab==='studio')renderStudio(m);else if(S.tab==='closet')renderCloset(m);else if(S.tab==='mix')renderMix(m);else renderRun(m)}
+// ---------- Studio
+function renderStudio(m){
+if(!S.designs.length){const d=newDesign('tee','My first design');d.fill={pat:'stripes',c1:'#15101f',c2:'#ff3d9a',sc:1.1};d.trim='#3df0ff';d.sleeve={same:false,color:'#15101f'};d.layers=[{t:'s',id:uid(),k:'logo',x:150,y:118,s:1.0,r:0,c:'#fff',o:0},{t:'t',id:uid(),txt:'NEW DROP',fi:0,x:150,y:215,s:.9,r:0,c:'#c6ff3d',o:1,oc:'#15101f'},{t:'s',id:uid(),k:'sparkle',x:205,y:195,s:.7,r:15,c:'#3df0ff',o:1}];S.designs.push(d);S.cur=d.id;save();setTimeout(()=>toast('Tap a sticker or word to move it. Pinch to resize.'),700)}
+if(!S.designs.find(x=>x.id===S.cur))S.cur=S.designs[0].id;
+const d=cur();if(H.id!==d.id)histInit(d);
+m.innerHTML=`<div class="stagewrap" id="stagewrap"><div class="stagename" id="sname"></div><div class="stagetools"><button data-a="undo" id="bu" aria-label="Undo">↩️</button><button data-a="redo" id="br" aria-label="Redo">↪️</button><button data-a="dice" aria-label="Surprise me">🎲</button><button data-a="savepic" aria-label="Save picture">📸</button></div><div id="stage" style="position:absolute;inset:0"></div></div><div class="tools" id="tools"></div><div class="panel" id="panel"></div>`;
+renderStage();renderTools();renderPanel()}
+function renderTools(){const T=[['garment','Garment'],['color','Colors'],['pattern','Pattern'],['stickers','Stickers'],['text','Text'],['draw','Draw']];$('#tools').innerHTML=(U.sel?`<button class="edit ${U.tool==='edit'?'on':''}" data-a="tool" data-k="edit">✏️ Edit</button>`:'')+T.map(t=>`<button data-a="tool" data-k="${t[0]}" class="${U.tool===t[0]?'on':''}">${t[1]}</button>`).join('')}
+function renderStage(){const d=cur(),st=$('#stage');if(!st)return;const id='st'+uid();st.innerHTML=gsvg(d,{id});const svg=$('svg',st);svg.dataset.id=id;$('#sname').textContent=d.name;$('#bu').disabled=H.i<=0;$('#br').disabled=H.i>=H.st.length-1;bindStage(svg,d,id);drawSel(svg,d,id)}
+function drawSel(svg,d,id){const g=svg.querySelector('#'+id+'sel');if(!g)return;g.innerHTML='';const l=d.layers.find(x=>x.id===U.sel);if(!l||l.t==='d')return;const el=svg.querySelector(`[data-lid="${l.id}"] .in`);if(!el)return;let b;try{b=el.getBBox()}catch(e){return}const p=6,r=b.width?`<rect x="${b.x-p}" y="${b.y-p}" width="${b.width+2*p}" height="${b.height+2*p}" rx="6" fill="none" stroke="#7a3dff" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/><circle cx="${b.x+b.width+p}" cy="${b.y-p}" r="5" fill="#ff3d9a"/>`:'';
+const wrap=document.createElementNS('http://www.w3.org/2000/svg','g');wrap.setAttribute('transform',l.t==='d'?'':(lt(l)+(l.t==='s'?' translate(-30 -30) scale(.6)':'')));wrap.innerHTML=r;g.appendChild(wrap)}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function bindStage(svg,d,id){
+const ptrs=new Map();let drag=null,pinch=null,stroke=null;
+const layerOf=t=>{const g=t.closest&&t.closest('[data-lid]');return g?d.layers.find(x=>x.id===g.dataset.lid):null};
+const upd=l=>{const g=svg.querySelector(`[data-lid="${l.id}"]`);if(g)g.setAttribute('transform',lt(l));drawSel(svg,d,id)};
+svg.addEventListener('pointerdown',e=>{
+if(U.draw){e.preventDefault();svg.setPointerCapture(e.pointerId);const p=svgPt(svg,e);stroke={t:'d',id:uid(),pts:[[+p.x.toFixed(1),+p.y.toFixed(1)]],c:U.brush,w:U.bw};const lay=svg.querySelector('.layers');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('fill','none');path.setAttribute('stroke',stroke.c);path.setAttribute('stroke-width',stroke.w);path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');path.setAttribute('d',strokeD(stroke.pts));lay.appendChild(path);stroke.el=path;return}
+ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+const sel=d.layers.find(x=>x.id===U.sel);
+if(ptrs.size===2&&sel&&sel.t!=='d'){const a=[...ptrs.values()];pinch={d0:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),a0:Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x),s0:sel.s||1,r0:sel.r||0};drag=null;return}
+const l=layerOf(e.target);
+if(l&&l.t!=='d'){e.preventDefault();svg.setPointerCapture(e.pointerId);if(U.sel!==l.id){U.sel=l.id;if(U.tool!=='edit'){U.tool='edit'}renderTools();renderPanel();drawSel(svg,d,id)}const p=svgPt(svg,e);drag={l,ox:l.x-p.x,oy:l.y-p.y,moved:false}}
+else{if(U.sel){U.sel=null;if(U.tool==='edit')U.tool='garment';renderTools();renderPanel();drawSel(svg,d,id)}}
+});
+svg.addEventListener('pointermove',e=>{
+if(stroke){const p=svgPt(svg,e),q=stroke.pts[stroke.pts.length-1];if(Math.hypot(p.x-q[0],p.y-q[1])>1.6){stroke.pts.push([+p.x.toFixed(1),+p.y.toFixed(1)]);stroke.el.setAttribute('d',strokeD(stroke.pts))}return}
+if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+const sel=d.layers.find(x=>x.id===U.sel);
+if(pinch&&sel&&ptrs.size>=2){const a=[...ptrs.values()],dist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),ang=Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x);sel.s=Math.max(.2,Math.min(6,pinch.s0*dist/pinch.d0));sel.r=Math.round(pinch.r0+(ang-pinch.a0)*180/Math.PI);upd(sel);return}
+if(drag){const p=svgPt(svg,e);drag.l.x=Math.round(drag.ox+p.x);drag.l.y=Math.round(drag.oy+p.y);drag.moved=true;upd(drag.l)}});
+const end=e=>{
+if(stroke){const s=stroke;stroke=null;delete s.el;d.layers.push({t:'d',id:s.id,pts:s.pts,c:s.c,w:s.w});commit();renderStage();return}
+ptrs.delete(e.pointerId);if(pinch&&ptrs.size<2){pinch=null;commit();renderPanel()}
+if(drag){const mv=drag.moved;drag=null;if(mv)commit()}};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end)}
+// ---- panels
+function swatches(cur,act,extra){return`<div class="row">${COLORS.map(c=>`<button class="sw ${c.toLowerCase()===String(cur).toLowerCase()?'on':''}" style="background:${c}" data-a="${act}" data-c="${c}" ${extra||''} aria-label="${c}"></button>`).join('')}<label class="sw pick"><input type="color" data-a="${act}pick" value="${/^#[0-9a-f]{6}$/i.test(cur)?cur:'#ff3d9a'}"></label></div>`}
+function renderPanel(){const p=$('#panel');if(!p)return;const d=cur();let h='';
+switch(U.tool){
+case'garment':h=`<h4>Pick something to design</h4><div class="gar">${GK.map(k=>`<button data-a="garment" data-k="${k}" class="${d.garment===k?'on':''}">${gsvg(Object.assign({},d,{garment:k,layers:[]}),{id:'gp'+uid()})}${G[k].n}</button>`).join('')}</div><div class="row" style="margin-top:12px"><button class="chip" data-a="rename">✏️ Name: ${esc(d.name)}</button><button class="chip" data-a="newd">➕ New design</button><button class="chip" data-a="idea">💡 Give me an idea</button></div>`;break;
+case'color':h=`<h4>Fabric color</h4>${swatches(d.fill.c1,'c1')}<h4>Pattern color</h4>${swatches(d.fill.c2,'c2')}<h4>Trim and edges</h4>${swatches(d.trim,'trim')}<h4>Sleeves</h4><div class="row"><button class="chip ${d.sleeve.same?'on':''}" data-a="sleevesame">Match body</button><button class="chip ${!d.sleeve.same?'on':''}" data-a="sleevesolid">Own color</button></div>${d.sleeve.same?'':swatches(d.sleeve.color,'slc')}<h4>Color sets</h4><div class="row">${PALS.map((x,i)=>`<button class="chip" data-a="pal" data-i="${i}"><span style="display:inline-flex;gap:3px;vertical-align:middle">${x.c.map(c=>`<i style="width:12px;height:12px;border-radius:50%;background:${c};display:block"></i>`).join('')}</span> ${x.n}</button>`).join('')}</div>`;break;
+case'pattern':h=`<h4>Fabric pattern</h4><div class="gal">${PATS.map(x=>`<button data-a="pat" data-k="${x.k}" class="${d.fill.pat===x.k?'on':''}" title="${x.n}" aria-label="${x.n}"><svg viewBox="0 0 60 60"><defs>${patDef(Object.assign({},d.fill,{pat:x.k,sc:.7}),'pv'+x.k).defs}</defs><rect width="60" height="60" rx="8" fill="${patDef(Object.assign({},d.fill,{pat:x.k,sc:.7}),'pv'+x.k).fill}"/></svg></button>`).join('')}</div><h4>Pattern size</h4><input type="range" min="0.4" max="2.4" step="0.1" value="${d.fill.sc||1}" data-a="patsc"><div class="hint">Change fabric and pattern colors in the Colors tab.</div>`;break;
+case'stickers':h=`<h4>Sticker color</h4>${swatches(U.ink,'ink')}<h4>Tap to add (then drag it, pinch to resize and turn)</h4><div class="gal">${SK.map(k=>`<button data-a="addst" data-k="${k}"><svg viewBox="0 0 100 100">${STK[k](k==='logo'?null:U.ink,0,S.label)}</svg></button>`).join('')}</div>`;break;
+case'text':h=`<h4>Your words</h4><input class="inp" id="txt" value="${esc(U.txt)}" maxlength="18"><h4>Font</h4><div class="row">${FONTS.map((f,i)=>`<button class="chip ${U.font===i?'on':''}" style="font-family:${f.f};font-weight:${f.w};font-style:${f.s||'normal'}" data-a="font" data-i="${i}">${f.n}</button>`).join('')}</div><h4>Color</h4>${swatches(U.ink,'ink')}<div class="row" style="margin-top:12px"><button class="big" data-a="addtxt">Add text</button></div>`;break;
+case'draw':h=`<div class="row"><button class="big ${U.draw?'lime':'alt'}" data-a="drawtog">${U.draw?'✏️ Drawing is ON (tap to stop)':'✏️ Start drawing'}</button></div><h4>Brush color</h4>${swatches(U.brush,'brush')}<h4>Brush size</h4><input type="range" min="2" max="24" value="${U.bw}" data-a="bw"><div class="hint">Draw right on the garment. Use the undo button if you mess up.</div>`;break;
+case'edit':{const l=d.layers.find(x=>x.id===U.sel);if(!l){h='<div class="hint">Tap something on your design to edit it.</div>';break}
+h=`<div class="lab"><span>Size</span><span>${Math.round((l.s||1)*100)}%</span></div><input type="range" min="20" max="400" value="${Math.round((l.s||1)*100)}" data-a="esize"><div class="lab"><span>Turn</span><span>${l.r||0}°</span></div><input type="range" min="-180" max="180" value="${l.r||0}" data-a="erot">${l.t==='t'?`<h4>Words</h4><input class="inp" id="etxt" value="${esc(l.txt)}" maxlength="18"><div class="row" style="margin-top:8px">${FONTS.map((f,i)=>`<button class="chip ${l.fi===i?'on':''}" style="font-family:${f.f};font-weight:${f.w}" data-a="efont" data-i="${i}">${f.n}</button>`).join('')}</div>`:''}${l.k==='logo'?'':`<h4>Color</h4>${swatches(l.c,'ec')}`}<div class="row" style="margin-top:12px"><button class="chip ${l.o?'on':''}" data-a="eout">Outline</button><button class="chip" data-a="eflip">Flip</button><button class="chip" data-a="edup">Copy</button><button class="chip" data-a="efront">To front</button><button class="chip" data-a="eback">To back</button><button class="chip" data-a="edel">🗑 Delete</button></div>`;break}
+}
+p.innerHTML=h}
+function selLayer(){return cur().layers.find(x=>x.id===U.sel)}
+function addLayer(l){const d=cur(),c=G[d.garment].c;l.id=uid();l.x=c[0]+Math.round((Math.random()-.5)*20);l.y=c[1]+Math.round((Math.random()-.5)*20);l.s=l.s||1.4;l.r=l.r||0;d.layers.push(l);commit();U.sel=l.id;U.tool='edit';renderStage();renderTools();renderPanel();tick()}
+function surprise(){const d=cur(),keep=d.name,gk=GK[Math.floor(Math.random()*GK.length)],p=PALS[Math.floor(Math.random()*PALS.length)];
+const pats=PATS.filter(x=>x.k!=='solid'&&x.k!=='rain'),pt=Math.random()<.35?'solid':pats[Math.floor(Math.random()*pats.length)].k;
+d.garment=gk;d.fill={pat:pt,c1:p.c[0],c2:p.c[1],sc:+(0.7+Math.random()*1.0).toFixed(1)};d.trim=p.c[2];d.sleeve={same:Math.random()<.6,color:p.c[2]};d.layers=[];
+const n=2+Math.floor(Math.random()*3),c=G[gk].c;for(let i=0;i<n;i++){const k=SK[Math.floor(Math.random()*(SK.length-1))];d.layers.push({t:'s',id:uid(),k,x:c[0]+Math.round((Math.random()-.5)*110),y:c[1]+Math.round((Math.random()-.5)*110),s:+(.7+Math.random()*1.2).toFixed(2),r:Math.round((Math.random()-.5)*60),c:[p.c[1],p.c[2],'#ffffff','#ffd23d'][Math.floor(Math.random()*4)],o:Math.random()<.4?1:0})}
+if(Math.random()<.7){const w=['VIBES','DREAM','BOLD','MOOD','HELLO','SPARKLE','NEW DROP',S.label.name.toUpperCase().slice(0,14)];d.layers.push({t:'t',id:uid(),txt:w[Math.floor(Math.random()*w.length)],fi:Math.floor(Math.random()*FONTS.length),x:c[0],y:c[1]+40,s:1,r:Math.round((Math.random()-.5)*16),c:'#ffffff',o:1,oc:p.c[0]})}
+d.name=keep;U.sel=null;commit();renderStage();renderTools();renderPanel();confetti(40);chime()}
+// ---------- Closet
+function thumb(d){return gsvg(d,{id:'th'+uid()})}
+function renderCloset(m){
+const seg=S.closetSeg;
+let body='';
+if(seg==='d'){body=`<div class="grid2"><button class="card add" data-a="newd">➕<br>New design</button>${S.designs.slice().sort((a,b)=>b.ts-a.ts).map(d=>`<button class="card" data-a="dmenu" data-id="${d.id}"><div class="th">${thumb(d)}</div><b>${esc(d.name)}</b><small>${G[d.garment].n}</small></button>`).join('')}</div>`}
+else{body=S.outfits.length?`<div class="grid2">${S.outfits.map(o=>`<button class="card" data-a="omenu" data-id="${o.id}"><div class="th">${outfitHTML(o,true)}</div><b>${esc(o.name)}</b><small>Outfit</small></button>`).join('')}</div>`:`<div class="empty">No outfits yet.<br>Open <b>Mix</b> to put a top and bottom together.</div>`}
+m.innerHTML=`<div class="scr"><div class="seg"><button data-a="seg" data-k="d" class="${seg==='d'?'on':''}">Designs (${S.designs.length})</button><button data-a="seg" data-k="o" class="${seg==='o'?'on':''}">Outfits (${S.outfits.length})</button></div>${body}</div>`}
+function dById(id){return S.designs.find(x=>x.id===id)}
+function outfitHTML(o,small){const t=dById(o.top),b=o.bottom?dById(o.bottom):null;if(!t)return'';const full=t.garment==='dress';
+return`<div style="display:flex;flex-direction:column;align-items:center;height:100%;width:100%;justify-content:center">${`<div style="height:${full||!b?'92%':'52%'};z-index:2;display:flex">${thumb(t)}</div>`}${!full&&b?`<div style="height:50%;margin-top:-8%;z-index:1;display:flex">${thumb(b)}</div>`:''}</div>`.replace(/<svg class="g"/g,'<svg class="g" style="height:100%;width:auto;max-width:100%"')}
+// ---------- Mix
+let MIX={t:0,b:0};
+function renderMix(m){
+const tops=S.designs.filter(d=>TOPS.includes(d.garment)||d.garment==='dress'),bots=S.designs.filter(d=>BOTS.includes(d.garment));
+if(!tops.length){m.innerHTML=`<div class="scr"><div class="empty">Make at least one top, hoodie or dress in the Studio first.<br><br><button class="big" data-a="tab" data-k="studio">Go design</button></div></div>`;return}
+MIX.t=(MIX.t+tops.length)%tops.length;const t=tops[MIX.t];const full=t.garment==='dress';
+if(bots.length)MIX.b=(MIX.b+bots.length)%bots.length;const b=!full&&bots.length?bots[MIX.b]:null;
+m.innerHTML=`<div class="mixwrap" id="mixw"><button class="arr l" data-a="mt" data-d="-1">‹</button><button class="arr r" data-a="mt" data-d="1">›</button><div class="top">${thumb(t)}</div>${b?`<div class="bot">${thumb(b)}</div>`:''}</div>
+<div class="row" style="justify-content:space-between;padding:6px 14px 4px"><div class="hint" style="margin:0">${esc(t.name)}${b?' + '+esc(b.name):''}</div>${b?`<div class="row"><button class="chip" data-a="mb" data-d="-1">‹ Bottom</button><button class="chip" data-a="mb" data-d="1">Bottom ›</button></div>`:''}</div>
+<div class="row" style="padding:2px 14px 14px"><button class="big" data-a="saveoutfit" data-t="${t.id}" data-b="${b?b.id:''}">Save this outfit</button><button class="big alt" data-a="dicemix">🎲 Surprise</button></div>${!bots.length&&!full?'<div class="hint" style="padding:0 14px 8px">Tip: design a skirt or leggings to finish the look.</div>':''}`}
+// ---------- Runway
+let runTimer=null,beat=null;
+function renderRun(m){const looks=runLooks();
+m.innerHTML=`<div class="runstage" id="rs"><div class="spot"></div><div class="floor"></div><div class="look" id="look"></div><div class="cap" id="cap"></div><div class="flash" id="flash"></div></div><div class="row" style="padding:6px 14px 14px;justify-content:center"><button class="big" data-a="runplay" id="rp">▶ Start the show</button></div>${looks.length?'':'<div class="hint" style="text-align:center">Design something first, then it walks the runway.</div>'}<div class="hint" style="text-align:center;padding-bottom:6px">${looks.length} look${looks.length===1?'':'s'} in your ${esc(S.label.name)} show</div>`;
+$('#cap').innerHTML=`<small>presents</small>${esc(S.label.name)}`}
+function runLooks(){const a=S.designs.map(d=>({n:d.name,h:thumb(d)}));S.outfits.forEach(o=>{const h=outfitHTML(o);if(h)a.push({n:o.name,h})});return a}
+function stopRun(){clearTimeout(runTimer);runTimer=null;if(beat){clearInterval(beat);beat=null}const b=$('#rp');if(b)b.textContent='▶ Start the show'}
+function startBeat(){const a=ac();if(!a)return;let n=0;const bass=[110,110,130.8,98];beat=setInterval(()=>{const t=a.currentTime;if(n%4===0||n%4===2){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.22)}
+if(n%2===1){const buf=a.createBuffer(1,2205,44100),dt=buf.getChannelData(0);for(let i=0;i<2205;i++)dt[i]=(Math.random()*2-1)*(1-i/2205);const s=a.createBufferSource(),g=a.createGain();s.buffer=buf;g.gain.value=.12;s.connect(g);g.connect(a.destination);s.start(t)}
+if(n%8===0||n%8===5){const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.value=bass[(n>>3)%4]*2;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.27)}n++},250)}
+function runShow(){const looks=runLooks();if(!looks.length)return toast('Design something first');if(runTimer){stopRun();return}
+const L=$('#look'),cap=$('#cap'),fl=$('#flash');$('#rp').textContent='■ Stop';startBeat();let i=0;
+(function next(){if(i>=looks.length){cap.innerHTML=`<small>thank you</small>${esc(S.label.name)}`;L.style.transform='translateX(120%)';stopRun();confetti(120);return}
+const x=looks[i];L.style.animation='none';L.innerHTML=x.h;void L.offsetWidth;L.style.animation='walk 3.6s ease-in-out forwards';fl.style.animation='none';void fl.offsetWidth;fl.style.animation='fl 3.6s linear';cap.innerHTML=`<small>Look ${i+1} of ${looks.length}</small>${esc(x.n)}`;i++;runTimer=setTimeout(next,3700)})()}
+// ---------- settings, export, backup
+function openSettings(){const L=S.label;sheet(`<h3>Your label</h3><input class="inp" id="lname" value="${esc(L.name)}" maxlength="20" placeholder="Label name"><h4 style="margin:12px 0 6px;font-size:11px;letter-spacing:.14em;color:var(--mut)">YOUR NAME</h4><input class="inp" id="myname" value="${esc(S.me)}" maxlength="20" placeholder="Your name"><h4 style="margin:12px 0 6px;font-size:11px;letter-spacing:.14em;color:var(--mut)">LOGO SHAPE</h4><div class="logos">${['circle','shield','diamond','hex','burst','heart'].map(k=>`<button data-a="logo" data-k="${k}" class="${L.logo===k?'on':''}"><svg viewBox="0 0 100 100">${logoSVG(Object.assign({},L,{logo:k}))}</svg></button>`).join('')}</div><h4 style="margin:12px 0 6px;font-size:11px;letter-spacing:.14em;color:var(--mut)">LOGO COLOR</h4>${swatches(L.color,'lc')}<h4 style="margin:12px 0 6px;font-size:11px;letter-spacing:.14em;color:var(--mut)">LETTER COLOR</h4>${swatches(L.color2,'lc2')}<div class="row" style="margin-top:16px"><button class="big" data-a="setok">Done</button></div><div class="row" style="margin-top:12px"><button class="chip" data-a="backup">💾 Backup</button><button class="chip" data-a="restoreopen">♻️ Restore</button><button class="chip" data-a="intro">🎁 Replay gift</button><button class="chip" data-a="reset">🗑 Start over</button></div><div id="bk"></div>`)}
+async function pngOf(d,art){const id='ex'+uid(),w=1200,h=1360;const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="${w}" height="${h}">${art?'':`<rect width="300" height="340" fill="#f1eef6"/>`}${inner(d,{id,art:!!art})}</svg>`;
+const img=new Image();const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0);return new Promise(r=>c.toBlob(r,'image/png'))}
+async function savePic(d,art){try{const b=await pngOf(d,art),name=(S.label.name+' '+d.name).replace(/[^\w ]+/g,'').trim().replace(/ +/g,'-')+(art?'-art':'')+'.png';const f=new File([b],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:d.name});return}catch(e){if(e&&e.name==='AbortError')return}}
+const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();sheet(`<h3>Your picture</h3><img src="${u}" alt="${esc(d.name)}" style="width:100%;border-radius:16px;background:#f1eef6"><div class="hint">It should be saved to your downloads. If not, press and hold the picture and choose Save image.</div><div class="row" style="margin-top:10px"><button class="big" data-a="close">Done</button></div>`)}catch(e){toast('Could not make the picture')}}
+function backupText(){return JSON.stringify({app:'labellab',v:1,saved:new Date().toISOString(),data:S})}
+function doRestore(t){let j;try{j=JSON.parse(t)}catch(e){return toast('That is not a backup')}if(!j||j.app!=='labellab'||!j.data||!Array.isArray(j.data.designs))return toast('That is not a Label Lab backup');
+const have=new Set(S.designs.map(x=>x.id));let n=0;j.data.designs.forEach(d=>{if(!have.has(d.id)&&d.garment&&G[d.garment]){S.designs.push(d);n++}});const oh=new Set(S.outfits.map(x=>x.id));(j.data.outfits||[]).forEach(o=>{if(!oh.has(o.id)){S.outfits.push(o);n++}});if(!S.me&&j.data.me)S.me=j.data.me;if(S.label.name==='My Label'&&j.data.label)S.label=Object.assign(S.label,j.data.label);save();closeSheet();render();toast('Restored '+n+' things')}
+// ---------- intro + onboarding
+function snow(){return'<div class="snow">'+Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;animation-duration:${4+Math.random()*6}s;animation-delay:-${Math.random()*8}s;width:${3+Math.random()*5}px;height:${3+Math.random()*5}px"></i>`).join('')+'</div>'}
+function giftBox(){return`<svg viewBox="0 0 170 170" width="170" height="170"><rect x="20" y="70" width="130" height="85" rx="8" fill="#ff3d9a"/><rect x="14" y="52" width="142" height="30" rx="8" fill="#ff6bb5"/><rect x="74" y="52" width="22" height="103" fill="#ffd23d"/><path d="M85 52C60 14 28 30 50 50ZM85 52C110 14 142 30 120 50Z" fill="#ffd23d" stroke="#e0a800" stroke-width="3"/><circle cx="85" cy="52" r="9" fill="#ffd23d" stroke="#e0a800" stroke-width="3"/></svg>`}
+function showIntro(){const e=document.createElement('div');e.className='gift';e.id='gift';e.innerHTML=snow()+`<div class="box" id="gbox">${giftBox()}</div><h2>Merry Christmas!</h2><p>Dad made something just for you. Tap the present to open it.</p>`;$('#app').appendChild(e);$('#gbox').onclick=()=>{$('#gbox').classList.add('open');confetti(180);chime();setTimeout(()=>{e.innerHTML=snow()+`<svg viewBox="0 0 100 100" width="110" height="110">${logoSVG(S.label)}</svg><h2>Welcome to Label Lab</h2><p>This is your own fashion studio. Design clothes, start your own label, build outfits and put on a runway show. You are the designer.</p><button class="big" id="gnext">Let's go</button>`;$('#gnext').onclick=()=>{e.remove();S.intro=true;save();if(!S.me)onboard();else render()}},650)}}
+function onboard(){let L=S.label;sheet(`<h3>Start your label</h3><div class="hint">What should we call you?</div><input class="inp" id="myname" value="${esc(S.me)}" maxlength="20" placeholder="Your name"><div class="hint" style="margin-top:12px">Name your label</div><input class="inp" id="lname" value="${L.name==='My Label'?'':esc(L.name)}" maxlength="20" placeholder="Like Luna Lane or Neon Nova"><div class="hint" style="margin-top:12px">Pick a logo</div><div class="logos">${['circle','shield','diamond','hex','burst','heart'].map(k=>`<button data-a="logo" data-k="${k}" class="${L.logo===k?'on':''}"><svg viewBox="0 0 100 100">${logoSVG(Object.assign({},L,{logo:k}))}</svg></button>`).join('')}</div><div class="hint" style="margin-top:12px">Logo color</div>${swatches(L.color,'lc')}<div class="row" style="margin-top:16px"><button class="big" data-a="onok">Start designing</button></div>`)}
+// ---------- events
+document.addEventListener('click',e=>{
+const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,d=S.designs.length?cur():null;
+switch(a){
+case'close':closeSheet();break;
+case'askok':{const v=($('#ask').value||'').trim();closeSheet();if(v&&askText.cb)askText.cb(v);break}
+case'tab':S.tab=t.dataset.k;save();render();tick();break;
+case'mute':S.mute=!S.mute;save();renderHeader();break;
+case'settings':openSettings();break;
+case'setok':{const n=($('#lname').value||'').trim(),m=($('#myname').value||'').trim();if(n)S.label.name=n;S.me=m;save();closeSheet();render();break}
+case'onok':{const n=($('#lname').value||'').trim(),m=($('#myname').value||'').trim();S.label.name=n||'My Label';S.me=m;S.intro=true;save();closeSheet();render();chime();break}
+case'logo':S.label.logo=t.dataset.k;save();$$('.logos button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.label.logo));$$('.logos button').forEach(b=>{b.firstChild.innerHTML=logoSVG(Object.assign({},S.label,{logo:b.dataset.k}))});renderHeader();break;
+case'lc':S.label.color=t.dataset.c;save();settingsRefresh();break;
+case'lc2':S.label.color2=t.dataset.c;save();settingsRefresh();break;
+case'backup':{const tx=backupText();let ok=false;try{navigator.clipboard.writeText(tx).then(()=>toast('Backup copied. Paste it in Notes.'),()=>{});ok=true}catch(er){}$('#bk').innerHTML=`<div class="hint">${ok?'Copied. Paste it into Notes or a message to yourself.':'Copy this text:'}</div><textarea class="inp" rows="4" readonly onclick="this.select()">${esc(tx)}</textarea>`;break}
+case'restoreopen':$('#bk').innerHTML=`<div class="hint">Paste your backup text here:</div><textarea class="inp" id="rs" rows="4"></textarea><div class="row" style="margin-top:8px"><button class="big" data-a="restore">Restore</button></div>`;break;
+case'restore':doRestore($('#rs').value);break;
+case'intro':closeSheet();showIntro();break;
+case'reset':sheet(`<h3>Start over?</h3><div class="hint">This deletes all your designs on this device. Make a backup first if you want to keep them.</div><div class="row" style="margin-top:14px"><button class="big alt" data-a="close">Keep my stuff</button><button class="big" data-a="reset2">Delete everything</button></div>`);break;
+case'reset2':localStorage.removeItem(KEY);S=def();U.sel=null;closeSheet();render();showIntro();break;
+case'undo':undo();break;case'redo':redo();break;case'dice':surprise();break;
+case'savepic':sheet(`<h3>Save your design</h3><div class="row"><button class="big" data-a="pic1">Picture on the ${G[d.garment].n}</button><button class="big alt" data-a="pic2">Artwork only</button></div><div class="hint" style="margin-top:12px">The artwork file has no clothes in it, just your design on a clear background.</div>`);break;
+case'pic1':closeSheet();savePic(d,false);break;case'pic2':closeSheet();savePic(d,true);break;
+case'tool':U.tool=t.dataset.k;if(U.tool!=='draw')U.draw=false;if(U.tool==='draw')U.draw=false;renderTools();renderPanel();break;
+case'garment':d.garment=t.dataset.k;commit();renderStage();renderPanel();tick();break;
+case'idea':{const I=['A hoodie for a rainy Monday','A tee your best friend would steal','Leggings that glow at a sleepover','A dress for your first red carpet','A skirt that looks like a sunset','A crop top for the school talent show','Your dream birthday outfit','A hoodie for a snow day','Something a pop star would wear on stage','A tee that says who you are without words'];toast(I[Math.floor(Math.random()*I.length)]);ping(740,.12,'triangle',.07);break}
+case'rename':askText('Name this design',d.name,v=>{d.name=v;commit();renderStage();renderPanel()});break;
+case'newd':{const n=newDesign('tee','Design '+(S.designs.length+1));S.designs.push(n);S.cur=n.id;U.sel=null;U.tool='garment';S.tab='studio';save();histInit(n);render();tick();break}
+case'c1':d.fill.c1=t.dataset.c;commit();renderStage();renderPanel();break;
+case'c1pick':break;
+case'c2':d.fill.c2=t.dataset.c;commit();renderStage();renderPanel();break;
+case'trim':d.trim=t.dataset.c;commit();renderStage();renderPanel();break;
+case'slc':d.sleeve.color=t.dataset.c;commit();renderStage();renderPanel();break;
+case'sleevesame':d.sleeve.same=true;commit();renderStage();renderPanel();break;
+case'sleevesolid':d.sleeve.same=false;commit();renderStage();renderPanel();break;
+case'pal':{const p=PALS[+t.dataset.i];d.fill.c1=p.c[0];d.fill.c2=p.c[1];d.trim=p.c[2];commit();renderStage();renderPanel();tick();break}
+case'pat':d.fill.pat=t.dataset.k;commit();renderStage();renderPanel();tick();break;
+case'ink':U.ink=t.dataset.c;renderPanel();break;
+case'brush':U.brush=t.dataset.c;renderPanel();break;
+case'addst':addLayer({t:'s',k:t.dataset.k,c:U.ink,o:0});break;
+case'font':U.font=+t.dataset.i;renderPanel();break;
+case'addtxt':{const v=($('#txt').value||'').trim()||'HELLO';U.txt=v;addLayer({t:'t',txt:v,fi:U.font,c:U.ink,o:1,oc:'#111111',s:1.2});break}
+case'drawtog':U.draw=!U.draw;U.sel=null;renderPanel();renderStage();toast(U.draw?'Draw on your design':'Drawing off');break;
+case'ec':{const l=selLayer();if(l){l.c=t.dataset.c;commit();renderStage();renderPanel()}break}
+case'eout':{const l=selLayer();if(l){l.o=l.o?0:1;commit();renderStage();renderPanel()}break}
+case'eflip':{const l=selLayer();if(l){l.f=(l.f||1)*-1;commit();renderStage()}break}
+case'edup':{const l=selLayer();if(l){const c=JSON.parse(JSON.stringify(l));c.id=uid();c.x+=18;c.y+=18;d.layers.push(c);U.sel=c.id;commit();renderStage();renderPanel();tick()}break}
+case'efront':{const l=selLayer();if(l){d.layers=d.layers.filter(x=>x!==l).concat(l);commit();renderStage()}break}
+case'eback':{const l=selLayer();if(l){d.layers=[l].concat(d.layers.filter(x=>x!==l));commit();renderStage()}break}
+case'edel':{const l=selLayer();if(l){d.layers=d.layers.filter(x=>x!==l);U.sel=null;U.tool='garment';commit();renderStage();renderTools();renderPanel()}break}
+case'efont':{const l=selLayer();if(l){l.fi=+t.dataset.i;commit();renderStage();renderPanel()}break}
+case'seg':S.closetSeg=t.dataset.k;save();render();break;
+case'dmenu':{const x=dById(t.dataset.id);if(!x)break;sheet(`<h3>${esc(x.name)}</h3><div class="grid2" style="margin-bottom:14px"><div class="card"><div class="th">${thumb(x)}</div></div><div style="display:flex;flex-direction:column;gap:8px"><button class="big" data-a="dedit" data-id="${x.id}">Edit</button><button class="big alt" data-a="dren" data-id="${x.id}">Rename</button><button class="big alt" data-a="ddup" data-id="${x.id}">Copy</button><button class="big alt" data-a="dpic" data-id="${x.id}">Save picture</button><button class="big alt" data-a="ddel" data-id="${x.id}">Delete</button></div></div>`);break}
+case'dedit':S.cur=t.dataset.id;S.tab='studio';U.sel=null;U.tool='garment';save();closeSheet();render();break;
+case'dren':{const x=dById(t.dataset.id);askText('Rename',x.name,v=>{x.name=v;save();render()});break}
+case'ddup':{const x=dById(t.dataset.id),c=JSON.parse(JSON.stringify(x));c.id=uid();c.name=x.name+' copy';c.ts=Date.now();S.designs.push(c);save();closeSheet();render();toast('Copied');break}
+case'dpic':{closeSheet();const x=dById(t.dataset.id);savePic(x,false);break}
+case'ddel':sheet(`<h3>Delete this design?</h3><div class="row"><button class="big alt" data-a="close">Keep it</button><button class="big" data-a="ddel2" data-id="${t.dataset.id}">Delete</button></div>`);break;
+case'ddel2':{S.designs=S.designs.filter(x=>x.id!==t.dataset.id);S.outfits=S.outfits.filter(o=>o.top!==t.dataset.id&&o.bottom!==t.dataset.id);if(S.cur===t.dataset.id)S.cur=S.designs[0]?S.designs[0].id:null;save();closeSheet();render();break}
+case'omenu':{const o=S.outfits.find(x=>x.id===t.dataset.id);if(!o)break;sheet(`<h3>${esc(o.name)}</h3><div class="row"><button class="big alt" data-a="oren" data-id="${o.id}">Rename</button><button class="big alt" data-a="odel" data-id="${o.id}">Delete</button></div>`);break}
+case'oren':{const o=S.outfits.find(x=>x.id===t.dataset.id);askText('Rename outfit',o.name,v=>{o.name=v;save();render()});break}
+case'odel':S.outfits=S.outfits.filter(x=>x.id!==t.dataset.id);save();closeSheet();render();break;
+case'mt':MIX.t+=+t.dataset.d;render();tick();break;
+case'mb':MIX.b+=+t.dataset.d;render();tick();break;
+case'dicemix':MIX.t=Math.floor(Math.random()*99);MIX.b=Math.floor(Math.random()*99);render();chime();break;
+case'saveoutfit':{const o={id:uid(),top:t.dataset.t,bottom:t.dataset.b||null,name:'Outfit '+(S.outfits.length+1)};S.outfits.push(o);save();toast('Saved to your Closet');chime();confetti(50);break}
+case'runplay':ac();runShow();break;
+}});
+function settingsRefresh(){if(!$('#lname'))return;const n=$('#lname').value,m=$('#myname').value,bk=$('#bk')?$('#bk').innerHTML:'',onb=!!$('[data-a="onok"]');if(onb)onboard();else openSettings();$('#lname').value=n;$('#myname').value=m;renderHeader()}
+document.addEventListener('input',e=>{const t=e.target,a=t.dataset&&t.dataset.a;
+if(t.id==='txt'){U.txt=t.value;return}
+if(t.id==='etxt'){const l=selLayer();if(l){l.txt=t.value||' ';renderStage();clearTimeout(input.t);input.t=setTimeout(commit,400)}return}
+if(!a)return;const d=S.designs.length?cur():null;
+if(a==='patsc'){d.fill.sc=+t.value;renderStage();clearTimeout(input.t);input.t=setTimeout(commit,300)}
+else if(a==='bw'){U.bw=+t.value}
+else if(a==='esize'){const l=selLayer();if(l){l.s=t.value/100;renderStage();clearTimeout(input.t);input.t=setTimeout(commit,300)}}
+else if(a==='erot'){const l=selLayer();if(l){l.r=+t.value;renderStage();clearTimeout(input.t);input.t=setTimeout(commit,300)}}
+else if(a.endsWith('pick')){const c=t.value,k=a.slice(0,-4),map={c1:()=>d.fill.c1=c,c2:()=>d.fill.c2=c,trim:()=>d.trim=c,slc:()=>d.sleeve.color=c,ink:()=>U.ink=c,brush:()=>U.brush=c,ec:()=>{const l=selLayer();if(l)l.c=c},lc:()=>S.label.color=c,lc2:()=>S.label.color2=c};if(map[k]){map[k]();if(k==='lc'||k==='lc2'){save();renderHeader()}else if(k!=='ink'&&k!=='brush'){renderStage();clearTimeout(input.t);input.t=setTimeout(commit,300)}}}});
+function input(){}
+document.addEventListener('change',e=>{const t=e.target,a=t.dataset&&t.dataset.a;if(a&&a.endsWith('pick')){renderPanel();if(a==='lcpick'||a==='lc2pick')settingsRefresh()}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+window.__LL={S:()=>S,U,G,STK,PATS,gsvg};
+render();
+if(!S.intro)showIntro();
+})();
+</script></body></html>
