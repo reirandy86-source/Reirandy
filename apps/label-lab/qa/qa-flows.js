@@ -89,7 +89,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   // mix
   await p.click('[data-a="tab"][data-k="mix"]'); await p.waitForTimeout(300); await p.screenshot({path:'09-mix.png'});
   await p.click('[data-a="saveoutfit"]'); await p.waitForTimeout(200); ok('save an outfit', (await st()).outfits.length===1);
-  await p.click('[data-a="mt"][data-d="1"]'); await p.click('[data-a="dicemix"]'); await p.waitForTimeout(200);
+  await p.click('[data-a="pickt"]'); await p.click('[data-a="dicemix"]'); await p.waitForTimeout(200);
   // runway
   await p.click('[data-a="tab"][data-k="run"]'); await p.waitForTimeout(300); await p.click('#rp'); await p.waitForTimeout(1800); await p.screenshot({path:'10-runway.png'});
   ok('runway show running with a look', (await p.evaluate(()=>document.querySelector('#look').innerHTML.length))>200);
