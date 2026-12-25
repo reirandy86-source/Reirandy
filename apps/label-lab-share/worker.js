@@ -37,7 +37,7 @@ async function create(req, env, u) {
   let j; try { j = JSON.parse(body); } catch { return json({ error: 'bad json' }, 400); }
   const t = j && j.html;
   if (typeof t !== 'string' || t.length > MAX_HTML || !/^<!doctype html>/i.test(t)) return json({ error: 'not a proof page' }, 422);
-  if (/<script|javascript:|<iframe|<object|<embed|on\w+\s*=/i.test(t)) return json({ error: 'proof has active content' }, 422);
+  if (/<script|javascript:|<iframe|<object|<embed|<[^>]*[\s/"']on\w+\s*=/i.test(t)) return json({ error: 'proof has active content' }, 422);
   const id = rnd(16), token = rnd(16);
   await env.PROOFS.put('p:' + id, t, { expirationTtl: TTL });
   await env.PROOFS.put('t:' + id, token, { expirationTtl: TTL });

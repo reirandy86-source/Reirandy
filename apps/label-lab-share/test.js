@@ -13,9 +13,10 @@ test('create, view with locked down headers and answer form', async () => {
 });
 test('rejects scripts, non pages and huge pages', async () => {
   const env = mkenv();
-  for (const bad of ['<!doctype html><script>alert(1)</script>', '<!doctype html><a href="javascript:x">', '<!doctype html><img onerror=x()>', 'hello']) assert.equal((await make(env, bad)).status, 422, bad);
+  for (const bad of ['<!doctype html><script>alert(1)</script>', '<!doctype html><a href="javascript:x">', '<!doctype html><img onerror=x()>', '<!doctype html><body><div onclick="x()">', '<!doctype html><img/onerror=x()>', '<!doctype html><img src="a"onerror=x()>', '<!doctype html><img src=x ONERROR = "x">', 'hello']) assert.equal((await make(env, bad)).status, 422, bad);
   assert.equal((await make(env, '<!doctype html>' + 'a'.repeat(800 * 1024))).status, 413);
 });
+test('normal pages with meta content and words like content= are accepted', async () => { const env = mkenv(); const p = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proof</title></head><body><main><p>Configuration and contents: a=b, onboard = fine</p></main></body></html>'; assert.equal((await make(env, p)).status, 201) });
 test('answers are stored and only the owner token reads them', async () => {
   const env = mkenv(), j = await (await make(env)).json(), path = new URL(j.url).pathname;
   const fd = new FormData(); fd.set('answer', 'changes'); fd.set('name', 'Sam <b>'); fd.set('note', 'Make the logo bigger');
