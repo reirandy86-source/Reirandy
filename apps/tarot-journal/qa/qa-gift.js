@@ -30,6 +30,13 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  await p3.click('#tcjinst',{force:true}); await p3.waitForTimeout(200); const im=await p3.textContent('#tcjinstmsg'); ok('iPhone gets Add to Home Screen steps', /Add to Home Screen/.test(im), im.slice(0,50));
  await p3.click('#tcjgo'); await p3.waitForTimeout(400); await p3.click('[data-act="settings"]',{force:true}).catch(async()=>{await p3.click('[data-act="tab"][data-k="journal"]',{force:true});await p3.waitForTimeout(300);await p3.click('[data-act="settings"]',{force:true})}); await p3.waitForTimeout(300);
  ok('Settings also has the install button', !!(await p3.$('#sheetbox #tcjinst')));
+
+ // short phone screen (app bars eat space): title must be visible at the top, buttons reachable by scrolling
+ const p4=await (await b.newContext({viewport:{width:360,height:560}})).newPage(); await p4.goto(process.argv[2]); await p4.waitForTimeout(900);
+ await p4.click('#tcjgb',{force:true}); await p4.waitForTimeout(1100);
+ const geo=await p4.evaluate(()=>{const o=document.querySelector('#tcjgift'),h=o.querySelector('h2').getBoundingClientRect();o.scrollTop=0;const top=o.querySelector('h2').getBoundingClientRect().top;o.scrollTop=o.scrollHeight;const bt=document.querySelector('#tcjinst').getBoundingClientRect();return{top,scrollable:o.scrollHeight>o.clientHeight,btnBottom:bt.bottom,vh:innerHeight}});
+ ok('title is not cut off at the top on a short screen', geo.top>=0, JSON.stringify(geo));
+ ok('buttons can be reached by scrolling', geo.btnBottom<=geo.vh+1, JSON.stringify(geo));
  ok('no console errors', errs.length===0, errs.slice(0,2).join('|'));
  await b.close(); const f=R.filter(x=>!x).length; console.log(f?`FAILED ${f} of ${R.length}`:`ALL ${R.length} PASSED`); process.exit(f?1:0);
 })().catch(e=>{console.log('CRASH',e.message.split('\n')[0]);process.exit(2)});
