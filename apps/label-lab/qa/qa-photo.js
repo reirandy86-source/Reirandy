@@ -8,7 +8,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  const ext=[]; p.on('request',r=>{if(!/^(http:\/\/127\.0\.0\.1|file:|data:|blob:)/.test(r.url()))ext.push(r.url())});
  await p.addInitScript(d=>{if(!localStorage.getItem('labellab1'))localStorage.setItem('labellab1',JSON.stringify({v:1,intro:true,me:'Mia',designs:d,cur:d[0].id,tab:'studio',tour:true}))},ds);
  await p.goto(URL); await p.waitForTimeout(900);
- ok('photo images are mounted once', await p.evaluate(()=>document.querySelectorAll('#phdefs image').length)===12);
+ ok('photo images are mounted once', await p.evaluate(()=>document.querySelectorAll('#phdefs image').length)===24);
  ok('stage uses a photo mask for the garment', !!(await p.$('#stage svg mask')));
  // every garment, front and back
  for(const g of GK){ for(const v of ['f','b']){ const r=await p.evaluate(([g,v])=>{const L=window.__LL;const d=L.S().designs.find(x=>x.garment===g);const el=document.createElement('div');el.innerHTML=L.gsvg(d,{id:'t'+g+v,view:v});document.body.appendChild(el);const m=el.querySelector('use');const ok=!!m&&m.getAttribute('href')==='#ph_'+g+'_'+v;el.remove();return ok},[g,v]); ok('photo '+g+' '+v,r) } }
@@ -153,6 +153,13 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  const bc=await p.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')).brand.colors);
  ok('fabric color saved as a brand color', bc&&bc.length===1, JSON.stringify(bc));
  ok('brand library and layers have no page errors', errs.length===0, errs.slice(0,2).join(' | '));
+
+ // chunk 5: six more garments
+ const ng=await p.evaluate(async()=>{const L=window.__LL,out={};for(const g of ['longsleeve','tank','polo','jacket','joggers','shorts']){const d=Object.assign({},L.cur(),{garment:g,layers:[{id:'z1',t:'t',txt:'HI',fi:0,c:'#fff',o:0,s:1,x:150,y:120,r:0,v:'f'}],det:{pocket:1,stripe:1,stitch:1},sleeve:{same:false,color:'#ffb703'},trim:'#c6ff3d'});const sf=L.gsvg(d,{id:'q'+g,view:'f'}),sb=L.gsvg(d,{id:'r'+g,view:'b'});const sp=L.specSVG(d);const pg=L.techPackPages(d,{name:g,style:'X',rev:1,date:'2026-01-01'});let png=null;try{const b=await L.pngOf(d,'f');png=b&&b.size}catch(e){png='err '+e.message}out[g]={photo:/ph_/.test(sf)&&/ph_/.test(sb),meas:/Point of measure|SIZE GUIDE/.test(sp),pages:pg.length,png}}return out});
+ for(const g in ng) ok('new garment '+g+' draws the photo front and back, spec sheet and tech pack work', ng[g].photo&&ng[g].meas&&ng[g].pages===4, JSON.stringify(ng[g]));
+ const tiles=await p.evaluate(()=>{document.querySelector('[data-a="tool"][data-k="garment"]').click();return document.querySelectorAll('.gar button').length});
+ ok('garment picker shows 12 garments', tiles===12, String(tiles));
+ ok('no page errors in chunk 5', errs.length===0, errs.slice(0,2).join(' | '));
  // speed
  await p.click('[data-a="tab"][data-k="closet"]'); const t0=Date.now(); await p.evaluate(()=>{const L=window.__LL;for(let i=0;i<30;i++){const el=document.createElement('div');el.innerHTML=L.gsvg(L.S().designs[i%6],{id:'sp'+i});document.body.appendChild(el);el.remove()}}); const dt=Date.now()-t0;
  ok('30 thumbnails build fast', dt<400, dt+'ms');
