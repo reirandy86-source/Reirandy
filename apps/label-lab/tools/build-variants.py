@@ -22,6 +22,6 @@ r=re.sub(r"<button class=\"chip\" data-a=\"intro\">🎁 Replay gift</button>",""
 r=re.sub(r"\.gift\{[^\n]*\n\.gift h2\{[^\n]*\n\.gift p\{[^\n]*\n","",r)
 r=r.replace("if($('#gift')||","if(",1)
 open(root+'/single/Label-Lab-retail.html','w').write(r)
-bad=[w for w in ['Dad','Merry','Christmas','daughter','Replay gift','giftBox','kids and teens'] if w in re.sub(r'<script id="phdata">.*?</script>','',r,flags=re.S)]
+bad=[w for w in ['Dad','Merry','Christmas','daughter','Replay gift','giftBox','kids and teens'] if w in re.sub(r'<script id="(?:phdata|mdldata)">.*?</script>','',r,flags=re.S)]
 print('gift build',len(base),'retail build',len(r),'forbidden words left in retail:',bad)
 sys.exit(1 if bad else 0)

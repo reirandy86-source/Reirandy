@@ -1,5 +1,10 @@
 # Changelog (for Randy)
 
+## 2026-12-25 Label Lab: real looking models in the Outfits tab
+- On a model now shows a realistic girl or boy with a face and hair instead of the grey mannequin. New Girl / Boy button and 5 skin tones, both remembered on the phone.
+- Clothes now bend to fit the body: necklines sit on the neck, sleeves follow the arms, waists line up, the dress stops above the knee, tops tuck into skirts, hoods sit behind the head, hands go in front of skirts, and clothes get soft body shading and shadows.
+- Save model picture still makes the same size PNG (800 x 1400). Saved designs, backups and all other exports are unchanged. The app file is about 170 KB bigger. Both single files rebuilt, offline cache is v27.
+
 ## 2026-12-24 Deal Desk look update, tarot app, side products (Randy typed: yes, just do not lose anything)
 - Deal Desk: the Bot Swarm look (night background, honey amber accent, hexagon mesh) added as a CSS block at the end of the style section in public/index.html, plus theme-color. LOOK ONLY. No code, data, route, rule or text change. Name stays Deal Desk. 28 tests pass. To undo, delete the block that starts with /* Swarm theme.
 - Name: the app header, page title and home screen name now read Bot Swarm instead of Deal Desk (Randy typed: both, rename and preview). The live address, bot keys, data and every route are unchanged. To undo, set the two lines back to Deal Desk in public/index.html and public/manifest.webmanifest.

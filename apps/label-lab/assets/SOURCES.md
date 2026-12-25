@@ -51,3 +51,7 @@ Also included: `contact-sheet.jpg` (visual QA sheet, checkerboard + dark backgro
 - Added blank front/back pairs for long sleeve tee, tank top, joggers, shorts, zip bomber jacket, and polo shirt. Same white-studio ghost-mannequin look as the first 12 files. Each back view was generated from its matching front view so the pair keeps the same garment, scale, and framing.
 - Replaced `crop-front.webp` with a new render on the same 992x900 canvas. The replacement keeps the short-sleeve crop-tee pose and a clean straight hem.
 - Cutouts for this batch used the same outer-border flood fill, 1 px feather, premultiplied Lanczos resize, shared pair canvas, ~28 px breathing room, 900 px height, and WebP quality 86 / method 6. Flood-fill color distance tolerance was 8.
+
+## 2026-12-25 On a model figures
+
+- The girl and boy in the Outfits tab are our own 3D renders (Blender), built from the MakeHuman base mesh, body shapes, rig weights and eye texture, all released CC0. No real person. Hair, sneakers and base layer were made for this app. Stored in index.html as window.MDL (color render, skin/arm mask and shading map for each figure). Scripts: tools/figures.
