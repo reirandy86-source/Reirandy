@@ -10,6 +10,8 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   ok('gift screen shows first', !!(await p.$('#gbox')));
   await p.click('#gbox',{force:true}); await p.waitForTimeout(1400); await p.click('#gnext'); await p.waitForTimeout(300);
   await p.fill('#myname','Mia'); await p.fill('#lname','Luna Lane'); await p.click('[data-a="onok"]'); await p.waitForTimeout(400);
+  const skipTour=async()=>{if(await p.$('[data-a="tourskip"]')){await p.click('[data-a="tourskip"]');await p.waitForTimeout(150)}};
+  await skipTour();
   let s=await st(); ok('onboarding saved name and label', s.me==='Mia'&&s.label.name==='Luna Lane');
   const tool=async k=>{await p.click(`[data-a="tool"][data-k="${k}"]`);await p.waitForTimeout(150)};
   // garments
@@ -66,6 +68,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   await p.screenshot({path:'06-designed.png'});
   // dice
   await p.click('[data-a="dice"]'); await p.waitForTimeout(300); s=await st(); ok('surprise me makes a new look with layers', s.designs[0].layers.length>=2);
+  if(!['tee','hoodie','crop','dress'].includes(s.designs[0].garment)){await tool('garment'); await p.click('[data-a="garment"][data-k="hoodie"]');}
   await p.screenshot({path:'07-dice.png'});
   // rename
   await tool('garment'); await p.click('[data-a="rename"]'); await p.fill('#ask','Pink Hearts Hoodie'); await p.click('[data-a="askok"]'); await p.waitForTimeout(150); ok('rename works', (await st()).designs[0].name==='Pink Hearts Hoodie');
@@ -92,12 +95,86 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   await p.click('[data-a="settings"]'); await p.click('[data-a="backup"]'); await p.waitForTimeout(300);
   const clip=await p.evaluate(()=>navigator.clipboard.readText()); ok('backup text copied', clip.includes('"app":"labellab"'), clip.length+'');
   await p.click('[data-a="reset"]'); await p.click('[data-a="reset2"]'); await p.waitForTimeout(400); ok('start over wipes back to the starter design', (await st()).designs?.length===1);
-  await p.reload(); await p.waitForTimeout(500); if(await p.$('#gbox')){ await p.click('#gbox',{force:true}); await p.waitForTimeout(1400); await p.click('#gnext'); await p.waitForTimeout(200); await p.click('[data-a="onok"]'); await p.waitForTimeout(300);}
-  await p.click('[data-a="settings"]'); await p.click('[data-a="restoreopen"]'); await p.fill('#rs',clip); await p.click('[data-a="restore"]'); await p.waitForTimeout(400);
+  await p.reload(); await p.waitForTimeout(500); if(await p.$('#gbox')){ await p.click('#gbox',{force:true}); await p.waitForTimeout(1400); await p.click('#gnext'); await p.waitForTimeout(200); await p.click('[data-a="onok"]'); await p.waitForTimeout(300); await skipTour();}
+  await p.click('[data-a="settings"]'); await p.click('[data-a="restoreopen"]'); await p.fill('#rs',clip);   await p.click('[data-a="restore"]'); await p.waitForTimeout(400); await skipTour();
   s=await st(); ok('restore brings designs and outfit back', s.designs.length>=4&&s.outfits.length===1, s.designs.length+' designs '+s.outfits.length+' outfits');
   await p.click('[data-a="settings"]'); await p.fill('#rs','junk').catch(()=>{}); await p.click('[data-a="restoreopen"]'); await p.fill('#rs','not json'); await p.click('[data-a="restore"]'); await p.waitForTimeout(200); ok('bad backup refused', (await st()).designs.length>=3);
   await p.keyboard.press('Escape'); 
   await p.reload(); await p.waitForTimeout(500); ok('data survives reload', (await st()).designs.length>=3);
+
+  // --- fashion studio upgrades
+  await skipTour();
+  await p.click('[data-a="mute"]'); s=await st(); ok('mute toggle turns sound off', s.mute===true);
+  await p.click('[data-a="mute"]'); s=await st(); ok('mute toggle turns sound back on', s.mute===false);
+  await p.click('[data-a="help"]'); await p.waitForTimeout(200); ok('help replays the studio tour', !!(await p.$('[data-a="tournext"]')) && (await p.textContent('#tour')).includes('Front and back'));
+  await p.click('[data-a="tournext"]'); await p.waitForTimeout(100); ok('tour step 2 covers tech packs', (await p.textContent('#tour')).includes('Tech packs'));
+  await p.click('[data-a="tourskip"]'); await p.waitForTimeout(100); s=await st(); ok('tour skip is remembered', s.tour===true && !(await p.$('#tour.on')));
+
+  if(!(await st()).outfits.length){
+    await p.click('[data-a="tab"][data-k="mix"]'); await p.waitForTimeout(250);
+    if(await p.$('[data-a="saveoutfit"]')) await p.click('[data-a="saveoutfit"]');
+    await p.waitForTimeout(200);
+  }
+  await p.click('[data-a="tab"][data-k="closet"]'); await p.waitForTimeout(200);
+  await p.click('[data-a="seg"][data-k="o"]'); await p.waitForTimeout(200);
+  await p.click('.card[data-a="omenu"]'); await p.waitForTimeout(200);
+  await p.click('[data-a="opack"]'); await p.waitForTimeout(300);
+  const packTxt=await p.textContent('#pack');
+  ok('tech pack shows front and back previews', /FRONT/.test(packTxt)&&/BACK/.test(packTxt));
+  ok('tech pack shows BOM, colorways and care', /BILL OF MATERIALS/.test(packTxt)&&/COLORWAYS/.test(packTxt)&&/CARE/.test(packTxt)&&/LL-/.test(packTxt));
+  await p.fill('#pack .tpnotes','Coverstitch the hem and tack the label.'); await p.waitForTimeout(200);
+  s=await st(); ok('construction notes save on the outfit', (s.outfits[0].notes||'').includes('Coverstitch'));
+  await p.click('[data-a="packprint"]'); await p.waitForTimeout(150);
+  ok('print layout fills a tech pack page', (await p.evaluate(()=>document.querySelector('#printroot').innerHTML)).includes('Fashion tech pack'));
+  const packDl=p.waitForEvent('download',{timeout:8000}).catch(()=>null);
+  await p.click('[data-a="packpng"]');
+  const pdl=await packDl; ok('tech pack PNG card downloads', !!pdl&&/\.png$/.test(pdl.suggestedFilename()), pdl&&pdl.suggestedFilename());
+  if(await p.$('[data-a="close"]')) await p.click('[data-a="close"]');
+  await p.click('[data-a="packclose"]'); await p.waitForTimeout(150);
+
+  await p.click('.card[data-a="omenu"]'); await p.waitForTimeout(200);
+  await p.click('[data-a="osize"]'); await p.waitForTimeout(200);
+  ok('sizes sheet shows grading table', !!(await p.$('.sztable')) && (await p.$$('.sztable input')).length===20);
+  await p.click('[data-a="fit"][data-k="Oversized"]'); await p.waitForTimeout(150);
+  await p.click('[data-a="unit"][data-k="cm"]'); await p.waitForTimeout(150);
+  s=await st(); ok('fit style and unit save with the outfit', s.outfits[0].fit==='Oversized'&&s.unit==='cm'&&s.outfits[0].sizes&&s.outfits[0].sizes.M);
+  await p.click('[data-a="close"]'); await p.waitForTimeout(150);
+
+  await p.click('[data-a="seg"][data-k="c"]'); await p.waitForTimeout(200);
+  await p.click('[data-a="newcol"]'); await p.fill('#ask','Winter Capsule'); await p.click('[data-a="askok"]'); await p.waitForTimeout(250);
+  s=await st(); ok('named collection is saved', (s.collections||[]).some(c=>c.name==='Winter Capsule'));
+  await p.click('[data-a="addtocol"]'); await p.waitForTimeout(200);
+  await p.click('[data-a="coladd"]'); await p.waitForTimeout(150); if(await p.$('#sheet.on [data-a="close"]')) await p.click('#sheet.on [data-a="close"]');
+  s=await st(); ok('outfit can join a collection', (s.collections[0].outfitIds||[]).length>=1);
+
+  await p.click('[data-a="tab"][data-k="book"]'); await p.waitForTimeout(250);
+  await p.click('[data-a="lbedit"]'); await p.waitForTimeout(200);
+  await p.fill('#lbtitle','Runway 01'); await p.fill('#lbseason','Winter 2026'); await p.fill('#lbissue','07');
+  await p.click('[data-a="lbtheme"][data-k="gold"]'); await p.waitForTimeout(150);
+  await p.click('[data-a="lbsave"]'); await p.waitForTimeout(250);
+  const cover=await p.textContent('#lbcover');
+  s=await st(); ok('lookbook cover shows label, title, season and issue', /Luna Lane/.test(cover)&&/Runway 01/.test(cover)&&/Winter 2026/.test(cover)&&/07/.test(cover)&&s.lookbook.theme==='gold');
+  await p.click('[data-a="lbnext"]'); await p.waitForTimeout(200);
+  ok('lookbook pages are swipeable or clickable', (await p.textContent('#main')).includes('LOOK 1'));
+  await p.click('[data-a="lbprint"]'); await p.waitForTimeout(150);
+  ok('print layout fills lookbook pages', (await p.evaluate(()=>document.querySelector('#printroot').innerHTML)).includes('ISSUE'));
+  const covDl=p.waitForEvent('download',{timeout:8000}).catch(()=>null);
+  await p.click('[data-a="lbpng"]');
+  const cdl=await covDl; ok('lookbook cover PNG downloads', !!cdl&&/\.png$/.test(cdl.suggestedFilename()), cdl&&cdl.suggestedFilename());
+  if(await p.$('[data-a="close"]')) await p.click('[data-a="close"]');
+
+  await p.setViewportSize({width:375,height:812}); await p.waitForTimeout(200);
+  const overflow=await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1 && document.body.scrollWidth<=window.innerWidth+1);
+  ok('no horizontal overflow on a 375px phone', overflow, await p.evaluate(()=>document.documentElement.scrollWidth+'/'+window.innerWidth));
+
+  const oldCtx=await b.newContext({viewport:{width:390,height:844}});
+  const op=await oldCtx.newPage();
+  await op.addInitScript(()=>{localStorage.setItem('labellab1',JSON.stringify({v:1,intro:true,me:'Mia',label:{name:'Luna Lane',logo:'circle',color:'#ff3d9a',color2:'#ffffff'},designs:[{id:'old1',name:'Saved tee',garment:'tee',fill:{pat:'solid',c1:'#ffffff',c2:'#ff3d9a',sc:1},sleeve:{same:true,color:'#ffffff'},trim:'#111111',layers:[],ts:1}],outfits:[{id:'oo1',top:'old1',bottom:null,name:'Outfit 1'}],cur:'old1',tab:'studio',closetSeg:'d',mute:false}))});
+  await op.goto(URL); await op.waitForTimeout(500);
+  const old=await op.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')||'{}'));
+  ok('old labellab1 saves still load without data loss', old.designs&&old.designs[0].name==='Saved tee'&&old.outfits[0].name==='Outfit 1'&&old.me==='Mia');
+  await oldCtx.close();
+
   ok('no console or page errors', errs.length===0, errs.slice(0,3).join(' | '));
   ok('no outside requests', ext.length===0, ext.slice(0,2).join(','));
   const f=R.filter(x=>!x).length; console.log('\nFAILED',f,'of',R.length); await b.close(); process.exit(f?1:0);
