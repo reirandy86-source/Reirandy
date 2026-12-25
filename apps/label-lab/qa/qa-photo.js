@@ -38,6 +38,18 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  for(const t of ['closet','mix','run','book']){ await p.click(`[data-a="tab"][data-k="${t}"]`); await p.waitForTimeout(500); }
  ok('closet, mix, runway and book open without errors', errs.length===0, errs.slice(0,2).join(' | '));
  ok('no outside network calls', ext.length===0, ext.slice(0,2).join(' '));
+
+ // upload your own artwork
+ await p.click('[data-a="tab"][data-k="studio"]'); await p.waitForTimeout(300);
+ await p.click('[data-a="tool"][data-k="stickers"]'); await p.waitForTimeout(200);
+ ok('upload button is on the Stickers tab', !!(await p.$('[data-a="upart"]')));
+ await p.setInputFiles('#upf', require('path').join(__dirname,'test-art.png')); await p.waitForTimeout(900);
+ const up=await p.evaluate(()=>{const S=JSON.parse(localStorage.getItem('labellab1')),d=S.designs[0],l=d.layers.find(x=>x.t==='i');return{has:!!l,img:l?!!(S.imgs&&S.imgs[l.k]&&/^data:image\//.test(S.imgs[l.k].src)):false,ar:l&&S.imgs[l.k]?S.imgs[l.k].ar:0,dom:!!document.querySelector('#stage image[href^="data:image"]')}});
+ ok('uploaded art becomes a layer and is saved', up.has&&up.img&&Math.abs(up.ar-1.5)<.01, JSON.stringify(up));
+ ok('uploaded art shows on the garment', up.dom);
+ const pr=await p.evaluate(async()=>{try{const L=window.__LL;const bl=await L.pngOf(L.cur(),true);return bl?bl.size:0}catch(e){return -1}});
+ ok('print art export includes the upload', pr>3000, String(pr));
+ ok('no page errors after upload', errs.length===0, errs.slice(0,2).join(' | '));
  // speed
  await p.click('[data-a="tab"][data-k="closet"]'); const t0=Date.now(); await p.evaluate(()=>{const L=window.__LL;for(let i=0;i<30;i++){const el=document.createElement('div');el.innerHTML=L.gsvg(L.S().designs[i%6],{id:'sp'+i});document.body.appendChild(el);el.remove()}}); const dt=Date.now()-t0;
  ok('30 thumbnails build fast', dt<400, dt+'ms');
