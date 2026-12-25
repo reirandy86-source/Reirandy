@@ -110,6 +110,49 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  const pg=await p.evaluate(()=>{const L=window.__LL;const pgs=L.techPackPages(L.cur(),{name:'x',style:'S-1',rev:1,date:'2026-01-01'});return pgs.map(s=>[/ARTWORK PLACEMENT|MEASUREMENTS AND GRADING|COLORWAYS, MATERIALS/.test(s),/TBD/.test(s),s.length])});
  ok('pages 2 to 4 carry their headings', pg[1][0]&&pg[2][0]&&pg[3][0]);
  ok('no page errors in chunk 3', errs.length===0, errs.slice(0,2).join(' | '));
+
+ // chunk 4: layers (lock, hide, order) and brand library
+ await p.evaluate(()=>{localStorage.removeItem('x')});
+ await p.click('[data-a="tool"][data-k="stickers"]'); await p.waitForTimeout(200);
+ const before=await p.evaluate(()=>window.__LL.cur().layers.length);
+ await p.click('[data-a="addst"] >> nth=2'); await p.waitForTimeout(300);
+ await p.click('[data-a="addst"] >> nth=3').catch(()=>{});
+ await p.click('[data-a="tool"][data-k="stickers"]'); await p.waitForTimeout(200);
+ await p.click('[data-a="addst"] >> nth=3'); await p.waitForTimeout(300);
+ await p.click('[data-a="tool"][data-k="layers"]'); await p.waitForTimeout(250);
+ const rows=await p.$$('[data-a="lyrsel"]');
+ ok('layers tab lists every piece of art', rows.length>=before+2, rows.length+' vs '+before);
+ const top0=await p.evaluate(()=>window.__LL.cur().layers.slice(-1)[0].id);
+ await p.click('[data-a="lyrdn"] >> nth=0'); await p.waitForTimeout(250);
+ const top1=await p.evaluate(()=>window.__LL.cur().layers.slice(-1)[0].id);
+ ok('move down changes the order', top0!==top1);
+ await p.click('[data-a="lyrlock"] >> nth=0'); await p.waitForTimeout(250);
+ const lk=await p.evaluate(()=>{const d=window.__LL.cur(),l=d.layers.slice(-1)[0];return{lock:!!l.lock,x:l.x,id:l.id}});
+ ok('lock is saved on the layer', lk.lock);
+ const box=await p.evaluate(id=>{const e=document.querySelector('#stage [data-lid="'+id+'"] .in');const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}},lk.id);
+ await p.mouse.move(box.x,box.y); await p.mouse.down(); await p.mouse.move(box.x+60,box.y+50,{steps:6}); await p.mouse.up(); await p.waitForTimeout(250);
+ const x2=await p.evaluate(id=>window.__LL.cur().layers.find(l=>l.id===id).x,lk.id);
+ ok('a locked layer cannot be dragged', x2===lk.x, lk.x+' -> '+x2);
+ await p.click('[data-a="tool"][data-k="layers"]').catch(()=>{}); await p.waitForTimeout(200);
+ await p.evaluate(()=>{window.scrollTo(0,0)});
+ await p.click('[data-a="lyrhide"] >> nth=1'); await p.waitForTimeout(250);
+ const hid=await p.evaluate(()=>{const d=window.__LL.cur();const h=d.layers.filter(l=>l.hide);return{n:h.length,drawn:h.length?!!document.querySelector('#stage [data-lid="'+h[0].id+'"]'):null}});
+ ok('hidden layer is saved but not drawn', hid.n===1&&hid.drawn===false, JSON.stringify(hid));
+ // brand library
+ await p.click('[data-a="tool"][data-k="stickers"]'); await p.setInputFiles('#upf', require('path').join(__dirname,'test-art.png')); await p.waitForTimeout(900);
+ await p.click('[data-a="brandsave"]'); await p.waitForTimeout(250);
+ const br=await p.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')).brand);
+ ok('logo saved to the brand library', br&&br.imgs&&br.imgs.length===1, JSON.stringify(br&&br.imgs));
+ await p.click('[data-a="tool"][data-k="stickers"]'); await p.waitForTimeout(250);
+ const n0=await p.evaluate(()=>window.__LL.cur().layers.length);
+ await p.click('[data-a="brandadd"]'); await p.waitForTimeout(300);
+ const n1=await p.evaluate(()=>window.__LL.cur().layers.length);
+ ok('tapping a brand logo adds it to the design', n1===n0+1);
+ await p.click('[data-a="tool"][data-k="color"]'); await p.waitForTimeout(250);
+ await p.click('[data-a="brandcolsave"]'); await p.waitForTimeout(250);
+ const bc=await p.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')).brand.colors);
+ ok('fabric color saved as a brand color', bc&&bc.length===1, JSON.stringify(bc));
+ ok('brand library and layers have no page errors', errs.length===0, errs.slice(0,2).join(' | '));
  // speed
  await p.click('[data-a="tab"][data-k="closet"]'); const t0=Date.now(); await p.evaluate(()=>{const L=window.__LL;for(let i=0;i<30;i++){const el=document.createElement('div');el.innerHTML=L.gsvg(L.S().designs[i%6],{id:'sp'+i});document.body.appendChild(el);el.remove()}}); const dt=Date.now()-t0;
  ok('30 thumbnails build fast', dt<400, dt+'ms');
