@@ -72,7 +72,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  ok('no page errors in print and color tools', errs.length===0, errs.slice(0,2).join(' | '));
 
  // chunk 2: garment charts, colorways, placement in inches, pro mode
- const ch=await p.evaluate(()=>{const L=window.__LL;const rows=g=>L.specSVG(Object.assign({},L.cur(),{garment:g,layers:[]}));return{tee:/Shoulder to shoulder/.test(rows('tee')),leg:/Front rise/.test(rows('leggings'))&&/Inseam/.test(rows('leggings')),hood:/Hood height/.test(rows('hoodie')),skirt:/Hem sweep/.test(rows('skirt')),dress:/Strap width/.test(rows('dress')),vb:rows('tee').match(/viewBox="0 0 900 (\d+)"/)[1]}});
+ const ch=await p.evaluate(()=>{const L=window.__LL;const rows=g=>L.specSVG(Object.assign({},L.cur(),{garment:g,layers:[]}));return{tee:/Shoulder to shoulder/.test(rows('tee')),leg:/Front rise/.test(rows('leggings'))&&/Inseam/.test(rows('leggings')),hood:/Hood height/.test(rows('hoodie')),skirt:/Hem sweep/.test(rows('skirt')),dress:/Strap spacing/.test(rows('dress')),vb:rows('tee').match(/viewBox="0 0 900 (\d+)"/)[1]}});
  ok('spec sheet size guide is specific to each garment', ch.tee&&ch.leg&&ch.hood&&ch.skirt&&ch.dress, JSON.stringify(ch));
  ok('spec sheet grows to fit the rows', +ch.vb>1300, ch.vb);
  await p.click('[data-a="tab"][data-k="studio"]'); await p.waitForTimeout(250); await p.click('[data-a="tool"][data-k="color"]'); await p.waitForTimeout(250);
@@ -194,6 +194,17 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  ok('deleting a link calls the service and forgets it', (await p.evaluate(()=>window.__calls.some(c=>c[0]==='DELETE')))&&(await p.evaluate(()=>(JSON.parse(localStorage.getItem('labellab1')).links||[]).length))===1);
  await p.evaluate(()=>document.querySelector('#sheet').classList.remove('on'));
  ok('no page errors in chunk 7', errs.length===0, errs.slice(0,2).join(' | '));
+
+ // chunk 8: fixes from the independent test
+ const fx=await p.evaluate(()=>{const L=window.__LL;const out={};for(const g of ['joggers','shorts']){const d=L.cur();d.garment='tee';d.layers=[{t:'s',id:'a1',k:'logo',x:118,y:104,s:.5,r:0,c:'#fff',v:'f'},{t:'t',id:'a2',txt:'MY LABEL',fi:0,x:150,y:196,s:.62,r:0,c:'#fff',v:'f'}];out[g]=null}return out});
+ await p.evaluate(()=>{const d=window.__LL.cur();d.garment='tee';d.layers=[{t:'s',id:'a1',k:'logo',x:118,y:104,s:.5,r:0,c:'#fff',v:'f'},{t:'t',id:'a2',txt:'MY LABEL',fi:0,x:150,y:196,s:.62,r:0,c:'#fff',v:'f'}]});
+ await p.click('[data-a="tool"][data-k="garment"]'); await p.waitForTimeout(250);
+ for(const g of ['joggers','shorts']){ await p.click('[data-a="garment"][data-k="'+g+'"]'); await p.waitForTimeout(300);
+  const r=await p.evaluate(()=>window.__LL.cur().layers.map(l=>[l.x,l.y]));
+  ok('switching to '+g+' lifts the art above the leg gap, no overlap', r.every(q=>q[1]<=116&&Math.abs(q[0]-150)<2)&&Math.abs(r[0][1]-r[1][1])>=30, JSON.stringify(r)); }
+ const sl=await p.evaluate(async()=>{const L=window.__LL,d=Object.assign({},L.cur(),{garment:'crop',layers:[],fill:Object.assign({},L.cur().fill,{c1:'#ffffff'}),sleeve:{same:false,color:'#0000ff'}});const mk=bk=>{const h=document.createElement('div');h.innerHTML=L.gsvg(d,{id:'z'+bk,view:bk?'b':'f'});return h};return /clip-rule="evenodd"/.test(L.gsvg(d,{id:'zz',view:'b'}))});
+ ok('crop back uses a sleeve mask that stops at the cuff line', sl);
+ ok('no page errors in chunk 8', errs.length===0, errs.slice(0,2).join(' | '));
  // speed
  await p.click('[data-a="tab"][data-k="closet"]'); const t0=Date.now(); await p.evaluate(()=>{const L=window.__LL;for(let i=0;i<30;i++){const el=document.createElement('div');el.innerHTML=L.gsvg(L.S().designs[i%6],{id:'sp'+i});document.body.appendChild(el);el.remove()}}); const dt=Date.now()-t0;
  ok('30 thumbnails build fast', dt<400, dt+'ms');
