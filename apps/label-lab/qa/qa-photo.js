@@ -172,6 +172,28 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  ok('turning pro mode off brings the friendly names back', !prm2.on&&prm2.tabs.includes('Closet'), JSON.stringify(prm2));
  ok('no page errors in chunk 6', errs.length===0, errs.slice(0,2).join(' | '));
  await p.evaluate(()=>document.querySelector('#sheet').classList.remove('on'));
+
+ // chunk 7: share link (service is mocked in the page)
+ await p.evaluate(()=>{window.__calls=[];const db={};window.fetch=async(u,o)=>{o=o||{};window.__calls.push([o.method||'GET',u]);const m=o.method||'GET';if(m==='POST'&&/\/api\/proof$/.test(u))return new Response((()=>{const i='abcdefghij'+String(window.__calls.length).padStart(10,'0');return JSON.stringify({id:i,url:'https://share.test/p/'+i,delete_token:'tok'})})(),{status:201});if(/answers$/.test(u))return new Response(JSON.stringify({answers:[{answer:'changes',name:'Sam',note:'Bigger logo',at:'2026-12-25T10:00:00Z'}]}));if(m==='DELETE')return new Response('{}',{status:200});return new Response('{}',{status:404})}});
+ await p.click('[data-a="tool"][data-k="spec"]'); await p.waitForTimeout(250);
+ await p.click('[data-a="sharemake"]'); await p.waitForTimeout(250);
+ ok('share link asks for the service first', !!(await p.$('#shurl')));
+ await p.fill('#shurl','http://insecure.test'); await p.fill('#shkey','k1'); await p.click('[data-a="sharesave"]'); await p.waitForTimeout(200);
+ ok('service address must be https', !(await p.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')).share)));
+ await p.fill('#shurl','https://share.test'); await p.fill('#shkey','k1'); await p.click('[data-a="sharesave"]'); await p.waitForTimeout(250);
+ await p.click('[data-a="sharemake"]'); await p.waitForTimeout(250);
+ ok('it asks before uploading anything', !!(await p.$('[data-a="sharego"]')) && (await p.evaluate(()=>window.__calls.length))===0);
+ await p.click('[data-a="sharego"]'); await p.waitForTimeout(1500);
+ const shr=await p.evaluate(()=>({calls:window.__calls,links:(JSON.parse(localStorage.getItem('labellab1')).links||[]).length,txt:document.querySelector('#sin').textContent}));
+ ok('link is made and shown', shr.calls.some(c=>c[0]==='POST'&&/share\.test\/api\/proof$/.test(c[1]))&&shr.links===1&&/share\.test\/p\//.test(shr.txt), JSON.stringify(shr).slice(0,200));
+ await p.click('[data-a="shareanswers"]'); await p.waitForTimeout(500);
+ ok('client answers can be read', /Bigger logo/.test(await p.evaluate(()=>document.querySelector('#sin').textContent)));
+ await p.evaluate(()=>document.querySelector('#sheet').classList.remove('on'));
+ await p.click('[data-a="sharemake"]'); await p.waitForTimeout(200); await p.click('[data-a="sharego"]'); await p.waitForTimeout(1200);
+ await p.click('[data-a="sharedel"]'); await p.waitForTimeout(500);
+ ok('deleting a link calls the service and forgets it', (await p.evaluate(()=>window.__calls.some(c=>c[0]==='DELETE')))&&(await p.evaluate(()=>(JSON.parse(localStorage.getItem('labellab1')).links||[]).length))===1);
+ await p.evaluate(()=>document.querySelector('#sheet').classList.remove('on'));
+ ok('no page errors in chunk 7', errs.length===0, errs.slice(0,2).join(' | '));
  // speed
  await p.click('[data-a="tab"][data-k="closet"]'); const t0=Date.now(); await p.evaluate(()=>{const L=window.__LL;for(let i=0;i<30;i++){const el=document.createElement('div');el.innerHTML=L.gsvg(L.S().designs[i%6],{id:'sp'+i});document.body.appendChild(el);el.remove()}}); const dt=Date.now()-t0;
  ok('30 thumbnails build fast', dt<400, dt+'ms');
