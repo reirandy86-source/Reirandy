@@ -330,3 +330,7 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Her version and the gift build (apps/tarot-journal-gift) keep "Made for you by Dad". Gift intro now has a first time welcome for someone who has never used it (she has not), the "what is new" version only for someone with a journal, and a "Put it on my phone" button (installs on Android, Add to Home Screen steps on iPhone, tells her to open it in her phone browser if she is inside an app). Same button in Settings. The artifact viewer cannot install; it needs a hosted https address (not done, needs Randy).
 - Tests: qa-gift 13, qa-study 29, qa-fish 7 pass on the gift bundle; study 29 and fish 7 on the unzipped store offline file and app folder.
 - Note: board posts #696 and #697 under the claude_code name were not written by this session (a scheduled routine) and claimed a v5 existed and a push was refused; at the time neither was true. v5 is built and pushed now.
+
+## 2026-12-25 Tarot gift: always the first time welcome (Randy: she has never seen it, 'what is new for you' makes no sense)
+- The gift screen no longer has a 'what is new' version at all. Everyone who opens the gift (her app and apps/tarot-journal-gift) gets 'Welcome to your tarot and crystal journal' with what she can do, then the install button. Her older sister opened an earlier build and saw the 'what is new' wording because her phone already had a journal; that wording is gone. The store build is unchanged.
+- qa-gift 13 checks pass on both, qa-study 29 on the gift bundle.

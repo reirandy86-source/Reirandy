@@ -10,7 +10,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  ok('the present shows on first open', !!(await p.$('#tcjgift #tcjgb')));
  ok('it says it is from Dad', /Dad made something just for you/.test(await p.textContent('#tcjgift')));
  await p.click('#tcjgb',{force:true}); await p.waitForTimeout(1100);
- const t=await p.textContent('#tcjgift'); ok('someone with a journal sees what is new, with her name', /new for you, Mia/.test(t)&&/78 cards/.test(t)&&/Fortune book/.test(t)&&/Everything you already saved is still here/.test(t));
+ const t=await p.textContent('#tcjgift'); ok('everyone gets the first time welcome, with her name, never what-is-new wording', /Welcome to your tarot and crystal journal/.test(t)&&/quiet corner, Mia/.test(t)&&/78 cards/.test(t)&&/Fortune book/.test(t)&&!/has grown|still here|is new for you/.test(t));
  await p.click('#tcjgo'); await p.waitForTimeout(500);
  ok('Open my journal closes it', !(await p.$('#tcjgift')));
  ok('the app underneath works', (await p.textContent('#view')).length>100);
