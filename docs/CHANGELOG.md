@@ -288,3 +288,9 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Color story: the design's palette with hex codes, save named palettes, apply a saved palette to any design.
 - Design quests (replaces the idea toast): optional prompts with no timer, a finished counter.
 - 71 Playwright checks pass twice in a row. Old saves load, new fields default safely. Offline cache v5.
+
+## 2026-12-25 Label Lab realism pass 4 (apps/label-lab)
+- Clothes now look like cloth: natural silhouettes (tapered sides, curved hems, rounded sleeves), soft fold shading, edge and light gradients, fabric grain, an inside back neck, stitched trims with highlights, a soft floor shadow and a studio backdrop. Prints sit under the shading so they look printed on the fabric.
+- Fixed: the dice Surprise on the Mix tab only reshuffled existing designs, so with one top and one bottom nothing changed. It now always makes a new top and bottom (or a dress) and says so.
+- New: "Make it real" guide in the Spec sheet tab. A checklist for her design, buttons to save the spec sheet, print art and tags, and questions to ask a print shop. Nothing is sent anywhere.
+- 73 Playwright checks pass. Offline cache v6.

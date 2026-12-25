@@ -193,6 +193,10 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   await tool('color'); await p.click('[data-a="savepal"]'); await p.fill('#ask','Test Pal'); await p.click('[data-a="askok"]'); await p.waitForTimeout(250); s=await st(); ok('palette saves', s.palettes.length===1&&s.palettes[0].colors.length>=2);
   await p.click('[data-a="usepal"]'); ok('palette applies', (await st()).designs[0].fill.c1===s.palettes[0].colors[0]);
   await tool('garment'); await p.click('[data-a="idea"]'); ok('quest shows', (await p.textContent('#sin')).includes('Design quest')); await p.click('[data-a="qdone"]'); await p.waitForTimeout(200); ok('quest counts', (await st()).qdone===1);
+  // --- mix surprise always makes something new
+  await p.click('[data-a="tab"][data-k="mix"]'); await p.waitForTimeout(300); const nMix=(await st()).designs.length; await p.click('[data-a="dicemix"]'); await p.waitForTimeout(400); ok('mix surprise makes new pieces', (await st()).designs.length>nMix, nMix+' -> '+(await st()).designs.length);
+  // --- make it real checklist
+  await p.click('[data-a="tab"][data-k="studio"]'); await p.waitForTimeout(300); await tool('spec'); await p.click('[data-a="mkreal"]'); await p.waitForTimeout(200); const mk=await p.textContent('#sin'); ok('make it real sheet shows checklist and print shop questions', mk.includes('Your checklist')&&mk.includes('Questions to ask a print shop')); await p.click('[data-a="close"]');
   ok('no console or page errors', errs.length===0, errs.slice(0,3).join(' | '));
   ok('no outside requests', ext.length===0, ext.slice(0,2).join(','));
   const f=R.filter(x=>!x).length; console.log('\nFAILED',f,'of',R.length); await b.close(); process.exit(f?1:0);
