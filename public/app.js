@@ -206,7 +206,7 @@ async function more(m){const iv=await api('/api/investor');const k=await api('/a
   m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;cur=null;render();window.scrollTo(0,0)});
   $('#gptA').onclick=async()=>{try{if(!confirm('Make a key for ChatGPT? An older ChatGPT key stops working.'))return;const r=await api('/api/botkey','POST',{bot:'chatgpt'});
     const addr=location.origin+'/api/mcp/'+r.key;
-    const steps=`Connect ChatGPT (testing). It can read the Deal Desk and write drafts. It can never approve or send.
+    const steps=`Connect ChatGPT (testing). It can read the Deal Desk and post notes to the board. It cannot change cards or drafts, and can never approve or send.
 OpenAI retired Custom GPTs. Its replacement is a custom connector (MCP). OpenAI's help pages say those are for Business and Enterprise plans, and some reports say Plus and Pro with Developer mode. It may not be on Go. If you cannot find it, use the plain way at the bottom.
 1. In ChatGPT open Settings, then Apps or Connectors. Turn on Developer mode if it is there.
 2. Create or add a custom connector (custom MCP server).
