@@ -395,7 +395,7 @@ function askText(title,val,cb,ph){sheet(`<h3>${esc(title)}</h3><input class="inp
 function confetti(n=140){if(S.pro)return;const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ff3d9a','#c6ff3d','#3df0ff','#ffd23d','#7a3dff','#fff'];const P=Array.from({length:n},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[Math.floor(Math.random()*6)],a:Math.random()*6,va:(Math.random()-.5)*.4}));let f=0;(function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<130)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
 // ---------- header, nav
 function mark(sz){return`<svg class="mk" viewBox="0 0 100 100">${logoSVG(S.label)}</svg>`}
-function renderHeader(){$('#hd').innerHTML=`${mark()}<h1>${esc(S.label.name)}<small>${S.me?esc(S.me)+(S.pro?'':' · designer'):'label lab'}</small></h1><button class="ib" data-a="help" aria-label="Help">?</button><button class="ib" data-a="mute" aria-label="${S.mute?'Unmute':'Mute'}">${S.mute?'🔇':'🔊'}</button><button class="ib" data-a="settings" aria-label="Settings">⚙️</button>`}
+function renderHeader(){$('#hd').innerHTML=`${mark()}<h1>${esc(S.label.name)}<small>${S.me?esc(S.me)+(S.pro?'':' · designer'):'label lab'}</small></h1><button class="ib" data-a="help" aria-label="Help">?</button><button class="ib" data-a="pro" aria-label="Pro mode" style="width:auto;padding:0 10px;font-size:11px;font-weight:800;letter-spacing:.08em;${S.pro?'background:#ff3d9a;color:#fff':''}">PRO</button><button class="ib" data-a="mute" aria-label="${S.mute?'Unmute':'Mute'}">${S.mute?'🔇':'🔊'}</button><button class="ib" data-a="settings" aria-label="Settings">⚙️</button>`}
 const TABS=[['studio','✂️','Studio'],['closet','👗','Closet'],['mix','✨','Mix'],['book','📖','Book'],['run','🎬','Runway']];
 const PRON={closet:'Designs',mix:'Outfits',book:'Lookbook',run:'Preview'};
 function renderNav(){document.body.classList.toggle('pro',!!S.pro);$('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-k="${t[0]}" class="${S.tab===t[0]?'on':''}"><span>${t[1]}</span>${S.pro&&PRON[t[0]]?PRON[t[0]]:t[2]}</button>`).join('')}
@@ -707,7 +707,7 @@ case'dpack':{const d0=cur();if(d0)openPack('design',d0.id);break}
 case'mixpack':openPack('temp',null,{id:'mix'+uid(),top:t.dataset.t,bottom:t.dataset.b||null,name:'Current mix',season:'Studio'});break;
 case'studiofit':{const o=S.outfits[S.outfits.length-1];if(!o){toast('Save this outfit first');break}openSizes(o);break}
 case'fit':{if(!FITDRAFT)break;FITDRAFT.fit=t.dataset.k;FITDRAFT.sizes=defaultGrade(FITDRAFT.fit,FITDRAFT);persistPack(FITDRAFT);sheet(sizesHTML(FITDRAFT));snip();break}
-case'pro':S.pro=!S.pro;save();render();openSettings();break;
+case'pro':S.pro=!S.pro;save();render();toast(S.pro?'Pro mode on':'Pro mode off');if(document.querySelector('.sheet #lname'))openSettings();break;
 case'pdfpack':{toast('Making your tech pack...');techPackPdf([d]).then(b=>saveFile(b,(S.label.name+' '+d.name+' tech pack').replace(/[^\w ]+/g,'').trim().replace(/ +/g,'-')+'.pdf','application/pdf')).catch(()=>toast('Could not make the PDF'));break}
 case'proof':{toast('Making your proof...');proofHtml(d).then(h=>saveFile(new Blob([h],{type:'text/html'}),(S.label.name+' '+d.name+' proof').replace(/[^\w ]+/g,'').trim().replace(/ +/g,'-')+'.html','text/html')).catch(()=>toast('Could not make the proof'));break}
 case'elock':{const l=selLayer();if(l){l.lock=!l.lock;commit();renderPanel();renderStage()}break}
@@ -849,7 +849,7 @@ document.addEventListener('change',e=>{const t=e.target,a=t.dataset&&t.dataset.a
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 window.__LL={S:()=>S,U,G,STK,PATS,gsvg,hydrateOutfit,techPackHTML,pngOf,photoOK,cur,techPackPdf,techPackPages,proofHtml,layerInchesAll,buildPdf,printSvg,printPng,pngDpi,usedColors,colorInfo,specSVG,techPackHTML};
-if(window.__LL_BUILD==='retail'&&S.pro===undefined){S.pro=true;save()}
+if(S.pro===undefined){S.pro=true;save()}
 render();
 if(!S.intro)showIntro();
 })();

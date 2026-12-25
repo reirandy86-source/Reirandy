@@ -96,7 +96,10 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  const lw=await p.evaluate(()=>{const L=window.__LL,d=L.cur();const l=d.layers.filter(x=>x.t==='i').pop();const el=document.querySelector('#stage [data-lid="'+l.id+'"] .in');const b=el.getBBox();return +(b.width*(l.s||1)*(l.f||1)*(((window.__LL.S().designs[0].size?0:0)||0)||0)).toFixed(2)});
  const wIn=await p.evaluate(()=>{const L=window.__LL,d=L.cur();const l=d.layers.filter(x=>x.t==='i').pop();const el=document.querySelector('#stage [data-lid="'+l.id+'"] .in');const b=el.getBBox();const si=Math.max(0,['XS','S','M','L','XL'].indexOf(d.size||'M'));const m=30+si*2;const k=(m/2)/144;return +(b.width*(l.s||1)*(l.f||1)*k).toFixed(2)});
  ok('typing a width of 4 inches sets the art to about 4 inches', Math.abs(wIn-4)<0.25, String(wIn));
- await p.click('[data-a="settings"]'); await p.waitForTimeout(250); await p.click('[data-a="pro"]'); await p.waitForTimeout(250);
+ ok('pro mode is on by default', (await p.evaluate(()=>window.__LL.S().pro))===true);
+ await p.click('#hd [data-a="pro"]'); await p.waitForTimeout(250);
+ ok('header PRO chip turns it off', (await p.evaluate(()=>window.__LL.S().pro))===false);
+ await p.click('[data-a="settings"]'); await p.waitForTimeout(250); await p.click('#sin [data-a="pro"]'); await p.waitForTimeout(250);
  ok('pro mode saves', (await p.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')).pro))===true);
  await p.evaluate(()=>{document.querySelector('#sheet').classList.remove('on')});
  await p.click('[data-a="tool"][data-k="garment"]'); await p.waitForTimeout(250);
@@ -167,7 +170,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  ok('pro mode is on after the switch', prm.on, JSON.stringify(prm));
  ok('pro mode renames the tabs and hides the dice', prm.tabs.join().includes('Designs')&&prm.tabs.join().includes('Lookbook')&&!prm.dice&&!prm.dm, JSON.stringify(prm));
  await p.evaluate(()=>document.querySelector('#sheet').classList.remove('on'));
- await p.click('[data-a="settings"]'); await p.waitForTimeout(250); await p.click('[data-a="pro"]'); await p.waitForTimeout(250);
+ await p.click('[data-a="settings"]'); await p.waitForTimeout(250); await p.click('#sin [data-a="pro"]'); await p.waitForTimeout(250);
  const prm2=await p.evaluate(()=>({on:document.body.classList.contains('pro'),tabs:[...document.querySelectorAll('#nav button')].map(b=>b.textContent.replace(/\W/g,'').trim()).join()}));
  ok('turning pro mode off brings the friendly names back', !prm2.on&&prm2.tabs.includes('Closet'), JSON.stringify(prm2));
  ok('no page errors in chunk 6', errs.length===0, errs.slice(0,2).join(' | '));

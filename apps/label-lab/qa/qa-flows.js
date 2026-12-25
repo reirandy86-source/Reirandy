@@ -5,6 +5,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   p.on('pageerror',e=>errs.push('PAGE '+e.message)); p.on('console',m=>{if(m.type()==='error'&&!/sw\.js|manifest|icon/.test(m.text()))errs.push('CON '+m.text())});
   const URL=process.argv[2]||'http://127.0.0.1:8770/index.html';
   const ext=[]; p.on('request',r=>{if(!/^(http:\/\/127\.0\.0\.1|file:|data:|blob:)/.test(r.url()))ext.push(r.url())});
+  await p.addInitScript(()=>{if(!localStorage.getItem('labellab1'))localStorage.setItem('labellab1',JSON.stringify({v:1,pro:false}))});
   await p.goto(URL); await p.waitForTimeout(500);
   const st=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('labellab1')||'{}'));
   ok('gift screen shows first', !!(await p.$('#gbox')));
@@ -192,7 +193,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   const [tdl]=await Promise.all([p.waitForEvent('download',{timeout:8000}).catch(()=>null),p.click('[data-a="tagssave"]')]); ok('tags png downloads', !!tdl, tdl&&tdl.suggestedFilename()); await p.click('[data-a="close"]');
   await tool('color'); await p.click('[data-a="savepal"]'); await p.fill('#ask','Test Pal'); await p.click('[data-a="askok"]'); await p.waitForTimeout(250); s=await st(); ok('palette saves', s.palettes.length===1&&s.palettes[0].colors.length>=2);
   await p.click('[data-a="usepal"]'); ok('palette applies', (await st()).designs[0].fill.c1===s.palettes[0].colors[0]);
-  await tool('garment'); await p.click('[data-a="idea"]'); ok('quest shows', (await p.textContent('#sin')).includes('Design quest')); await p.click('[data-a="qdone"]'); await p.waitForTimeout(200); ok('quest counts', (await st()).qdone===1);
+  if(await p.evaluate(()=>window.__LL.S().pro))await p.click('#hd [data-a="pro"]'); await tool('garment'); await p.click('[data-a="idea"]'); ok('quest shows', (await p.textContent('#sin')).includes('Design quest')); await p.click('[data-a="qdone"]'); await p.waitForTimeout(200); ok('quest counts', (await st()).qdone===1);
   // --- mix surprise always makes something new
   await p.click('[data-a="tab"][data-k="mix"]'); await p.waitForTimeout(300); const nMix=(await st()).designs.length; await p.click('[data-a="dicemix"]'); await p.waitForTimeout(400); ok('mix surprise makes new pieces', (await st()).designs.length>nMix, nMix+' -> '+(await st()).designs.length);
   // --- make it real checklist
