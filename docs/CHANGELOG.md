@@ -315,3 +315,9 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Cause: after a cast the message only showed in a small bubble far down the Moon tab, and it was never saved (only the kind of catch was stored), so it vanished when the screen refreshed.
 - Fix (apps/tarot-journal/addon/fish.js, in both the daughter's app and the store bundle): the catch now opens a window with the message right after the cast, the text is saved with the catch, and a new Fortune book button (cozy corner on the Moon tab) lists every saved message with its date. Backups and restores keep the text. Older catches from before this only show as a count, their text was never saved.
 - Tests: qa/qa-fish.js 7 checks pass, qa-study.js still 29 of 29. Store zip v4 rebuilt with this fix, still NOT uploaded.
+
+## 2026-12-25 Tarot gift edition (Randy typed: make sure my daughter's version is updated and bundle it as a gift like Label Lab)
+- Her shared app (apps/tarot-journal, the artifact) now has the study pages, spread library, card connections, reflection prompts and Fortune book, plus a one time gift screen: a present, "Merry Christmas! Dad made something just for you", then what is new, then her journal. Saved data untouched, shows once (S.giftSeen).
+- New gift bundle apps/tarot-journal-gift/: offline single file Tarot-Journal-Gift-single-file.html and an installable folder. Built from the store bundle base plus the same add-ons and the gift intro. The store bundle (apps/tarot-journal-hosted) does NOT get the gift intro and its zip v4 is unchanged.
+- inject.py now builds all three. qa-gift.js 8 checks pass on the gift bundle and her app; qa-study 29 and qa-fish 7 pass on the gift bundle and the store bundle.
+- Not tested on a real phone. Not hosted anywhere yet.

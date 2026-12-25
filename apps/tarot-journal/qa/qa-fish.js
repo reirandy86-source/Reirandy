@@ -4,7 +4,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
 (async()=>{
  const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}); const p=await ctx.newPage(); const errs=[];
  p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
- await p.addInitScript(()=>{if(!localStorage.getItem('tcj1'))localStorage.setItem('tcj1',JSON.stringify({name:'P',readings:[],crystals:{},custom:[],moonlog:[],spreads:[],catches:[{ts:1700000000000,k:'fortune'}]}))});
+ await p.addInitScript(()=>{if(!localStorage.getItem('tcj1'))localStorage.setItem('tcj1',JSON.stringify({name:'P',readings:[],crystals:{},custom:[],moonlog:[],spreads:[],giftSeen:1,catches:[{ts:1700000000000,k:'fortune'}]}))});
  await p.goto(process.argv[2]); await p.waitForTimeout(800); await p.click('[data-act="tab"][data-k="moon"]',{force:true}); await p.waitForTimeout(300);
  await p.evaluate(()=>{window.__r=Math.random;Math.random=()=>0.9}); // always a plain fortune
  const st=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('tcj1')));

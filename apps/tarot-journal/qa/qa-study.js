@@ -10,7 +10,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  const tab=async k=>{await p.click(`[data-act="tab"][data-k="${k}"]`,{force:true});await p.waitForTimeout(250)};
  const store=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('tcj1')||'{}'));
  // an old customer save (no new fields) must load untouched
- const old={name:'Pat',readings:[{id:'r-1',ts:1700000000000,spread:'ppf',q:'old q',note:'old note',cards:[{id:'m0',rev:false,pos:'Past'},{id:'c3',rev:true,pos:'Present'},{id:'w12',rev:false,pos:'Future'}]}],crystals:{},custom:[],moonlog:[],noRev:false,spreads:[]};
+ const old={name:'Pat',readings:[{id:'r-1',ts:1700000000000,spread:'ppf',q:'old q',note:'old note',cards:[{id:'m0',rev:false,pos:'Past'},{id:'c3',rev:true,pos:'Present'},{id:'w12',rev:false,pos:'Future'}]}],crystals:{},custom:[],moonlog:[],noRev:false,spreads:[],giftSeen:1};
  await p.addInitScript(o=>{if(!localStorage.getItem('tcj1'))localStorage.setItem('tcj1',JSON.stringify(o))},old);
  await p.goto(URL); await p.waitForTimeout(900);
  ok('old save loads', (await store()).readings.length===1);
