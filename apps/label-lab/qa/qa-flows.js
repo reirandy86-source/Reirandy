@@ -182,6 +182,17 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   ok('old labellab1 saves still load without data loss', old.designs&&old.designs[0].name==='Saved tee'&&old.outfits[0].name==='Outfit 1'&&old.me==='Mia');
   await oldCtx.close();
 
+
+  // --- print art, tags, palettes, quests
+  await p.click('[data-a="tab"][data-k="studio"]').catch(()=>{}); await p.waitForTimeout(300);
+  await p.click('[data-a="savepic"]'); await p.click('[data-a="printart"]'); await p.waitForSelector('#sin img',{timeout:8000}); ok('print art shows size in inches', /About [\d.]+ × [\d.]+ inches/.test(await p.textContent('#sin')));
+  const [prdl]=await Promise.all([p.waitForEvent("download",{timeout:8000}).catch(()=>null),p.click('[data-a="printsave"]')]); ok("print art png downloads", !!prdl&&/print-front\.png$/.test(prdl.suggestedFilename()), prdl&&prdl.suggestedFilename());
+  await p.click('[data-a="close"]');
+  await tool('spec'); await p.click('[data-a="tags"]'); await p.waitForSelector('#sin img'); await p.fill('#slg','Shine on'); await p.click('[data-a="tagsupd"]'); await p.waitForSelector('#sin img'); s=await st(); ok('slogan saves', s.label.slogan==='Shine on');
+  const [tdl]=await Promise.all([p.waitForEvent('download',{timeout:8000}).catch(()=>null),p.click('[data-a="tagssave"]')]); ok('tags png downloads', !!tdl, tdl&&tdl.suggestedFilename()); await p.click('[data-a="close"]');
+  await tool('color'); await p.click('[data-a="savepal"]'); await p.fill('#ask','Test Pal'); await p.click('[data-a="askok"]'); await p.waitForTimeout(250); s=await st(); ok('palette saves', s.palettes.length===1&&s.palettes[0].colors.length>=2);
+  await p.click('[data-a="usepal"]'); ok('palette applies', (await st()).designs[0].fill.c1===s.palettes[0].colors[0]);
+  await tool('garment'); await p.click('[data-a="idea"]'); ok('quest shows', (await p.textContent('#sin')).includes('Design quest')); await p.click('[data-a="qdone"]'); await p.waitForTimeout(200); ok('quest counts', (await st()).qdone===1);
   ok('no console or page errors', errs.length===0, errs.slice(0,3).join(' | '));
   ok('no outside requests', ext.length===0, ext.slice(0,2).join(','));
   const f=R.filter(x=>!x).length; console.log('\nFAILED',f,'of',R.length); await b.close(); process.exit(f?1:0);

@@ -281,3 +281,10 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Spec sheet: one page picture with front and back, colors with codes, fabric, pattern, details, size guide and notes. Save or share as a PNG.
 - Sizes XS to XL with a starter measurement guide per garment (labeled as a starter guide). Notes field per design.
 - 43 Playwright checks pass 3 runs in a row; fixed a test flake where Surprise could leave no top for the outfit mixer. Offline cache v3.
+
+## 2026-12-25 Label Lab realism pass 3 (apps/label-lab)
+- Print-ready art: tight-cropped, clear-background PNG with the real print size in inches for her chosen size and garment (front or back), plus the dots per inch. Labeled a design preview.
+- Neck label and hang tag: woven label and tag cards with her logo, label name, her own slogan, size, fabric. One PNG.
+- Color story: the design's palette with hex codes, save named palettes, apply a saved palette to any design.
+- Design quests (replaces the idea toast): optional prompts with no timer, a finished counter.
+- 71 Playwright checks pass twice in a row. Old saves load, new fields default safely. Offline cache v5.
