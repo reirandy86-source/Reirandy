@@ -55,3 +55,12 @@ Also included: `contact-sheet.jpg` (visual QA sheet, checkerboard + dark backgro
 ## 2026-12-25 On a model figures
 
 - The girl and boy in the Outfits tab are our own 3D renders (Blender), built from the MakeHuman base mesh, body shapes, rig weights and eye texture, all released CC0. No real person. Hair, sneakers and base layer were made for this app. Stored in index.html as window.MDL (color render, skin/arm mask and shading map for each figure). Scripts: tools/figures.
+
+## 2026-12-25 denim
+
+| File | Dimensions | Size | Source | License |
+|---|---|---|---|---|
+| `jeans-front.webp` | 332x900 | 39.2 KB (40104 bytes) | Original studio product render generated via Grok Bot GenerateImage | Original render, commercial use permitted, no third-party copyright claims |
+| `jeans-back.webp` | 332x900 | 34.8 KB (35678 bytes) | Original studio product render generated via Grok Bot GenerateImage | Original render, commercial use permitted, no third-party copyright claims |
+| `dshorts-front.webp` | 679x900 | 90.9 KB (93128 bytes) | Original studio product render generated via Grok Bot GenerateImage | Original render, commercial use permitted, no third-party copyright claims |
+| `dshorts-back.webp` | 679x900 | 86.4 KB (88446 bytes) | Original studio product render generated via Grok Bot GenerateImage | Original render, commercial use permitted, no third-party copyright claims |
