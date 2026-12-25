@@ -84,7 +84,8 @@ input[type=range]{width:100%;accent-color:var(--pink);height:30px}
 #toast.on{opacity:1;transform:translateX(-50%)}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:90;width:100%;height:100%}
 .mixwrap{position:relative;flex:1;min-height:0;margin:4px 12px;border-radius:22px;background:#f1eef6;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 40px #0008}
-.mixwrap.studio{background:radial-gradient(ellipse 90% 62% at 50% 42%,#fbfafc,#f1eef4 58%,#dcd7e2)}
+main:has(.mixwrap.studio){overflow-y:auto;display:block}
+.mixwrap.studio{flex:none;height:min(58vh,560px);min-height:360px;background:radial-gradient(ellipse 90% 62% at 50% 42%,#fbfafc,#f1eef4 58%,#dcd7e2)}
 .pickrow{display:flex;align-items:center;gap:8px;padding:3px 14px}.pickrow>b{font-size:11px;letter-spacing:.12em;color:#b9a9d6;width:56px;flex:none}.strip{display:flex;gap:8px;overflow-x:auto;flex:1;padding:3px 2px;align-items:center}.strip button{flex:none;width:56px;height:64px;border-radius:12px;background:#1b1427;border:2px solid transparent;padding:3px}.strip button.chip{width:auto;height:auto;padding:8px 12px}.strip button.on{border-color:#ff3d9a}.strip svg{width:100%;height:100%}.strip small{color:#b9a9d6;font-size:12px}
 .modelw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#4a4254;text-align:center}.modelw .mdl{display:block;height:100%;width:100%;object-fit:contain}
 .mskin{position:absolute;left:8px;top:8px;display:flex;flex-direction:row;z-index:5;background:#ffffffb3;border-radius:22px;padding:0 2px}.mskin button{width:30px;height:32px;display:flex;align-items:center;justify-content:center;background:none;padding:0}.mskin i{display:block;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 1px 4px #0005}.mskin .on i{box-shadow:0 0 0 2px #fff,0 0 0 4px #ff3d9a}
@@ -98,6 +99,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:90;width:100%;heigh
 .runstage .spot{position:absolute;left:50%;top:-10%;width:130%;height:130%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 20%,#ffffff40,#ffffff00 55%);pointer-events:none}
 .runstage .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#ffffff10,#ffffff30);border-top:2px solid #ffffff50}
 .runstage .look{position:absolute;left:0;right:0;top:6%;bottom:16%;display:grid;place-items:center;transform:translateX(120%)}
+.runstage .look img{height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 20px #000a)}
 .runstage .look svg{height:100%;filter:drop-shadow(0 10px 20px #000a)}
 .runstage .cap{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
 .runstage .cap small{display:block;color:var(--mut);letter-spacing:.1em;font-size:11px;font-weight:600}
@@ -617,14 +619,17 @@ m.innerHTML=`<div class="mixwrap${S.model?' studio':''}" id="mixw">${S.model?`<d
 // ---------- Runway
 let runTimer=null,beat=null;
 function renderRun(m){const looks=runLooks();
-m.innerHTML=`<div class="runstage" id="rs"><div class="spot"></div><div class="floor"></div><div class="look" id="look"></div><div class="cap" id="cap"></div><div class="flash" id="flash"></div></div><div class="row" style="padding:6px 14px 8px;justify-content:center"><button class="big" data-a="runplay" id="rp">▶ Start the show</button><button class="chip" data-a="beat">${S.beat===false?'Beat off':'Beat on'}</button></div>${looks.length?'':'<div class="hint" style="text-align:center">Design something first, then it walks the runway.</div>'}<div class="hint" style="text-align:center;padding-bottom:6px">${looks.length} look${looks.length===1?'':'s'} in your ${esc(S.label.name)} show</div>`;
+m.innerHTML=`<div class="runstage" id="rs"><div class="spot"></div><div class="floor"></div><div class="look" id="look"></div><div class="cap" id="cap"></div><div class="flash" id="flash"></div></div><div class="row" style="padding:6px 14px 8px;justify-content:center"><button class="big" data-a="runplay" id="rp">▶ Start the show</button><button class="chip" data-a="beat">${S.beat===false?'Beat off':'Beat on'}</button><button class="chip ${S.model?'on':''}" data-a="runmodel">${S.model?'👤 On a model':'🧺 Flat'}</button></div>${looks.length?'':'<div class="hint" style="text-align:center">Design something first, then it walks the runway.</div>'}<div class="hint" style="text-align:center;padding-bottom:6px">${looks.length} look${looks.length===1?'':'s'} in your ${esc(S.label.name)} show</div>`;
 $('#cap').innerHTML=`<small>presents</small>${esc(S.label.name)}`}
-function runLooks(){const a=S.designs.map(d=>({n:d.name,h:thumb(d)}));S.outfits.forEach(o=>{const h=outfitHTML(o);if(h)a.push({n:o.name,h})});return a}
+function runLooks(){const a=S.designs.map(d=>({n:d.name,h:thumb(d),d}));S.outfits.forEach(o=>{const h=outfitHTML(o);if(h)a.push({n:o.name,h,o})});return a}
+async function runModels(looks){const t0=Date.now();for(const x of looks){try{let t,b=null;if(x.o){t=dById(x.o.top);b=x.o.bottom?dById(x.o.bottom):null}else{const d=x.d;if(!FIT[d.garment])continue;if(BOTS.includes(d.garment)){t=null;b=d}else t=d}
+if(!t&&!b)continue;const c=await modelCanvas(t,b,null,false);x.h='<img alt="'+esc(x.n)+' on a model" src="'+c.toDataURL('image/png')+'">'}catch(e){}}}
 function stopRun(){clearTimeout(runTimer);runTimer=null;if(beat){clearInterval(beat);beat=null}const b=$('#rp');if(b)b.textContent='▶ Start the show'}
 function startBeat(){if(S.beat===false)return;const a=ac();if(!a)return;let n=0;const bass=[110,110,130.8,98];beat=setInterval(()=>{const t=a.currentTime;if(n%4===0||n%4===2){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.22)}
 if(n%2===1){const buf=a.createBuffer(1,2205,44100),dt=buf.getChannelData(0);for(let i=0;i<2205;i++)dt[i]=(Math.random()*2-1)*(1-i/2205);const s=a.createBufferSource(),g=a.createGain();s.buffer=buf;g.gain.value=.12;s.connect(g);g.connect(a.destination);s.start(t)}
 if(n%8===0||n%8===5){const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.value=bass[(n>>3)%4]*2;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.27)}n++},250)}
-function runShow(){const looks=runLooks();if(!looks.length)return toast('Design something first');if(runTimer){stopRun();return}
+async function runShow(){const looks=runLooks();if(!looks.length)return toast('Design something first');if(runTimer){stopRun();return}
+if(S.model){toast('Dressing the models...');$('#rp').textContent='...';await runModels(looks);if(S.tab!=='run')return;if(runTimer)return}
 const L=$('#look'),cap=$('#cap'),fl=$('#flash');$('#rp').textContent='■ Stop';startBeat();let i=0;
 (function next(){if(i>=looks.length){cap.innerHTML=`<small>thank you</small>${esc(S.label.name)}`;L.style.transform='translateX(120%)';stopRun();confetti(120);return}
 const x=looks[i];L.style.animation='none';L.innerHTML=x.h;void L.offsetWidth;L.style.animation='walk 3.6s ease-in-out forwards';fl.style.animation='none';void fl.offsetWidth;fl.style.animation='fl 3.6s linear';cap.innerHTML=`<small>Look ${i+1} of ${looks.length}</small>${esc(x.n)}`;i++;runTimer=setTimeout(next,3700)})()}
@@ -947,6 +952,7 @@ case'mb':MIX.b+=+t.dataset.d;render();tick();break;
 case'dicemix':{const pick=a=>a[Math.floor(Math.random()*a.length)],n=S.designs.length+1;const nt=newDesign(pick(['tee','hoodie','crop','dress']),'Surprise top '+n);surprise(nt,nt.garment);S.designs.push(nt);let nb=null;if(nt.garment!=='dress'){nb=newDesign(pick(['skirt','leggings']),'Surprise bottom '+n);surprise(nb,nb.garment);S.designs.push(nb)}save();const tops=S.designs.filter(x=>TOPS.includes(x.garment)||x.garment==='dress'),bots=S.designs.filter(x=>BOTS.includes(x.garment));MIX.t=tops.findIndex(x=>x.id===nt.id);if(nb)MIX.b=bots.findIndex(x=>x.id===nb.id);render();confetti(40);chime();toast(nb?'New top and bottom made. Save the outfit to keep the look':'New dress made. Save the outfit to keep the look');break}
 case'saveoutfit':{const o=hydrateOutfit({id:uid(),top:t.dataset.t,bottom:t.dataset.b||null,name:'Outfit '+(S.outfits.length+1)});S.outfits.push(o);save();toast('Saved to your Closet');shutter();chime();confetti(50);break}
 case'runplay':ac();runShow();break;
+case'runmodel':S.model=!S.model;save();renderRun($('#main'));break;
 }});
 function settingsRefresh(){if(!$('#lname'))return;const n=$('#lname').value,m=$('#myname').value,bk=$('#bk')?$('#bk').innerHTML:'',onb=!!$('[data-a="onok"]');if(onb)onboard();else openSettings();$('#lname').value=n;$('#myname').value=m;renderHeader()}
 document.addEventListener('input',e=>{const t=e.target,a=t.dataset&&t.dataset.a;
