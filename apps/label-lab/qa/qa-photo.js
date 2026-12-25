@@ -50,6 +50,26 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  const pr=await p.evaluate(async()=>{try{const L=window.__LL;const bl=await L.pngOf(L.cur(),true);return bl?bl.size:0}catch(e){return -1}});
  ok('print art export includes the upload', pr>3000, String(pr));
  ok('no page errors after upload', errs.length===0, errs.slice(0,2).join(' | '));
+
+ // print-ready exports and colors
+ const ci=await p.evaluate(()=>{const L=window.__LL;return{navy:L.colorInfo('#1c2a5a'),red:L.colorInfo('#ff0000'),black:L.colorInfo('#000000'),white:L.colorInfo('#ffffff')}});
+ ok('CMYK estimate is right for pure colors', ci.red.cmyk.join()==='0,100,100,0'&&ci.black.cmyk.join()==='0,0,0,100'&&ci.white.cmyk.join()==='0,0,0,0', JSON.stringify([ci.red.cmyk,ci.black.cmyk,ci.white.cmyk]));
+ ok('custom colors get a sensible nearest name', ci.navy.name==='Navy', ci.navy.name);
+ const pngi=await p.evaluate(async()=>{const L=window.__LL,d=L.cur();const r=await L.printPng(d,'f');if(!r)return null;const dpi=Math.round(r.inf.px/r.inf.W);const b2=await L.pngDpi(r.blob,dpi);const u=new Uint8Array(await b2.arrayBuffer());let off=8,found=null;while(off<u.length){const len=new DataView(u.buffer).getUint32(off),ty=String.fromCharCode(...u.subarray(off+4,off+8));if(ty==='pHYs'){const dv=new DataView(u.buffer,off+8);found={x:dv.getUint32(0),u:u[off+16]}}off+=12+len;if(ty==='IDAT')break}const img=new Image();img.src=URL.createObjectURL(b2);await new Promise((a,b)=>{img.onload=a;img.onerror=b});return{dpi,found,w:img.naturalWidth,okpng:u[1]===0x50}});
+ ok('print PNG carries its true dpi and still opens', pngi&&pngi.okpng&&pngi.found&&pngi.found.u===1&&Math.abs(pngi.found.x-Math.round(pngi.dpi/0.0254))<=1&&pngi.w>100, JSON.stringify(pngi));
+ const sv=await p.evaluate(async()=>{const L=window.__LL,r=await L.printSvg(L.cur(),'f');if(!r)return null;const t=await r.blob.text();return{inch:/width="[\d.]+in" height="[\d.]+in"/.test(t),vb:/viewBox="/.test(t),img:/<image /.test(t),xml:t.startsWith('<?xml')}});
+ ok('vector SVG is sized in real inches and keeps the picture', sv&&sv.inch&&sv.vb&&sv.img&&sv.xml, JSON.stringify(sv));
+ await p.click('[data-a="tool"][data-k="spec"]'); await p.waitForTimeout(200);
+ ok('Spec tab lists print colors with Pantone boxes', (await p.$$('.pmsin')).length>=2);
+ await p.fill('.pmsin >> nth=0','PMS 2767 C'); await p.waitForTimeout(900);
+ const pm=await p.evaluate(()=>{const S=JSON.parse(localStorage.getItem('labellab1'));return S.designs[0].pms});
+ ok('typed Pantone code is saved on the design', pm&&Object.values(pm).includes('PMS 2767 C'), JSON.stringify(pm));
+ const sh=await p.evaluate(()=>{const L=window.__LL;const t=L.specSVG(L.cur());return /Pantone PMS 2767 C/.test(t)&&/C\d+ M\d+ Y\d+ K\d+/.test(t)});
+ ok('spec sheet shows CMYK and the Pantone code', sh);
+ await p.click('[data-a="mkreal"]'); await p.waitForTimeout(300); await p.click('[data-a="printart"]'); await p.waitForTimeout(1500);
+ ok('print sheet shows save PNG and save SVG buttons', !!(await p.$('[data-a="printsave"]'))&&!!(await p.$('[data-a="printsvg"]')));
+ await p.screenshot({path:'/tmp/print-sheet.png'}); await p.evaluate(()=>{document.querySelector('#sheet').classList.remove('on')}); await p.waitForTimeout(200);
+ ok('no page errors in print and color tools', errs.length===0, errs.slice(0,2).join(' | '));
  // speed
  await p.click('[data-a="tab"][data-k="closet"]'); const t0=Date.now(); await p.evaluate(()=>{const L=window.__LL;for(let i=0;i<30;i++){const el=document.createElement('div');el.innerHTML=L.gsvg(L.S().designs[i%6],{id:'sp'+i});document.body.appendChild(el);el.remove()}}); const dt=Date.now()-t0;
  ok('30 thumbnails build fast', dt<400, dt+'ms');
