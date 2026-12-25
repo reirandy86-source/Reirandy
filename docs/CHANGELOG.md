@@ -294,3 +294,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Fixed: the dice Surprise on the Mix tab only reshuffled existing designs, so with one top and one bottom nothing changed. It now always makes a new top and bottom (or a dress) and says so.
 - New: "Make it real" guide in the Spec sheet tab. A checklist for her design, buttons to save the spec sheet, print art and tags, and questions to ask a print shop. Nothing is sent anywhere.
 - 73 Playwright checks pass. Offline cache v6.
+
+## 2026-12-25 Label Lab realism pass 5 (apps/label-lab)
+- Real lighting model on the clothes: a 3D volume map lit from one side (rim shading, soft body shading) on top of the fold shading. Starter design is now a plain black tee with her small logo and label name instead of neon stripes. New designs start with a self colored trim. Prints sit slightly under the cloth.
+- Honest limit: this is still an illustration. Photo real clothes need real garment photos as the base (mockup photos) with her art placed on top. Needs Randy's decision.
+- 73 Playwright checks pass. Offline cache v7.
