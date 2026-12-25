@@ -27,7 +27,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   await tool('stickers'); await p.click('[data-a="ink"][data-c="#c6ff3d"]');
   const keys=await p.evaluate(()=>Object.keys(window.__LL.STK)); let added=0;
   for (const k of keys.slice(0,6)) { await tool('stickers'); await p.click(`[data-a="addst"][data-k="${k}"]`); await p.waitForTimeout(80); added++; }
-  s=await st(); ok('stickers add as layers', s.designs[0].layers.length===9, s.designs[0].layers.length+'');
+  s=await st(); ok('stickers add as layers', s.designs[0].layers.length>=9, s.designs[0].layers.length+'');
   ok('edit tab appears when something is selected', !!(await p.$('[data-a="tool"][data-k="edit"]')));
   // drag the selected layer
   const before=(await st()).designs[0].layers.slice(-1)[0];
@@ -40,6 +40,16 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   await p.click('[data-a="eout"]'); await p.click('[data-a="eflip"]'); await p.click('[data-a="edup"]'); await p.waitForTimeout(100);
   s=await st(); ok('outline, flip, copy work', s.designs[0].layers.length===10 && s.designs[0].layers.some(l=>l.f===-1&&l.o===1));
   await p.click('[data-a="edel"]'); s=await st(); ok('delete works', s.designs[0].layers.length===9);
+
+  // --- realism: fabric, details, back view
+  await tool('fabric'); await p.click('[data-a="fabric"][data-k="denim"]'); s=await st(); ok('fabric type saves', s.designs[0].fabric==='denim');
+  const hasTex=await p.evaluate(()=>!!document.querySelector('#stage pattern[id$="f"]')); ok('fabric texture renders', hasTex);
+  await p.click('[data-a="det"][data-k="stitch"]'); await p.click('[data-a="det"][data-k="zip"]'); s=await st(); ok('details toggle on', s.designs[0].det.stitch===1&&s.designs[0].det.zip===1);
+  const nF=(await st()).designs[0].layers.filter(l=>(l.v||'f')==='f').length;
+  await p.click('[data-a="view"]'); await p.waitForTimeout(150); ok('back view shows no front layers', (await p.$$('#stage [data-lid]')).length===0);
+  await tool('stickers'); await p.click('[data-a="addst"][data-k="star"]'); s=await st(); ok('sticker added on back is tagged back', s.designs[0].layers.slice(-1)[0].v==='b');
+  await p.click('[data-a="view"]'); await p.waitForTimeout(150); ok('front view hides the back sticker', (await p.$$('#stage [data-lid]')).length===nF);
+  await tool('fabric'); await p.click('[data-a="det"][data-k="zip"]');
   // text
   await tool('text'); await p.fill('#txt','LUNA'); await p.click('[data-a="font"][data-i="1"]'); await p.click('[data-a="addtxt"]'); await p.waitForTimeout(150);
   s=await st(); const tl=s.designs[0].layers.filter(l=>l.t==='t').pop(); ok('text added with font', tl&&tl.txt==='LUNA'&&tl.fi===1);

@@ -269,3 +269,10 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - New: a fashion label design studio for Randy's youngest daughter. Gift intro, name your label and logo, six garments, 19 fabric patterns, 19 stickers plus the label logo, text, freehand drawing, undo and redo, surprise me, closet, outfit mixer, runway show with sound, picture export, backup and restore. Works offline as an installed app.
 - Tested in Chromium: 33 flow checks pass (all garments, all 18 patterns, drag, size, flip, copy, delete, text, draw, undo, closet, outfits, runway, PNG export, backup and restore, offline), no console errors, no outside requests. Not tested on a real phone yet.
 - Nothing here touches the Deal Desk. No selling, no ads, no accounts, no data leaves the phone.
+
+## 2026-12-25 Label Lab realism pass 1 (apps/label-lab)
+- Front and back views per design. Back has its own layers, a woven neck tag with her label initials, the hood on the hoodie, back pockets.
+- Fabric types (cotton, denim, satin, knit, fleece, sparkle) that change the look of the cloth.
+- Real clothing details per garment: pockets, buttons, collar, zipper, bow, side stripes, top stitching.
+- Surprise me now picks a fabric and details. Old saves still load, existing layers stay on the front. Offline cache bumped to v2.
+- 39 Playwright checks pass. No Deal Desk files touched.
