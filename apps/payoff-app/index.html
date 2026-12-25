@@ -369,7 +369,7 @@ function renderChart(S,A,Mn){
  out+=path(Mn.series,"#8a94a6",true)+path(S.series,"#c9a227",false)+path(A.series,"#4a5568",false);
  var ticks=Math.min(n,8);
  for(var t=0;t<=ticks;t++){var m=Math.round(n*t/ticks);var x=L+(W-L-Rr)*m/n;
-  out+='<text x="'+x+'" y="'+(H-B+22)+'" text-anchor="middle" font-size="12" fill="'+mute+'">'+(m===0?"Start":monthLabel(state.start,m-1))+'</text>';}
+  out+='<text x="'+x+'" y="'+(H-B+22)+'" text-anchor="'+(m===n?'end':'middle')+'" font-size="12" fill="'+mute+'">'+(m===0?"Start":monthLabel(state.start,m-1))+'</text>';}
  var lg=[["Snowball","#c9a227"],["Avalanche","#4a5568"],["Minimums only","#8a94a6"]];
  lg.forEach(function(l,i){var x=L+i*160;out+='<line x1="'+x+'" x2="'+(x+24)+'" y1="'+(H-8)+'" y2="'+(H-8)+'" stroke="'+l[1]+'" stroke-width="3"/><text x="'+(x+30)+'" y="'+(H-4)+'" font-size="12" fill="'+mute+'">'+l[0]+'</text>';});
  svg.innerHTML=out;

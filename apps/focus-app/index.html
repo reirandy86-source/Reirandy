@@ -106,7 +106,7 @@ function week(){const wk=S.items.filter(i=>i.b==='done'&&i.d&&Date.now()-Date.pa
   <div class="card"><h2>Your data</h2><p class="mut small" style="margin-top:0">Everything is saved on this phone, in this browser. Nothing is uploaded, no account, no subscription. Copy a backup and paste it somewhere safe, like Notes.</p>
   <div class="row"><button class="btn sm" id="bk">Copy backup</button><button class="btn sm ghost" id="rs">Restore from backup</button><button class="btn sm ghost" id="th">${S.theme==='light'?'Dark':'Light'} theme</button></div><div id="bkbox"></div></div>
   <p class="mut small" style="text-align:center">A productivity and organization tool. Not medical advice.</p>`}
-const VIEWS={dump,today,focus,week},TABS=[['dump','Dump','✎'],['today','Today','★'],['focus','Focus','◔'],['week','Week','▦']];
+const VIEWS={dump,today,focus,week},TABS=[['dump','Dump','✎'],['today','Today','★'],['focus','Focus','◉'],['week','Week','▦']];
 function render(){document.documentElement.classList.toggle('light',S.theme==='light');
   $('#app').innerHTML=VIEWS[tab]();$('#nav').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${tab===t[0]?'aria-current="page"':''}><span aria-hidden="true">${t[2]}</span>${t[1]}</button>`).join('');
   bind();if(tab==='focus')startTick()}
