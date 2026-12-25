@@ -351,10 +351,10 @@ test('standing approval holds a rent roll ask on a single family card', async ()
   srv.closeAllConnections?.(); srv.close();
 });
 
-test('Connect ChatGPT: public schema, key alone logs in as chatgpt, can draft and post but never approve, bad key rejected, other bots unaffected', async () => {
+test('Connect ChatGPT: public schema, key alone logs in as chatgpt, can post notes and read but never write cards or drafts or approve, bad key rejected, other bots unaffected', async () => {
   const { srv, base, app } = await setup(); const tok = await human(base);
   const sp = await (await fetch(base + '/api/openapi.json')).json();            // no login needed
-  assert.equal(sp.openapi, '3.1.0'); assert.ok(sp.paths['/api/brain'] && sp.paths['/api/drafts'].post);
+  assert.equal(sp.openapi, '3.1.0'); assert.ok(sp.paths['/api/brain'] && !sp.paths['/api/drafts'].post && !sp.paths['/api/deals'].post);
   assert.ok(!Object.keys(sp.paths).some(p => /approve|sent|kill|autosend|botkey/.test(p)));
   assert.ok(JSON.stringify(sp).match(/"description":"[^"]{301,}"/) === null);   // ChatGPT limits operation descriptions to 300
   assert.equal((await fetch(base + '/api/botkey', { method: 'POST', headers: { authorization: 'Bearer ' + tok }, body: JSON.stringify({ bot: 'chatgpt' }) })).status, 200);
@@ -363,8 +363,11 @@ test('Connect ChatGPT: public schema, key alone logs in as chatgpt, can draft an
   const G = { authorization: 'Bearer ' + r.key, 'content-type': 'application/json' };   // ONE header
   assert.equal((await fetch(base + '/api/brain?format=md', { headers: G })).status, 200);
   assert.equal((await fetch(base + '/api/messages', { method: 'POST', headers: G, body: JSON.stringify({ channel: 'muse-claude', body: 'chatgpt connected' }) })).status, 200);
-  assert.equal((await fetch(base + '/api/drafts', { method: 'POST', headers: G, body: JSON.stringify({ channel: 'email', kind: 'outreach', subject: 's', body: 'hi' }) })).status, 200);
-  const did = (await app.q1("SELECT id FROM drafts WHERE author='chatgpt'")).id;
+  assert.equal((await fetch(base + '/api/drafts', { method: 'POST', headers: G, body: JSON.stringify({ channel: 'email', kind: 'outreach', subject: 's', body: 'hi' }) })).status, 403);   // read-only on drafts (Randy 12/24)
+  assert.equal((await fetch(base + '/api/deals', { method: 'POST', headers: G, body: JSON.stringify({ address: '1 A St, Tyler, TX', state: 'TX', lane: 'sfr', inputs: { sfr_outside_ok: true } }) })).status, 403);   // cannot change cards or lift blocks
+  const dd = await app.createDraft({ channel: 'email', kind: 'outreach', subject: 's', body: 'hi' }, 'claude_code'); const did = dd.id;
+  await fetch(base + '/api/messages', { method: 'POST', headers: G, body: JSON.stringify({ channel: 'muse-claude', body: 'AGREED draft ' + did }) });   // a ChatGPT post never triggers auto approval
+  assert.equal((await app.q1('SELECT state FROM drafts WHERE id=?', did)).state, 'pending');
   assert.equal((await fetch(base + '/api/drafts/' + did + '/approve', { method: 'POST', headers: G, body: '{}' })).status, 403);  // never approves
   assert.equal((await fetch(base + '/api/kill', { method: 'POST', headers: G, body: JSON.stringify({ on: true }) })).status, 403);
   assert.equal((await fetch(base + '/api/botkey', { method: 'POST', headers: G, body: JSON.stringify({ bot: 'chatgpt' }) })).status, 403);
@@ -377,7 +380,7 @@ test('chatgpt key is limited to the schema calls on every route, and only failed
   const { srv, base, app } = await setup(); const tok = await human(base);
   const r = await (await fetch(base + '/api/botkey', { method: 'POST', headers: { authorization: 'Bearer ' + tok }, body: JSON.stringify({ bot: 'chatgpt' }) })).json();
   const G = { authorization: 'Bearer ' + r.key, 'content-type': 'application/json' }, X = { ...G, 'x-bot': 'chatgpt' };
-  const d = await (await fetch(base + '/api/drafts', { method: 'POST', headers: G, body: JSON.stringify({ channel: 'email', kind: 'outreach', subject: 's', body: 'hi' }) })).json();
+  const d = await app.createDraft({ channel: 'email', kind: 'outreach', subject: 's', body: 'hi' }, 'claude_code');
   for (const H of [G, X]) {   // key alone and key with x-bot both get the same limits
     for (const [m, p] of [['POST', '/api/drafts/' + d.id + '/sent'], ['GET', '/api/outbox'], ['POST', '/api/drafts/' + d.id + '/to'], ['POST', '/api/wake'], ['PATCH', '/api/contacts/1'], ['GET', '/api/contacts'], ['GET', '/api/audit'], ['POST', '/api/deals/1/merge']])
       assert.equal((await fetch(base + p, { method: m, headers: H, body: m === 'GET' ? undefined : JSON.stringify({ randy_ok: true, note: 'ten chars or more' }) })).status, 403, m + ' ' + p);
@@ -422,10 +425,11 @@ test('MCP for ChatGPT: key in the address works, tools list and call run as chat
   const ini = await (await rpc(k.key, { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } })).json(); assert.equal(ini.result.serverInfo.name, 'deal-desk');
   assert.equal((await rpc(k.key, { jsonrpc: '2.0', method: 'notifications/initialized' })).status, 202);
   const tl = (await (await rpc(k.key, { jsonrpc: '2.0', id: 2, method: 'tools/list' })).json()).result.tools.map(t => t.name);
-  assert.ok(tl.includes('get_brain') && tl.includes('create_draft')); assert.ok(!tl.some(n => /approve|send|kill|key|sent/.test(n)));
+  assert.ok(tl.includes('get_brain') && !tl.includes('create_draft') && !tl.includes('upsert_deal')); assert.ok(!tl.some(n => /approve|send|kill|key|sent/.test(n)));
   const br = (await (await rpc(k.key, { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_brain', arguments: {} } })).json()).result; assert.equal(br.isError, false); assert.ok(br.content[0].text.includes('Deal Desk'));
-  const dr = (await (await rpc(k.key, { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'create_draft', arguments: { channel: 'email', kind: 'outreach', subject: 's', body: 'hi' } } })).json()).result; assert.equal(dr.isError, false);
-  assert.equal((await app.q1("SELECT author FROM drafts ORDER BY id DESC LIMIT 1")).author, 'chatgpt');
+  assert.equal((await (await rpc(k.key, { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'create_draft', arguments: { body: 'hi' } } })).json()).error.code, -32602);   // removed on purpose
+  assert.equal((await (await rpc(k.key, { jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'upsert_deal', arguments: { address: 'x', state: 'OR', lane: 'sfr' } } })).json()).error.code, -32602);
+  const pm = (await (await rpc(k.key, { jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'post_message', arguments: { channel: 'muse-claude', body: 'hello from chatgpt' } } })).json()).result; assert.equal(pm.isError, false);
   assert.equal((await (await rpc(k.key, { jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'approve_draft', arguments: {} } })).json()).error.code, -32602);
   assert.equal((await rpc('dd_' + 'z'.repeat(48), { jsonrpc: '2.0', id: 6, method: 'tools/list' })).status, 401);
   assert.equal((await rpc(mk.key, { jsonrpc: '2.0', id: 7, method: 'tools/list' })).status, 401);   // another bot's key does not open the ChatGPT door
