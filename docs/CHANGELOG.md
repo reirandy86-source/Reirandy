@@ -276,3 +276,8 @@ Lead lanes (Gmail/Facebook/DealSauce/Crexi), 183-lead load (packet text lives in
 - Real clothing details per garment: pockets, buttons, collar, zipper, bow, side stripes, top stitching.
 - Surprise me now picks a fabric and details. Old saves still load, existing layers stay on the front. Offline cache bumped to v2.
 - 39 Playwright checks pass. No Deal Desk files touched.
+
+## 2026-12-25 Label Lab realism pass 2 (apps/label-lab)
+- Spec sheet: one page picture with front and back, colors with codes, fabric, pattern, details, size guide and notes. Save or share as a PNG.
+- Sizes XS to XL with a starter measurement guide per garment (labeled as a starter guide). Notes field per design.
+- 43 Playwright checks pass 3 runs in a row; fixed a test flake where Surprise could leave no top for the outfit mixer. Offline cache v3.

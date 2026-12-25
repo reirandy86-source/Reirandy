@@ -50,6 +50,12 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   await tool('stickers'); await p.click('[data-a="addst"][data-k="star"]'); s=await st(); ok('sticker added on back is tagged back', s.designs[0].layers.slice(-1)[0].v==='b');
   await p.click('[data-a="view"]'); await p.waitForTimeout(150); ok('front view hides the back sticker', (await p.$$('#stage [data-lid]')).length===nF);
   await tool('fabric'); await p.click('[data-a="det"][data-k="zip"]');
+
+  // --- spec sheet and sizes
+  await tool('spec'); await p.click('[data-a="size"][data-k="L"]'); await p.fill('#notes','Make it soft please'); await p.waitForTimeout(700); s=await st(); ok('size and notes save', s.designs[0].size==='L'&&s.designs[0].notes==='Make it soft please');
+  ok('measurements show for the size', /Chest around.*38/.test(await p.textContent('#panel')));
+  await p.click('[data-a="specpic"]'); await p.waitForSelector('#sin img',{timeout:8000}); const spb=await p.evaluate(async()=>{const r=await fetch(document.querySelector('#sin img').src);return (await r.blob()).size}); ok("spec sheet png is real", spb>30000, spb+" bytes");
+  const [dls]=await Promise.all([p.waitForEvent('download',{timeout:8000}).catch(()=>null),p.click('[data-a="specsave"]')]); ok('spec sheet downloads', !!dls&&/spec\.png$/.test(dls.suggestedFilename()), dls&&dls.suggestedFilename()); await p.click('[data-a="close"]');
   // text
   await tool('text'); await p.fill('#txt','LUNA'); await p.click('[data-a="font"][data-i="1"]'); await p.click('[data-a="addtxt"]'); await p.waitForTimeout(150);
   s=await st(); const tl=s.designs[0].layers.filter(l=>l.t==='t').pop(); ok('text added with font', tl&&tl.txt==='LUNA'&&tl.fi===1);
@@ -69,6 +75,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
   await p.screenshot({path:'07-dice.png'});
   // rename
   await tool('garment'); await p.click('[data-a="rename"]'); await p.fill('#ask','Pink Hearts Hoodie'); await p.click('[data-a="askok"]'); await p.waitForTimeout(150); ok('rename works', (await st()).designs[0].name==='Pink Hearts Hoodie');
+  await tool('garment'); await p.click('[data-a="garment"][data-k="tee"]');
   // second design skirt and third dress
   await p.click('[data-a="newd"]'); await p.waitForTimeout(200); await tool('garment'); await p.click('[data-a="garment"][data-k="skirt"]'); await tool('pattern'); await p.click('[data-a="pat"][data-k="plaid"]');
   await p.click('[data-a="tab"][data-k="closet"]'); await p.waitForTimeout(300); await p.screenshot({path:'08-closet.png'});
