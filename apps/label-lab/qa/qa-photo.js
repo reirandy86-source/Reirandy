@@ -26,7 +26,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(c);console.log((c?'PASS ':'FAIL ')+n+(d
  ok('drawn look switch turns photos off', looks.b2===false);
  ok('a pocket uses the drawn look', looks.c===false);
  ok('top stitching alone keeps the photo', looks.e===true);
- ok('contrast sleeves use the drawn look', looks.f===false);
+ ok('contrast sleeves stay on the photo', looks.f===true);
  // toggle in the UI
  await p.evaluate(()=>{const L=window.__LL;L.S().look='photo'});
  await p.click('[data-a="tool"][data-k="garment"]'); await p.waitForTimeout(150);
